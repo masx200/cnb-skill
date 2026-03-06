@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "cnb-skill": {
+      "source": "/Users/lamho/Desktop/tencent/cnb-skill/skills",
+      "sourceType": "local",
+      "computedHash": "924e30270310ce97333a6015c00b987fde33b0e57101aac056fb7643256e6dbe"
+    }
+  }
+}

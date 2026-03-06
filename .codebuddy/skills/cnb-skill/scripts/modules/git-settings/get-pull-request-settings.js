@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:r
 * @tags GitSettings
 * @name getPullRequestSettings
-* @summary 查询仓库合并请求设置。List pull request settings.
+* @summary ���询仓库合并请求设置。List pull request settings.
 * @request get:/{repo}/-/settings/pull-request
 
 ----------------------------------

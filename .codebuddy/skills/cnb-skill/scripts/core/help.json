@@ -1017,7 +1017,7 @@
                       "PreventRegistryTransfer 禁止转移制品库",
                       "UseGroupGitQuota 是否使用组织的仓库配额",
                       "UseGroupGitObjectLimit 是否使用组织的仓库对象限制",
-                      "enableAddMemberOnlyRoot 开启后, 仅根组织管理员和负责人可添加成员加入根组织下所有子组织和仓库",
+                      "enableAddMemberOnlyRoot 开启后, 仅根组织管理员和负责人可添加成员加入根组织下所有���组织和仓库",
                       "UseRootGroupGitPushLimit 开启根组织推送限制选项",
                       "enableAddMember 开启后, 允许子组织管理员和负责人添加成员到其负责的组织/仓库/制品库/任务集",
                       "enableChangeMemberRoleOnlyRoot 开启后, 仅根组织管理员和负责人可修改成员角色",
@@ -1077,7 +1077,7 @@
                       "PreventRegistryTransfer 禁止转移制品库",
                       "UseGroupGitQuota 是否使用组织的仓库配额",
                       "UseGroupGitObjectLimit 是否使用组织的仓库对象限制",
-                      "enableAddMemberOnlyRoot 开启后, 仅根组织管理员和负责人可添加成员加入根组织下所有子组织和仓库",
+                      "enableAddMemberOnlyRoot 开启后, 仅根组织管理员和负责人可添加成员加入根组织下所有���组织和仓库",
                       "UseRootGroupGitPushLimit 开启根组织推送限制选项",
                       "enableAddMember 开启后, 允许子组织管理员和负责人添加成员到其负责的组织/仓库/制品库/任务集",
                       "enableChangeMemberRoleOnlyRoot 开启后, 仅根组织管理员和负责人可修改成员角色",
@@ -1161,7 +1161,7 @@
         "category": "organizations",
         "filename": "list-subgroups",
         "summary": "获取指定组织下的子组织列表。Get the list of sub-organizations under the specified organization.",
-        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. group-resource:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -7712,7 +7712,7 @@
         "category": "members",
         "filename": "list-all-members",
         "summary": "获取指定仓库内的有效成员列表，包含继承成员。List active members in specified repository including inherited members.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "description": "���问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -9137,7 +9137,7 @@
                         "PackageTypeNuget  nuget 制品",
                         "PackageTypeConan conan 制品",
                         "PackageTypeCargo cargo 制品",
-                        "PackageTypeGeneric 通��制品"
+                        "PackageTypeGeneric 通用制品"
                       ]
                     },
                     "pull_count": {
@@ -13499,7 +13499,7 @@
                         }
                       }
                     },
-                    "description": "对话内容"
+                    "description": "对话���容"
                   },
                   "model": {
                     "type": "string",
@@ -13811,7 +13811,7 @@
                 "properties": {
                   "branch": {
                     "type": "string",
-                    "description": "分支名，例如：main。不传则为默认分支，获取默认分支最新徽章。传了分支名，则获取该分支最新提交记录对应的徽章。"
+                    "description": "分���名，例如：main。不传则为默认分支，获取默认分支最新徽章。传了分支名，则获取该分支最新提交记录对应的徽章。"
                   }
                 }
               }
@@ -14620,7 +14620,7 @@
                         },
                         "metricCoreHours": {
                           "type": "number",
-                          "description": "流水线计费核时"
+                          "description": "流水���计费核时"
                         },
                         "metricDuration": {
                           "type": "number",
@@ -18134,7 +18134,7 @@
                   },
                   "lfs_size": {
                     "type": "number",
-                    "description": "LFS对象的大小（字节），仅当内容类型为lfs时有效。"
+                    "description": "LFS��象的大小（字节），仅当内容类型为lfs时有效。"
                   },
                   "name": {
                     "type": "string",
@@ -18288,7 +18288,7 @@
                   },
                   "lfs_size": {
                     "type": "number",
-                    "description": "LFS对象的大小（字节），仅当内容类型为lfs时有效。"
+                    "description": "LFS��象的大小（字节），仅当内容类型为lfs时有效。"
                   },
                   "name": {
                     "type": "string",
@@ -20646,7 +20646,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组���名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
@@ -23124,7 +23124,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名���`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -30501,7 +30501,7 @@
         "category": "releases",
         "filename": "patch-release",
         "summary": "更新 release。Update a release.",
-        "description": "访问令牌调用此接口需���含以下权限。Required permissions for access token. repo-code:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -31142,7 +31142,7 @@
                       },
                       "medium_count": {
                         "type": "number",
-                        "description": "中风��问题数量"
+                        "description": "中风险问题数量"
                       },
                       "medium_ignore_count": {
                         "type": "number",
@@ -32235,7 +32235,7 @@
         "method": "get",
         "category": "git-settings",
         "filename": "get-pull-request-settings",
-        "summary": "查询仓库合并请求设置。List pull request settings.",
+        "summary": "���询仓库合并请求设置。List pull request settings.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {

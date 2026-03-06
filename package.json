@@ -4,8 +4,8 @@
   "description": "CNB Skill",
   "main": "index.js",
   "scripts": {
-    "link:skill": "sh copy_skill.sh",
-    "gen:skill": "npx skills add ./skills --agent codebuddy --copy -y  "
+    "link:skill": "npx skills add ./skills --agent codebuddy --copy -y",
+    "gen:skill": "npx csg"
   },
   "author": "",
   "license": "MIT",
