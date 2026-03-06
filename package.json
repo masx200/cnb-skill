@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "link:skill": "sh copy_skill.sh",
-    "gen:skill": "npx csg"
+    "gen:skill": "npx skills add ./skills --agent codebuddy --copy -y  "
   },
   "author": "",
   "license": "MIT",
