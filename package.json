@@ -1,0 +1,14 @@
+{
+  "name": "cnb-skill",
+  "version": "1.0.0",
+  "description": "CNB Skill",
+  "main": "index.js",
+  "scripts": {
+    "gen:skill": "npx csg"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@tencent/cnb-api-generate": "^2.0.4"
+  }
+}
