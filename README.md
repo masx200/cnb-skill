@@ -1,23 +1,49 @@
-# cnb-skill
+# CNB Skill
 
-通过openapi swagger自动生成的skill
+一个基于OpenAPI Swagger自动生成的Skill，提供与CNB（Cloud Native Build）平台的完整交互能力。
 
-## 运行条件
+## 功能特性
 
-运行机器中必须安装nodejs20.x及以上版本。
+- ✅ 支持CNB OpenAPI的完整交互
+- ✅ 自动生成的项目管理功能
+- ✅ 代码仓库、Issue、PR管理
+- ✅ 流水线和制品库操作
+- ✅ 开发协作和CI/CD流程管理
+
+## 运行环境要求
+
+- Node.js 20.x 及以上版本
 
 ## 安装方式
 
-### 使用skills工具进行安装
+### 使用Skills工具安装（推荐）
 
-先安装skills工具。
-```
+1. 首先安装Skills工具：
+```bash
 npm install skills -g
 ```
 
-通过skills工具安装cnb-skill到工作目录。
-
+2. 通过Skills工具安装cnb-skill到工作目录：
+```bash
+npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y --copy
 ```
-npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y --copy  
-```
 
+## 使用说明
+
+安装完成后，您可以通过CodeBuddy代理使用cnb-skill的所有功能，包括：
+
+- 项目和组织管理
+- 代码仓库操作
+- Issue和PR管理
+- 合并请求处理
+- 流水线管理
+- 制品库操作
+
+## 关键词
+
+CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流水线、制品库
+
+## 支持的操作
+
+- 查询、新增、修改、删除
+- 评论、合并、审批等协作功能
