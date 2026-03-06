@@ -1,9 +1,9 @@
 ---
-name: cnb-openapi
+name: cnb-skill
 description: 提供与CNB（Cloud Native Build）OpenAPI的完整交互能力，支持项目、组织、代码仓库、Issue、PR、合并请求、流水线，制品库等核心功能的增删改查操作。适用于开发协作、代码管理和CI/CD流程管理场景。关键词：CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流水线、制品库，查询、新增、修改、删除、评论、合并、审批。
 ---
 
-# CNB-OpenAPI
+# cnb-skill
 
 ## 概括
 
@@ -39,8 +39,18 @@ node scripts/core/index.js -h
 每一个工具调用都会返回一个标准的JSON结构:
 - status: 一个http状态码
 - trace: 本次调用的traceID
+- header: 本次调用的header
 - data: 本次调用的openapi返回的实体内容
 
+#### header说明
+当请求列表时，会在header中包含以下字段说明列表的情况。
+- 'x-cnb-page': 当前页数
+- 'x-cnb-page-size': 每页条数
+- 'x-cnb-total': 总条数
+
+从中可以获取到列表的总条数，以及当前页数和每页条数。避免循环请求。
+
+#### status说明
 API 返回标准的 JSON 格式响应。请根据 HTTP 状态码判断请求是否成功：
 
 - 200: 请求成功

@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.4
+ * @Version 2.0.8
  * @Source /{slug}/-/repos
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * group-resource:r
 * @tags Repositories
 * @name getGroupSubRepos
-* @summary 查询组织下访问用户有��限查看到仓库。List the repositories that the user has access to.
+* @summary 查询组织下访问用户有权限查看到仓库。List the repositories that the user has access to.
 * @request get:/{slug}/-/repos
 
 ----------------------------------

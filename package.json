@@ -4,11 +4,12 @@
   "description": "CNB Skill",
   "main": "index.js",
   "scripts": {
+    "link:skill": "sh copy_skill.sh",
     "gen:skill": "npx csg"
   },
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@tencent/cnb-api-generate": "^2.0.4"
+    "@tencent/cnb-api-generate": "^2.0.8"
   }
 }

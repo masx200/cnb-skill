@@ -952,7 +952,7 @@
                   },
                   "hide_members": {
                     "type": "number",
-                    "description": "是否对外隐藏组织成员，0 - 否, 1 - 是"
+                    "description": "是否对外隐藏组织��员，0 - 否, 1 - 是"
                   },
                   "hide_sub_groups": {
                     "type": "number",
@@ -3830,7 +3830,7 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-group-sub-repos",
-        "summary": "查询组织下访问用户有��限查看到仓库。List the repositories that the user has access to.",
+        "summary": "查询组织下访问用户有权限查看到仓库。List the repositories that the user has access to.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
         "help": {
           "parameter": {
@@ -5874,7 +5874,7 @@
                 "properties": {
                   "pipelineId": {
                     "type": "string",
-                    "description": "表示要删除的开发环��流水线 id，sn 和 pipelineId 二选一，优先使用 pipelineId"
+                    "description": "表示要删除的开发环境流水线 id，sn 和 pipelineId 二选一，优先使用 pipelineId"
                   },
                   "sn": {
                     "type": "string",
@@ -6940,7 +6940,7 @@
         "category": "members",
         "filename": "add-members-of-mission",
         "summary": "添加成员。Add members.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "description": "访问令牌调用此接口需包含以下��限。Required permissions for access token. mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7449,7 +7449,7 @@
         "method": "get",
         "category": "members",
         "filename": "get-member-access-level-of-repo",
-        "summary": "获取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.",
+        "summary": "���取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
@@ -13749,7 +13749,7 @@
                     },
                     "origin_path": {
                       "type": "string",
-                      "description": "来源地址，例如 release 附件的来源地址是对应的 release 页面。issue和pr文件没���。"
+                      "description": "来源地址，例如 release 附件的来源地址是对应的 release 页面。issue和pr文件没有。"
                     },
                     "path": {
                       "type": "string"
@@ -14494,7 +14494,7 @@
                 "properties": {
                   "branch": {
                     "type": "string",
-                    "description": "触发分支���默认为主分支"
+                    "description": "触发分支，默认为主分支"
                   },
                   "config": {
                     "type": "string",
@@ -18374,7 +18374,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库��称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
@@ -20102,7 +20102,7 @@
                     },
                     "last_acted_at": {
                       "type": "string",
-                      "description": "最后更新时间。"
+                      "description": "最��更新时间。"
                     },
                     "mergeable_state": {
                       "type": "string",
@@ -20563,7 +20563,7 @@
                           "description": "仓库的Web访问地址。"
                         }
                       },
-                      "description": "仓库信息。"
+                      "description": "��库信息。"
                     },
                     "review_count": {
                       "type": "number",
@@ -23124,7 +23124,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名���`",
                 "name": "repo",
                 "required": true
               },
@@ -24043,7 +24043,7 @@
         "category": "pulls",
         "filename": "delete-pull-label",
         "summary": "删除合并请求标签。Remove a label from a pull.",
-        "description": "访问令牌调用此接口��包含以下权限。Required permissions for access token. repo-pr:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25373,7 +25373,7 @@
               },
               "keyword": {
                 "type": "string",
-                "description": "Issue搜索关键词，支持在标题和内容中模糊搜索。",
+                "description": "Issue搜索���键词，支持在标题和内容中模糊搜索。",
                 "name": "keyword",
                 "required": false
               },
@@ -29727,7 +29727,7 @@
               "share": {
                 "type": "boolean",
                 "default": false,
-                "description": "是否可以下载，true表示302的下载地址有效期12小时，最多下载10次。",
+                "description": "��否可以下载，true表示302的下载地址有效期12小时，最多下载10次。",
                 "name": "share",
                 "required": false
               }
@@ -31253,7 +31253,7 @@
                       },
                       "code_issue_risk_cnt": {
                         "type": "number",
-                        "description": "源码扫描风险��量 (严重+高风险）"
+                        "description": "源码扫描风险数量 (严重+高风险）"
                       },
                       "code_sensitive_enable": {
                         "type": "boolean",
@@ -31399,7 +31399,7 @@
                     },
                     "id": {
                       "type": "string",
-                      "description": "保��分支规则唯一标识符。"
+                      "description": "保护分支规则唯一标识符。"
                     },
                     "required_approved_review_count": {
                       "type": "number",
@@ -31552,7 +31552,7 @@
                   },
                   "id": {
                     "type": "string",
-                    "description": "保��分支规则唯一标识符。"
+                    "description": "保护分支规则唯一标识符。"
                   },
                   "required_approved_review_count": {
                     "type": "number",
@@ -31718,7 +31718,7 @@
                   },
                   "id": {
                     "type": "string",
-                    "description": "保��分支规则唯一标识符。"
+                    "description": "保护分支规则唯一标识符。"
                   },
                   "required_approved_review_count": {
                     "type": "number",
@@ -31956,7 +31956,7 @@
                   },
                   "id": {
                     "type": "string",
-                    "description": "保��分支规则唯一标识符。"
+                    "description": "保护分支规则唯一标识符。"
                   },
                   "required_approved_review_count": {
                     "type": "number",

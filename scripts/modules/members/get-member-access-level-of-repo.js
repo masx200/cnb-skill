@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.4
+ * @Version 2.0.8
  * @Source /{repo}/-/members/access-level
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:r
 * @tags Members
 * @name getMemberAccessLevelOfRepo
-* @summary 获取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.
+* @summary ���取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.
 * @request get:/{repo}/-/members/access-level
 
 ----------------------------------
