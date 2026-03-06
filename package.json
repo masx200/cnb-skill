@@ -10,6 +10,6 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@tencent/cnb-api-generate": "^2.0.8"
+    "@tencent/cnb-api-generate": "^2.0.9"
   }
 }

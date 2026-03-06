@@ -952,7 +952,7 @@
                   },
                   "hide_members": {
                     "type": "number",
-                    "description": "是否对外隐藏组织��员，0 - 否, 1 - 是"
+                    "description": "是否对外隐藏组织成员，0 - 否, 1 - 是"
                   },
                   "hide_sub_groups": {
                     "type": "number",
@@ -1161,7 +1161,7 @@
         "category": "organizations",
         "filename": "list-subgroups",
         "summary": "获取指定组织下的子组织列表。Get the list of sub-organizations under the specified organization.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -6940,7 +6940,7 @@
         "category": "members",
         "filename": "add-members-of-mission",
         "summary": "添加成员。Add members.",
-        "description": "访问令牌调用此接口需包含以下��限。Required permissions for access token. mission-manage:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7449,7 +7449,7 @@
         "method": "get",
         "category": "members",
         "filename": "get-member-access-level-of-repo",
-        "summary": "���取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.",
+        "summary": "获取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
@@ -18080,7 +18080,7 @@
             "query": {
               "ref": {
                 "type": "string",
-                "description": "提交的哈希值或分支名称。",
+                "description": "提交的哈希���或分支名称。",
                 "name": "ref",
                 "required": false
               }
@@ -19420,7 +19420,7 @@
         "category": "git",
         "filename": "get-tag",
         "summary": "查询指定 tag。Get a tag.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "description": "访问令牌调用此接��需包含以下权限。Required permissions for access token. repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -20102,7 +20102,7 @@
                     },
                     "last_acted_at": {
                       "type": "string",
-                      "description": "最��更新时间。"
+                      "description": "最后更新时间。"
                     },
                     "mergeable_state": {
                       "type": "string",
@@ -20563,7 +20563,7 @@
                           "description": "仓库的Web访问地址。"
                         }
                       },
-                      "description": "��库信息。"
+                      "description": "仓库信息。"
                     },
                     "review_count": {
                       "type": "number",
@@ -25373,7 +25373,7 @@
               },
               "keyword": {
                 "type": "string",
-                "description": "Issue搜索���键词，支持在标题和内容中模糊搜索。",
+                "description": "Issue搜索关键词，支持在标题和内容中模糊搜索。",
                 "name": "keyword",
                 "required": false
               },
@@ -29727,7 +29727,7 @@
               "share": {
                 "type": "boolean",
                 "default": false,
-                "description": "��否可以下载，true表示302的下载地址有效期12小时，最多下载10次。",
+                "description": "是否可以下载，true表示302的下载地址有效期12小时，最多下载10次。",
                 "name": "share",
                 "required": false
               }
@@ -30501,7 +30501,7 @@
         "category": "releases",
         "filename": "patch-release",
         "summary": "更新 release。Update a release.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "description": "访问令牌调用此接口需���含以下权限。Required permissions for access token. repo-code:rw",
         "help": {
           "parameter": {
             "path": {
