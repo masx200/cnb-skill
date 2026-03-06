@@ -9137,7 +9137,7 @@
                         "PackageTypeNuget  nuget 制品",
                         "PackageTypeConan conan 制品",
                         "PackageTypeCargo cargo 制品",
-                        "PackageTypeGeneric 通用制品"
+                        "PackageTypeGeneric 通��制品"
                       ]
                     },
                     "pull_count": {
@@ -31142,7 +31142,7 @@
                       },
                       "medium_count": {
                         "type": "number",
-                        "description": "中风险问题数量"
+                        "description": "中风��问题数量"
                       },
                       "medium_ignore_count": {
                         "type": "number",

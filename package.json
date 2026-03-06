@@ -11,5 +11,8 @@
   "license": "MIT",
   "dependencies": {
     "@tencent/cnb-api-generate": "^2.0.9"
+  },
+  "devDependencies": {
+    "skills": "^1.4.4"
   }
 }
