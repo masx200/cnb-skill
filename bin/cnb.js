@@ -1,3 +1,3 @@
 #!/usr/bin/env node
 
-require("../skills/scripts/index.js");
+require("../skills/scripts/core/index.js");
