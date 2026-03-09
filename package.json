@@ -1,18 +1,19 @@
 {
-  "name": "cnb-skill",
+  "name": "cnb-cli",
   "version": "1.0.0",
   "description": "CNB Skill",
-  "main": "index.js",
+  "main": "skills/scripts/index.js",
   "scripts": {
     "link:skill": "npx skills add ./skills --agent codebuddy --copy -y",
     "gen:skill": "npx csg"
   },
+  "bin": {
+    "cnb-cli": "./bin/cnb-cli.js"
+  },
   "author": "",
   "license": "MIT",
-  "dependencies": {
-    "@tencent/cnb-api-generate": "^2.0.9"
-  },
   "devDependencies": {
-    "skills": "^1.4.4"
+    "skills": "^1.4.4",
+    "@tencent/cnb-api-generate": "^2.0.9"
   }
 }
