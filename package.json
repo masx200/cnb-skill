@@ -8,7 +8,7 @@
     "gen:skill": "npx csg"
   },
   "bin": {
-    "cnb-cli": ".bin/cnb-cli.js"
+    "cnb-cli": "bin/cnb-cli.js"
   },
   "author": "",
   "license": "MIT",
