@@ -32,9 +32,9 @@ function showModuleHelp(helpData, moduleName) {
   --help (可选)   显示此帮助文档
 
 使用示例：
-  ${"npx cnb"} --module issues --help
-  ${"npx cnb"} --module issues --tool list-issues --help
-  ${"npx cnb"} --module issues --tool list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+  ${"npx --no-audit -- cnb"} --module issues --help
+  ${"npx --no-audit -- cnb"} --module issues --tool list-issues --help
+  ${"npx --no-audit -- cnb"} --module issues --tool list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
 `;
   console.log(helpMeg);
 }

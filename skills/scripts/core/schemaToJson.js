@@ -7,10 +7,10 @@ exports.schemaToJson = schemaToJson;
 function schemaToJson(schema, json) {
   if (schema.type === 'object' || schema.type === 'array') {
     const props = schema.type === 'object' ? schema.properties : schema.items.properties;
+    // eslint-disable-next-line no-restricted-syntax
     for (const key in props) {
       const {
         type,
-        properties: subProperties,
         items
       } = props[key];
       if (type === 'object') {

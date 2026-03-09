@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.12
+ * @Version 2.0.13
  * @Source /{mission}/-/members/{username}
  */
 
@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访问令牌调用此接口需包含以下��限。Required permissions for access token. 
+* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
 * mission-manage:rw
 * @tags Members
 * @name addMembersOfMission

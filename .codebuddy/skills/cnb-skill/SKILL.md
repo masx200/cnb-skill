@@ -29,7 +29,7 @@ description: 提供与CNB（Cloud Native Build）OpenAPI的完整交互能力，
 在执行任何任务前，必须先运行以下命令获取最新的使用方式：
 
 ```bash
-npx cnb --help
+npx --no-audit -- cnb --help
 ```
 
 这将显示所有可用的模块及其工具列表。
@@ -38,21 +38,21 @@ npx cnb --help
 使用 `--module` 参数查看特定模块的详细帮助：
 
 ```bash
-npx cnb --module <模块名> -help
+npx --no-audit -- cnb --module <模块名> -help
 ```
 
 ### 第三步：查看工具详细使用
 使用 `--module` 和 `--tool` 参数查看工具的详细参数说明：
 
 ```bash
-npx cnb --module <模块名> --tool <工具名> --help
+npx --no-audit -- cnb --module <模块名> --tool <工具名> --help
 ```
 
 ### 第四步：执行工具
 根据第三步获取的参数说明，执行工具：
 
 ```bash
-npx cnb --module <模块名> --tool <工具名> --path '{"参数": "值"}' --query '{"参数": "值"}' --data '{"参数": "值"}'
+npx --no-audit -- cnb --module <模块名> --tool <工具名> --path '{"参数": "值"}' --query '{"参数": "值"}' --data '{"参数": "值"}'
 ```
 
 **参数说明：**
@@ -62,7 +62,8 @@ npx cnb --module <模块名> --tool <工具名> --path '{"参数": "值"}' --que
 - `--query`: 可选参数，查询参数，JSON字符串格式
 - `--data`: 可选参数，数据参数，JSON字符串格式
 - `--help`: 可选参数，显示帮助文档
-### 处理响应
+
+### 第五步：处理结果
 
 每一个工具调用都会返回一个标准的JSON结构:
 - status: 一个http状态码
@@ -89,3 +90,26 @@ API 返回标准的 JSON 格式响应。请根据 HTTP 状态码判断请求是�
 - 500: 服务器内部错误
 
 当本地调用返回的 `status` 在 200 ~ 299 之间，只需要返回 `data` 内容给用户。只有当 `status >= 300` 时，才将 `status` 和 `trace` 返回给用户。
+
+#### 内容转换
+
+当用户请求获取issue或者pull request等类别的内容时，返回的数据中存在body字段，应该先将其`body`字段进行路径转换，再返回给用户。
+
+
+```bash
+node scripts/core/convertLink.js <body原始内容>
+```
+
+##### 示例
+
+**转换前：**
+```
+带有图片的内容
+<img width="2172" src="/-/imgs/vEI4iHhiIjK2mHJW6800vD/3d5403e5-6bd5-4633-a126-3ccab81fd79d.png" /> 
+```
+
+**转换后：**
+```
+带有图片的内容
+<img width="2172" src="https://cnb.cool/-/imgs/vEI4iHhiIjK2mHJW6800vD/3d5403e5-6bd5-4633-a126-3ccab81fd79d.png" /> 
+```

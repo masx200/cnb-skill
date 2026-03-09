@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.12
+ * @Version 2.0.13
  * @Source /{slug}/-/outside-collaborators/{username}
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:rw
 * @tags Members,Collaborators
 * @name updateOutsideCollaborators
-* @summary 更新指定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.
+* @summary 更新���定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.
 * @request put:/{slug}/-/outside-collaborators/{username}
 
 ----------------------------------

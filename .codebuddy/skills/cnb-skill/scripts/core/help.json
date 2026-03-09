@@ -2,7 +2,7 @@
   "mainHelp": {
     "event": 1,
     "organizations": 12,
-    "users": 5,
+    "users": 6,
     "repositories": 15,
     "starring": 3,
     "activities": 3,
@@ -1013,7 +1013,7 @@
                       "PreventRepositoryArchival 禁止归档仓库",
                       "PreventOrganizationTransfer 禁止转移组织",
                       "PreventRepositoryTransfer 禁止转移仓库",
-                      "PreventMissionTransfer 禁止转移��务集",
+                      "PreventMissionTransfer 禁止转移任务集",
                       "PreventRegistryTransfer 禁止转移制品库",
                       "UseGroupGitQuota 是否使用组织的仓库配额",
                       "UseGroupGitObjectLimit 是否使用组织的仓库对象限制",
@@ -1073,7 +1073,7 @@
                       "PreventRepositoryArchival 禁止归档仓库",
                       "PreventOrganizationTransfer 禁止转移组织",
                       "PreventRepositoryTransfer 禁止转移仓库",
-                      "PreventMissionTransfer 禁止转移��务集",
+                      "PreventMissionTransfer 禁止转移任务集",
                       "PreventRegistryTransfer 禁止转移制品库",
                       "UseGroupGitQuota 是否使用组织的仓库配额",
                       "UseGroupGitObjectLimit 是否使用组织的仓库对象限制",
@@ -1317,9 +1317,6 @@
                   "address": {
                     "type": "string"
                   },
-                  "appearance": {
-                    "type": "string"
-                  },
                   "appreciate_status": {
                     "type": "number",
                     "description": "用户赞赏码状态，0-无赞赏码，1-有"
@@ -1335,35 +1332,6 @@
                   },
                   "created_at": {
                     "type": "string"
-                  },
-                  "editable": {
-                    "type": "object",
-                    "properties": {
-                      "avatar": {
-                        "type": "boolean",
-                        "description": "可修改账户头像"
-                      },
-                      "email": {
-                        "type": "boolean",
-                        "description": "可修改主邮箱"
-                      },
-                      "logoff": {
-                        "type": "boolean",
-                        "description": "是否允许注销账户"
-                      },
-                      "nickname": {
-                        "type": "boolean",
-                        "description": "可修改昵称"
-                      },
-                      "sync-data": {
-                        "type": "boolean",
-                        "description": "是否允许同步昵称和头像"
-                      },
-                      "username": {
-                        "type": "boolean",
-                        "description": "可修改账户名"
-                      }
-                    }
                   },
                   "email": {
                     "type": "string"
@@ -1392,14 +1360,9 @@
                   "id": {
                     "type": "string"
                   },
-                  "language": {
-                    "type": "string"
-                  },
-                  "last_login_at": {
-                    "type": "string"
-                  },
-                  "last_login_ip": {
-                    "type": "string"
+                  "is_following": {
+                    "type": "boolean",
+                    "description": "查询人是否follow了此用户"
                   },
                   "location": {
                     "type": "string"
@@ -1409,9 +1372,6 @@
                   },
                   "mission_count": {
                     "type": "number"
-                  },
-                  "next_updated_name_at": {
-                    "type": "string"
                   },
                   "nickname": {
                     "type": "string"
@@ -1462,12 +1422,6 @@
                       "RobotUser 助手用户",
                       "IoaUser ioa 用户"
                     ]
-                  },
-                  "updated_name_at": {
-                    "type": "string"
-                  },
-                  "updated_nick_at": {
-                    "type": "string"
                   },
                   "username": {
                     "type": "string"
@@ -1639,6 +1593,50 @@
                 "items": {
                   "type": "object",
                   "properties": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "list-email": {
+        "path": "/user/emails",
+        "method": "get",
+        "category": "users",
+        "filename": "list-email",
+        "summary": "获取用户邮箱列表",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-email:r",
+        "help": {
+          "parameter": {},
+          "response": {
+            "200": {
+              "description": "获取用户邮箱列表",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "contact_email": {
+                    "type": "string",
+                    "description": "ContactEmail 用户通知邮箱"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email 用户git提交邮箱，是 emails 里面的某一个"
+                  },
+                  "emails": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Emails 邮箱列表"
+                  },
+                  "system_email": {
+                    "type": "string",
+                    "description": "系统默认邮箱"
+                  },
+                  "system_email_contact": {
+                    "type": "boolean",
+                    "description": "系统默认邮箱是否可以通知"
+                  }
                 }
               }
             }
@@ -2023,7 +2021,9 @@
                 "name": "flags",
                 "required": false,
                 "enum": [
-                  "KnowledgeBase"
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
                 ]
               },
               "status": {
@@ -2097,11 +2097,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -2341,11 +2345,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -2571,7 +2579,9 @@
                 "name": "flags",
                 "required": false,
                 "enum": [
-                  "KnowledgeBase"
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
                 ]
               },
               "status": {
@@ -2673,11 +2683,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -2915,11 +2929,15 @@
                     "type": "string",
                     "enum": [
                       "Unknown",
-                      "KnowledgeBase"
+                      "KnowledgeBase",
+                      "NPC",
+                      "Skills"
                     ],
                     "x-enum-descriptions": [
                       "Unknown 未知",
-                      "KnowledgeBase 知识库"
+                      "KnowledgeBase 知识库",
+                      "NPC NPC",
+                      "Skills 技能"
                     ]
                   },
                   "fork_count": {
@@ -3409,11 +3427,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -3649,11 +3671,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -3874,7 +3900,9 @@
                 "name": "flags",
                 "required": false,
                 "enum": [
-                  "KnowledgeBase"
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
                 ]
               },
               "status": {
@@ -3910,7 +3938,7 @@
               },
               "descendant": {
                 "type": "string",
-                "description": "查全部/���询直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
+                "description": "查全部/查询直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
                 "name": "descendant",
                 "required": false,
                 "enum": [
@@ -3965,11 +3993,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -4298,6 +4330,18 @@
                 "name": "search",
                 "required": false
               },
+              "flags": {
+                "type": "string",
+                "default": "",
+                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "name": "flags",
+                "required": false,
+                "enum": [
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
+                ]
+              },
               "desc": {
                 "type": "boolean",
                 "default": false,
@@ -4359,11 +4403,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -4572,6 +4620,18 @@
                 "name": "search",
                 "required": false
               },
+              "flags": {
+                "type": "string",
+                "default": "",
+                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "name": "flags",
+                "required": false,
+                "enum": [
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
+                ]
+              },
               "page": {
                 "type": "number",
                 "default": 1,
@@ -4646,11 +4706,15 @@
                       "type": "string",
                       "enum": [
                         "Unknown",
-                        "KnowledgeBase"
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
                       ],
                       "x-enum-descriptions": [
                         "Unknown 未知",
-                        "KnowledgeBase 知识库"
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
                       ]
                     },
                     "fork_count": {
@@ -5300,11 +5364,15 @@
                               "type": "string",
                               "enum": [
                                 "Unknown",
-                                "KnowledgeBase"
+                                "KnowledgeBase",
+                                "NPC",
+                                "Skills"
                               ],
                               "x-enum-descriptions": [
                                 "Unknown 未知",
-                                "KnowledgeBase 知识库"
+                                "KnowledgeBase 知识库",
+                                "NPC NPC",
+                                "Skills 技能"
                               ]
                             },
                             "fork_count": {
@@ -6940,7 +7008,7 @@
         "category": "members",
         "filename": "add-members-of-mission",
         "summary": "添加成员。Add members.",
-        "description": "访问令牌调用此接口需包含以下��限。Required permissions for access token. mission-manage:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7252,7 +7320,7 @@
         "method": "get",
         "category": "members",
         "filename": "list-members-of-repo",
-        "summary": "获取指定仓库内的所有直接���员。List all direct members within specified repository.",
+        "summary": "获取指定仓库内的所有直接成员。List all direct members within specified repository.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
@@ -8073,7 +8141,7 @@
         "method": "put",
         "category": "members",
         "filename": "update-outside-collaborators",
-        "summary": "更新指定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.",
+        "summary": "更新���定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
@@ -9010,7 +9078,7 @@
                   "all",
                   "docker",
                   "helm",
-                  "docker-model",
+                  "dockermodel",
                   "maven",
                   "npm",
                   "ohpm",
@@ -9114,6 +9182,7 @@
                         "docker",
                         "helm",
                         "docker-model",
+                        "dockermodel",
                         "npm",
                         "maven",
                         "ohpm",
@@ -9129,6 +9198,7 @@
                         "PackageTypeDocker 容器制品，由 container 兼容",
                         "PackageTypeHelm helm chart 制品，由 chart 兼容",
                         "PackageTypeDockerModel docker model 制品",
+                        "PackageTypeDockerModelAlias docker model 制品别名",
                         "PackageTypeNpm  npm  制品",
                         "PackageTypeMaven maven  制品",
                         "PackageTypeOhpm  ohpm 制品",
@@ -9200,7 +9270,7 @@
                 "enum": [
                   "docker",
                   "helm",
-                  "docker-model",
+                  "dockermodel",
                   "maven",
                   "npm",
                   "ohpm",
@@ -9581,6 +9651,9 @@
                                 }
                               }
                             },
+                            "git_address": {
+                              "type": "string"
+                            },
                             "has_provenance": {
                               "type": "boolean"
                             },
@@ -9653,7 +9726,7 @@
                       }
                     }
                   },
-                  "docker_model": {
+                  "dockermodel": {
                     "type": "object",
                     "properties": {
                       "address": {
@@ -9704,7 +9777,7 @@
                             "address": {
                               "type": "string"
                             },
-                            "docker_model_config": {
+                            "config": {
                               "type": "object",
                               "properties": {
                                 "architecture": {
@@ -9738,13 +9811,16 @@
                                 }
                               }
                             },
-                            "docker_model_descriptor": {
+                            "descriptor": {
                               "type": "object",
                               "properties": {
                                 "created": {
                                   "type": "string"
                                 }
                               }
+                            },
+                            "git_address": {
+                              "type": "string"
                             },
                             "has_provenance": {
                               "type": "boolean"
@@ -9935,6 +10011,9 @@
                               "type": "string"
                             },
                             "digest": {
+                              "type": "string"
+                            },
+                            "git_address": {
                               "type": "string"
                             },
                             "has_provenance": {
@@ -10638,7 +10717,7 @@
                 "enum": [
                   "docker",
                   "helm",
-                  "docker-model",
+                  "dockermodel",
                   "maven",
                   "npm",
                   "ohpm",
@@ -10691,7 +10770,7 @@
                 "enum": [
                   "docker",
                   "helm",
-                  "docker-model",
+                  "dockermodel",
                   "maven",
                   "npm",
                   "ohpm",
@@ -10776,7 +10855,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -10890,7 +10969,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -11004,7 +11083,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -11152,9 +11231,13 @@
                           }
                         }
                       },
+                      "git_address": {
+                        "type": "string",
+                        "description": "源仓库地址"
+                      },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有��生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "image": {
                         "type": "object",
@@ -11262,13 +11345,13 @@
                       }
                     }
                   },
-                  "docker_model": {
+                  "dockermodel": {
                     "type": "object",
                     "properties": {
                       "address": {
                         "type": "string"
                       },
-                      "docker_model_config": {
+                      "config": {
                         "type": "object",
                         "properties": {
                           "architecture": {
@@ -11302,7 +11385,7 @@
                           }
                         }
                       },
-                      "docker_model_descriptor": {
+                      "descriptor": {
                         "type": "object",
                         "properties": {
                           "created": {
@@ -11310,9 +11393,13 @@
                           }
                         }
                       },
+                      "git_address": {
+                        "type": "string",
+                        "description": "源仓库地址"
+                      },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -11394,7 +11481,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -11474,9 +11561,13 @@
                       "address": {
                         "type": "string"
                       },
+                      "git_address": {
+                        "type": "string",
+                        "description": "源仓库地址"
+                      },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "is_deprecated": {
                         "type": "boolean"
@@ -11704,7 +11795,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -11818,7 +11909,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -11932,7 +12023,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -12046,7 +12137,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -12160,7 +12251,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "last_pusher": {
                         "type": "object",
@@ -12267,7 +12358,7 @@
                 "enum": [
                   "docker",
                   "helm",
-                  "docker-model",
+                  "dockermodel",
                   "maven",
                   "npm",
                   "ohpm",
@@ -12326,7 +12417,7 @@
                 "enum": [
                   "docker",
                   "helm",
-                  "docker-model",
+                  "dockermodel",
                   "maven",
                   "npm",
                   "ohpm",
@@ -12557,6 +12648,9 @@
                             }
                           }
                         },
+                        "git_address": {
+                          "type": "string"
+                        },
                         "has_provenance": {
                           "type": "boolean"
                         },
@@ -12627,14 +12721,14 @@
                       }
                     }
                   },
-                  "docker_model": {
+                  "dockermodel": {
                     "type": "array",
                     "items": {
                       "properties": {
                         "address": {
                           "type": "string"
                         },
-                        "docker_model_config": {
+                        "config": {
                           "type": "object",
                           "properties": {
                             "architecture": {
@@ -12668,13 +12762,16 @@
                             }
                           }
                         },
-                        "docker_model_descriptor": {
+                        "descriptor": {
                           "type": "object",
                           "properties": {
                             "created": {
                               "type": "string"
                             }
                           }
+                        },
+                        "git_address": {
+                          "type": "string"
                         },
                         "has_provenance": {
                           "type": "boolean"
@@ -12773,6 +12870,9 @@
                           "type": "string"
                         },
                         "digest": {
+                          "type": "string"
+                        },
+                        "git_address": {
                           "type": "string"
                         },
                         "has_provenance": {
@@ -13466,7 +13566,7 @@
         "method": "post",
         "category": "ai",
         "filename": "ai-chat-completions",
-        "summary": "AI 对话。调用者需有代码写权限（CI 中使用 CNB_TOKEN 不检查写权限）。AI chat completions. Requires caller to have repo write permission (except when using CNB_TOKEN in CI).",
+        "summary": "AI 对话。调用者需有代码写权限（CNB_TOKEN 仅需读权限，部署令牌不检查读写权限）。AI chat completions. Requires caller to have repo write permission.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
         "help": {
           "parameter": {
@@ -13744,6 +13844,9 @@
                 "items": {
                   "type": "object",
                   "properties": {
+                    "created_at": {
+                      "type": "string"
+                    },
                     "id": {
                       "type": "string"
                     },
@@ -13975,7 +14078,7 @@
                   },
                   "message": {
                     "type": "string",
-                    "description": "徽章右侧显示内容"
+                    "description": "徽章右侧显示��容"
                   },
                   "sha": {
                     "type": "string",
@@ -14933,7 +15036,7 @@
               },
               "ref_with_path": {
                 "type": "string",
-                "description": "包含路径的Git引用。格式：`分支名`,`标签名`,`提交哈希`,`分支名/文件路径`",
+                "description": "包含路径的Git引用。格式：`分支名`,`标签名`,`提交哈希`,`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
                 "name": "ref_with_path",
                 "required": true
               }
@@ -15275,7 +15378,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
@@ -15475,7 +15578,7 @@
               },
               "branch": {
                 "type": "string",
-                "description": "分支名称。",
+                "description": "分支名��。",
                 "name": "branch",
                 "required": true
               }
@@ -15493,6 +15596,10 @@
                       "author": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -15597,7 +15704,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交��验证信息。"
+                            "description": "提交的验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -15605,6 +15712,10 @@
                       "committer": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -16254,6 +16365,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -16288,6 +16403,14 @@
                     "download_count": {
                       "type": "number",
                       "description": "下载次数。"
+                    },
+                    "hash_algo": {
+                      "type": "string",
+                      "description": "附件哈希算法。"
+                    },
+                    "hash_value": {
+                      "type": "string",
+                      "description": "附件哈希值。"
                     },
                     "id": {
                       "type": "string",
@@ -16698,7 +16821,7 @@
                   "properties": {
                     "context": {
                       "type": "string",
-                      "description": "提交状态上下文标识符。"
+                      "description": "提交状���上下文标识符。"
                     },
                     "created_at": {
                       "type": "string",
@@ -16830,7 +16953,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
@@ -16848,6 +16971,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -16952,7 +17079,7 @@
                               "description": "验证时间。"
                             }
                           },
-                          "description": "提交��验证信息。"
+                          "description": "提交的验证信息。"
                         }
                       },
                       "description": "提交的详细信息。"
@@ -16960,6 +17087,10 @@
                     "committer": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -17085,6 +17216,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -17189,7 +17324,7 @@
                             "description": "验证时间。"
                           }
                         },
-                        "description": "提交��验证信息。"
+                        "description": "提交的验证信息。"
                       }
                     },
                     "description": "提交的详细信息。"
@@ -17197,6 +17332,10 @@
                   "committer": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -17324,6 +17463,10 @@
                       "author": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -17428,7 +17571,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交��验证信息。"
+                            "description": "提交的验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -17436,6 +17579,10 @@
                       "committer": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -17485,6 +17632,10 @@
                         "author": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -17589,7 +17740,7 @@
                                   "description": "验证时间。"
                                 }
                               },
-                              "description": "提交��验证信息。"
+                              "description": "提交的验证信息。"
                             }
                           },
                           "description": "提交的详细信息。"
@@ -17597,6 +17748,10 @@
                         "committer": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -17690,6 +17845,10 @@
                       "author": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -17794,7 +17953,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交��验证信息。"
+                            "description": "提交的验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -17802,6 +17961,10 @@
                       "committer": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -17850,6 +18013,10 @@
                       "author": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -17954,7 +18121,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交��验证信息。"
+                            "description": "提交的验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -17962,6 +18129,10 @@
                       "committer": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -18464,7 +18635,7 @@
               },
               "ref_with_path": {
                 "type": "string",
-                "description": "包含路径的Git引用。格式：`分支名`,`标签名`,`提交哈希`,`分支名/文件路径`",
+                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
                 "name": "ref_with_path",
                 "required": true
               }
@@ -18852,7 +19023,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
@@ -18873,6 +19044,10 @@
                         "author": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -18977,7 +19152,7 @@
                                   "description": "验证时间。"
                                 }
                               },
-                              "description": "提交��验证信息。"
+                              "description": "提交的验证信息。"
                             }
                           },
                           "description": "提交的详细信息。"
@@ -18985,6 +19160,10 @@
                         "committer": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -19170,6 +19349,10 @@
                       "author": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -19274,7 +19457,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交��验证信息。"
+                            "description": "提交的验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -19282,6 +19465,10 @@
                       "committer": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -19450,6 +19637,10 @@
                       "author": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -19554,7 +19745,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交��验证信息。"
+                            "description": "提交的验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -19562,6 +19753,10 @@
                       "committer": {
                         "type": "object",
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -19931,7 +20126,7 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表���List pull requests by numbers.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
@@ -19964,8 +20159,21 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
+                          "email": {
+                            "type": "string",
+                            "description": "用户邮箱。"
+                          },
+                          "freeze": {
+                            "type": "boolean",
+                            "description": "是否冻结。"
+                          },
                           "is_npc": {
-                            "type": "boolean"
+                            "type": "boolean",
+                            "description": "是否是 NPC。"
                           },
                           "nickname": {
                             "type": "string",
@@ -19982,8 +20190,21 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -20034,7 +20255,7 @@
                     },
                     "blocked_on": {
                       "type": "string",
-                      "description": "阻塞原因。"
+                      "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                     },
                     "created_at": {
                       "type": "string",
@@ -20106,13 +20327,26 @@
                     },
                     "mergeable_state": {
                       "type": "string",
-                      "description": "可合并状态。枚举值：`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                      "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
                     },
                     "merged_by": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -20155,8 +20389,21 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
+                          "email": {
+                            "type": "string",
+                            "description": "用户邮箱。"
+                          },
+                          "freeze": {
+                            "type": "boolean",
+                            "description": "是否冻结。"
+                          },
                           "is_npc": {
-                            "type": "boolean"
+                            "type": "boolean",
+                            "description": "是否是 NPC。"
                           },
                           "nickname": {
                             "type": "string",
@@ -20339,6 +20586,10 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
                           "email": {
                             "type": "string",
                             "description": "用户邮箱。"
@@ -20366,6 +20617,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -20427,7 +20682,7 @@
                     },
                     "blocked_on": {
                       "type": "string",
-                      "description": "阻塞原因。"
+                      "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                     },
                     "body": {
                       "type": "string",
@@ -20511,11 +20766,15 @@
                     },
                     "mergeable_state": {
                       "type": "string",
-                      "description": "可合并状态。枚举值：`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                      "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
                     },
                     "merged_by": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -20691,6 +20950,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -20752,7 +21015,7 @@
                   },
                   "blocked_on": {
                     "type": "string",
-                    "description": "阻塞原因。"
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                   },
                   "body": {
                     "type": "string",
@@ -20822,9 +21085,17 @@
                     },
                     "description": "关联的标签列表。"
                   },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
                   "merged_by": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -20863,6 +21134,10 @@
                         "user": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -20983,6 +21258,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -21044,7 +21323,7 @@
                   },
                   "blocked_on": {
                     "type": "string",
-                    "description": "阻塞原因。"
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                   },
                   "body": {
                     "type": "string",
@@ -21114,9 +21393,17 @@
                     },
                     "description": "关联的标签列表。"
                   },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
                   "merged_by": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -21155,6 +21442,10 @@
                         "user": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -21297,6 +21588,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -21358,7 +21653,7 @@
                   },
                   "blocked_on": {
                     "type": "string",
-                    "description": "阻塞原因。"
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                   },
                   "body": {
                     "type": "string",
@@ -21428,9 +21723,17 @@
                     },
                     "description": "关联的标签列表。"
                   },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
                   "merged_by": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -21469,6 +21772,10 @@
                         "user": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -21588,6 +21895,10 @@
                 "items": {
                   "type": "object",
                   "properties": {
+                    "avatar": {
+                      "type": "string",
+                      "description": "用户头像。"
+                    },
                     "email": {
                       "type": "string",
                       "description": "用户邮箱。"
@@ -21711,6 +22022,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -21772,7 +22087,7 @@
                   },
                   "blocked_on": {
                     "type": "string",
-                    "description": "阻塞原因。"
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                   },
                   "body": {
                     "type": "string",
@@ -21842,9 +22157,17 @@
                     },
                     "description": "关联的标签列表。"
                   },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
                   "merged_by": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -21883,6 +22206,10 @@
                         "user": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -22020,6 +22347,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -22081,7 +22412,7 @@
                   },
                   "blocked_on": {
                     "type": "string",
-                    "description": "阻塞原因。"
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                   },
                   "body": {
                     "type": "string",
@@ -22151,9 +22482,17 @@
                     },
                     "description": "关联的标签列表。"
                   },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
                   "merged_by": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -22192,6 +22531,10 @@
                         "user": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -22416,6 +22759,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -22471,6 +22818,10 @@
                             "type": "array",
                             "items": {
                               "properties": {
+                                "avatar": {
+                                  "type": "string",
+                                  "description": "用户头像。"
+                                },
                                 "email": {
                                   "type": "string",
                                   "description": "用户邮箱。"
@@ -22603,6 +22954,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -22658,6 +23013,10 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
                               "email": {
                                 "type": "string",
                                 "description": "用户邮箱。"
@@ -22754,7 +23113,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库��称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -22781,6 +23140,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -22836,6 +23199,10 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
                               "email": {
                                 "type": "string",
                                 "description": "用户邮箱。"
@@ -22973,6 +23340,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -23028,6 +23399,10 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
                               "email": {
                                 "type": "string",
                                 "description": "用户邮箱。"
@@ -23176,7 +23551,7 @@
                         },
                         "updated_at": {
                           "type": "string",
-                          "description": "最后更新时间���"
+                          "description": "最后更新时间。"
                         }
                       }
                     },
@@ -23285,6 +23660,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -23389,7 +23768,7 @@
                               "description": "验证时间。"
                             }
                           },
-                          "description": "提交��验证信息。"
+                          "description": "提交的验证信息。"
                         }
                       },
                       "description": "提交的详细信息。"
@@ -23397,6 +23776,10 @@
                     "committer": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -24308,6 +24691,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -24641,6 +25028,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -24740,6 +25131,10 @@
                             "type": "array",
                             "items": {
                               "properties": {
+                                "avatar": {
+                                  "type": "string",
+                                  "description": "用户头像。"
+                                },
                                 "email": {
                                   "type": "string",
                                   "description": "用户邮箱。"
@@ -24906,6 +25301,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -25005,6 +25404,10 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
                               "email": {
                                 "type": "string",
                                 "description": "用户邮箱。"
@@ -25360,7 +25763,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "分页页大小，输入值小于0，则调整为10;输入值大于100，则调整为100。",
                 "name": "page_size",
                 "required": false
@@ -25452,8 +25855,21 @@
                       "type": "array",
                       "items": {
                         "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "description": "用户头像。"
+                          },
+                          "email": {
+                            "type": "string",
+                            "description": "用户邮箱。"
+                          },
+                          "freeze": {
+                            "type": "boolean",
+                            "description": "是否冻结。"
+                          },
                           "is_npc": {
-                            "type": "boolean"
+                            "type": "boolean",
+                            "description": "是否是 NPC。"
                           },
                           "nickname": {
                             "type": "string",
@@ -25470,8 +25886,21 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -25526,7 +25955,7 @@
                     },
                     "last_acted_at": {
                       "type": "string",
-                      "description": "Issue最后活动时间���"
+                      "description": "Issue最后活动时间。"
                     },
                     "number": {
                       "type": "string",
@@ -25638,7 +26067,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Issue处理人列表，最大限制为8。示例：`[\"处��人1\",\"处理人2\"]`"
+                    "description": "Issue处理人列表，最大限制为8。示例：`[\"处理人1\",\"处理人2\"]`"
                   },
                   "body": {
                     "type": "string",
@@ -25685,8 +26114,21 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -25703,8 +26145,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -25741,9 +26196,69 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
                         "color": {
                           "type": "string",
                           "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
                         },
                         "description": {
                           "type": "string",
@@ -25759,7 +26274,7 @@
                         }
                       }
                     },
-                    "description": "Issue标签列表，最多支持10个标签。"
+                    "description": "Issue标签列表（含创建者和贴标者信息）。"
                   },
                   "last_acted_at": {
                     "type": "string",
@@ -25879,8 +26394,21 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -25897,8 +26425,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -25935,9 +26476,69 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
                         "color": {
                           "type": "string",
                           "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
                         },
                         "description": {
                           "type": "string",
@@ -25953,7 +26554,7 @@
                         }
                       }
                     },
-                    "description": "Issue标签列表，最多支持10个标签。"
+                    "description": "Issue标签列表（含创建者和贴标者信息）。"
                   },
                   "last_acted_at": {
                     "type": "string",
@@ -26111,8 +26712,21 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -26129,8 +26743,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -26167,9 +26794,69 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
                         "color": {
                           "type": "string",
                           "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
                         },
                         "description": {
                           "type": "string",
@@ -26185,7 +26872,7 @@
                         }
                       }
                     },
-                    "description": "Issue标签列表，最多支持10个标签。"
+                    "description": "Issue标签列表（含创建者和贴标者信息）。"
                   },
                   "last_acted_at": {
                     "type": "string",
@@ -26303,8 +26990,21 @@
                 "items": {
                   "type": "object",
                   "properties": {
+                    "avatar": {
+                      "type": "string",
+                      "description": "用户头像。"
+                    },
+                    "email": {
+                      "type": "string",
+                      "description": "用户邮箱。"
+                    },
+                    "freeze": {
+                      "type": "boolean",
+                      "description": "是否冻结。"
+                    },
                     "is_npc": {
-                      "type": "boolean"
+                      "type": "boolean",
+                      "description": "是否是 NPC。"
                     },
                     "nickname": {
                       "type": "string",
@@ -26418,8 +27118,21 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -26436,8 +27149,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -26474,9 +27200,69 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
                         "color": {
                           "type": "string",
                           "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
                         },
                         "description": {
                           "type": "string",
@@ -26492,7 +27278,7 @@
                         }
                       }
                     },
-                    "description": "Issue标签列表，最多支持10个标签。"
+                    "description": "Issue标签列表（含创建者和贴标者信息）。"
                   },
                   "last_acted_at": {
                     "type": "string",
@@ -26629,8 +27415,21 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -26647,8 +27446,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -26685,9 +27497,69 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
                         "color": {
                           "type": "string",
                           "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
                         },
                         "description": {
                           "type": "string",
@@ -26703,7 +27575,7 @@
                         }
                       }
                     },
-                    "description": "Issue标签列表，最多支持10个标签。"
+                    "description": "Issue标签列表（含创建者和贴标者信息）。"
                   },
                   "last_acted_at": {
                     "type": "string",
@@ -26840,8 +27712,21 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -26858,8 +27743,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -26896,9 +27794,69 @@
                     "type": "array",
                     "items": {
                       "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
                         "color": {
                           "type": "string",
                           "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
                         },
                         "description": {
                           "type": "string",
@@ -26914,7 +27872,7 @@
                         }
                       }
                     },
-                    "description": "Issue标签列表，最多支持10个标签。"
+                    "description": "Issue标签列表（含创建者和贴标者信息）。"
                   },
                   "last_acted_at": {
                     "type": "string",
@@ -27144,8 +28102,21 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
                         "is_npc": {
-                          "type": "boolean"
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
                         },
                         "nickname": {
                           "type": "string",
@@ -27190,8 +28161,21 @@
                             "type": "array",
                             "items": {
                               "properties": {
+                                "avatar": {
+                                  "type": "string",
+                                  "description": "用户头像。"
+                                },
+                                "email": {
+                                  "type": "string",
+                                  "description": "用户邮箱。"
+                                },
+                                "freeze": {
+                                  "type": "boolean",
+                                  "description": "是否冻结。"
+                                },
                                 "is_npc": {
-                                  "type": "boolean"
+                                  "type": "boolean",
+                                  "description": "是否是 NPC。"
                                 },
                                 "nickname": {
                                   "type": "string",
@@ -27313,8 +28297,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -27359,8 +28356,21 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
+                              "email": {
+                                "type": "string",
+                                "description": "用户邮箱。"
+                              },
+                              "freeze": {
+                                "type": "boolean",
+                                "description": "是否冻结。"
+                              },
                               "is_npc": {
-                                "type": "boolean"
+                                "type": "boolean",
+                                "description": "是否是 NPC。"
                               },
                               "nickname": {
                                 "type": "string",
@@ -27473,8 +28483,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -27519,8 +28542,21 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
+                              "email": {
+                                "type": "string",
+                                "description": "用户邮箱。"
+                              },
+                              "freeze": {
+                                "type": "boolean",
+                                "description": "是否冻结。"
+                              },
                               "is_npc": {
-                                "type": "boolean"
+                                "type": "boolean",
+                                "description": "是否是 NPC。"
                               },
                               "nickname": {
                                 "type": "string",
@@ -27647,8 +28683,21 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
                       "is_npc": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
                       },
                       "nickname": {
                         "type": "string",
@@ -27693,8 +28742,21 @@
                           "type": "array",
                           "items": {
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
+                              "email": {
+                                "type": "string",
+                                "description": "用户邮箱。"
+                              },
+                              "freeze": {
+                                "type": "boolean",
+                                "description": "是否冻结。"
+                              },
                               "is_npc": {
-                                "type": "boolean"
+                                "type": "boolean",
+                                "description": "是否是 NPC。"
                               },
                               "nickname": {
                                 "type": "string",
@@ -27801,7 +28863,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
@@ -28343,7 +29405,7 @@
                         }
                       }
                     },
-                    "description": "Issue自定义属性列表。"
+                    "description": "Issue自定义属性列表���"
                   }
                 }
               }
@@ -28795,7 +29857,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "pagination page size",
                 "name": "page_size",
                 "required": false
@@ -29224,7 +30286,7 @@
               },
               "page_size": {
                 "type": "number",
-                "default": 30,
+                "default": 10,
                 "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
@@ -29259,6 +30321,14 @@
                             "type": "number",
                             "description": "下载次数。"
                           },
+                          "hash_algo": {
+                            "type": "string",
+                            "description": "附件哈希算法。"
+                          },
+                          "hash_value": {
+                            "type": "string",
+                            "description": "附件哈希值。"
+                          },
                           "id": {
                             "type": "string",
                             "description": "附件唯一标识符。"
@@ -29282,6 +30352,10 @@
                           "uploader": {
                             "type": "object",
                             "properties": {
+                              "avatar": {
+                                "type": "string",
+                                "description": "用户头像。"
+                              },
                               "email": {
                                 "type": "string",
                                 "description": "用户邮箱。"
@@ -29316,6 +30390,10 @@
                     "author": {
                       "type": "object",
                       "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
                         "email": {
                           "type": "string",
                           "description": "用户邮箱。"
@@ -29518,6 +30596,14 @@
                           "type": "number",
                           "description": "下载次数。"
                         },
+                        "hash_algo": {
+                          "type": "string",
+                          "description": "附件哈希算法。"
+                        },
+                        "hash_value": {
+                          "type": "string",
+                          "description": "附件哈希值。"
+                        },
                         "id": {
                           "type": "string",
                           "description": "附件唯一标识符。"
@@ -29541,6 +30627,10 @@
                         "uploader": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -29575,6 +30665,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -29787,6 +30881,14 @@
                           "type": "number",
                           "description": "下载次数。"
                         },
+                        "hash_algo": {
+                          "type": "string",
+                          "description": "附件哈希算法。"
+                        },
+                        "hash_value": {
+                          "type": "string",
+                          "description": "附件哈希值。"
+                        },
                         "id": {
                           "type": "string",
                           "description": "附件唯一标识符。"
@@ -29810,6 +30912,10 @@
                         "uploader": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -29844,6 +30950,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -30013,6 +31123,14 @@
                           "type": "number",
                           "description": "下载次数。"
                         },
+                        "hash_algo": {
+                          "type": "string",
+                          "description": "附件哈希算法。"
+                        },
+                        "hash_value": {
+                          "type": "string",
+                          "description": "附件哈希值。"
+                        },
                         "id": {
                           "type": "string",
                           "description": "附件唯一标识符。"
@@ -30036,6 +31154,10 @@
                         "uploader": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -30070,6 +31192,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -30239,6 +31365,14 @@
                           "type": "number",
                           "description": "下载次数。"
                         },
+                        "hash_algo": {
+                          "type": "string",
+                          "description": "附件哈希算法。"
+                        },
+                        "hash_value": {
+                          "type": "string",
+                          "description": "附件哈希值。"
+                        },
                         "id": {
                           "type": "string",
                           "description": "附件唯一标识符。"
@@ -30262,6 +31396,10 @@
                         "uploader": {
                           "type": "object",
                           "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
                             "email": {
                               "type": "string",
                               "description": "用户邮箱。"
@@ -30296,6 +31434,10 @@
                   "author": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -30877,6 +32019,14 @@
                     "type": "number",
                     "description": "下载次数。"
                   },
+                  "hash_algo": {
+                    "type": "string",
+                    "description": "附件哈希算法。"
+                  },
+                  "hash_value": {
+                    "type": "string",
+                    "description": "附件哈希值。"
+                  },
                   "id": {
                     "type": "string",
                     "description": "附件唯一标识符。"
@@ -30900,6 +32050,10 @@
                   "uploader": {
                     "type": "object",
                     "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
                       "email": {
                         "type": "string",
                         "description": "用户邮箱。"
@@ -31093,7 +32247,7 @@
               },
               "tab": {
                 "type": "string",
-                "description": "查询类型下开启或忽略的各风险类型概��数量,可选值：open,ignore,all，默认all",
+                "description": "查询类型下开启或忽略的各风险类型概览数量,可选值：open,ignore,all，默认all",
                 "name": "tab",
                 "required": false
               }
@@ -31151,6 +32305,31 @@
                       "open": {
                         "type": "number",
                         "description": "开启中问题数量"
+                      }
+                    }
+                  },
+                  "code_license": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean",
+                        "description": "是否开启 License 扫描"
+                      },
+                      "high_risk_cnt": {
+                        "type": "number",
+                        "description": "高风险 License 数量"
+                      },
+                      "low_risk_cnt": {
+                        "type": "number",
+                        "description": "低风险 License 数量"
+                      },
+                      "medium_risk_cnt": {
+                        "type": "number",
+                        "description": "中风险 License 数量"
+                      },
+                      "na_risk_cnt": {
+                        "type": "number",
+                        "description": "未知风险 License 数量"
                       }
                     }
                   },
@@ -31254,6 +32433,14 @@
                       "code_issue_risk_cnt": {
                         "type": "number",
                         "description": "源码扫描风险数量 (严重+高风险）"
+                      },
+                      "code_license_enable": {
+                        "type": "boolean",
+                        "description": "是否开启代码 License 扫描"
+                      },
+                      "code_license_risk_cnt": {
+                        "type": "number",
+                        "description": "License风险数量 (高风险）"
                       },
                       "code_sensitive_enable": {
                         "type": "boolean",
@@ -32066,7 +33253,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀���仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }

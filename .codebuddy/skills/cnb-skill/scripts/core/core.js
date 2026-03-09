@@ -31,11 +31,10 @@ async function formatResponse(response) {
   return responseData;
 }
 async function clientFetch(data) {
-  const protocol = process.env.CNB_OPENAPI_PROTOCOL || CNB_DEFAULT_PROTOCOL;
-  const domain = process.env.CNB_OPENAPI_DOMAIN || CNB_DEFAULT_DOMAIN;
-  const url = `${protocol}://${domain}${data.url}`;
+  const url = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
   const urlParse = new URL(url);
   if (data.params) {
+    // eslint-disable-next-line no-restricted-syntax
     for (const key in data.params) {
       urlParse.searchParams.append(key, data.params[key]);
     }
