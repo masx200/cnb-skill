@@ -17,7 +17,7 @@
 该skills依赖cnb-cli工具库，在使用该skills前，请先在环境中安装cnb-cli
 
 ```bash
-npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/     
+npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g  
 ```
 
 ## 安装方式

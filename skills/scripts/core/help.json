@@ -1013,7 +1013,7 @@
                       "PreventRepositoryArchival 禁止归档仓库",
                       "PreventOrganizationTransfer 禁止转移组织",
                       "PreventRepositoryTransfer 禁止转移仓库",
-                      "PreventMissionTransfer 禁止转移任务集",
+                      "PreventMissionTransfer 禁止转移��务集",
                       "PreventRegistryTransfer 禁止转移制品库",
                       "UseGroupGitQuota 是否使用组织的仓库配额",
                       "UseGroupGitObjectLimit 是否使用组织的仓库对象限制",
@@ -1073,7 +1073,7 @@
                       "PreventRepositoryArchival 禁止归档仓库",
                       "PreventOrganizationTransfer 禁止转移组织",
                       "PreventRepositoryTransfer 禁止转移仓库",
-                      "PreventMissionTransfer 禁止转移任务集",
+                      "PreventMissionTransfer 禁止转移��务集",
                       "PreventRegistryTransfer 禁止转移制品库",
                       "UseGroupGitQuota 是否使用组织的仓库配额",
                       "UseGroupGitObjectLimit 是否使用组织的仓库对象限制",
@@ -1127,7 +1127,7 @@
                   },
                   "hide_members": {
                     "type": "number",
-                    "description": "��否对外隐藏组织成员，0 - 否, 1 - 是"
+                    "description": "是否对外隐藏组织成员，0 - 否, 1 - 是"
                   },
                   "hide_sub_groups": {
                     "type": "number",
@@ -3910,7 +3910,7 @@
               },
               "descendant": {
                 "type": "string",
-                "description": "查全部/查询直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
+                "description": "查全部/���询直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
                 "name": "descendant",
                 "required": false,
                 "enum": [
@@ -6940,7 +6940,7 @@
         "category": "members",
         "filename": "add-members-of-mission",
         "summary": "添加成员。Add members.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "description": "访问令牌调用此接口需包含以下��限。Required permissions for access token. mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7252,7 +7252,7 @@
         "method": "get",
         "category": "members",
         "filename": "list-members-of-repo",
-        "summary": "获取指定仓库内的所有直接成员。List all direct members within specified repository.",
+        "summary": "获取指定仓库内的所有直接���员。List all direct members within specified repository.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
@@ -11154,7 +11154,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
+                        "description": "HasProvenance 是否有��生证明.\nPypi和Conan制品由于一个标签对应多个出生证明，因此该字段是无意义的."
                       },
                       "image": {
                         "type": "object",
@@ -13605,7 +13605,7 @@
                   },
                   "source": {
                     "type": "string",
-                    "description": "需求来源，默认为 issue，其他来源的需求可写上，会出现在代码提交日志的���述信息里"
+                    "description": "需求来源，默认为 issue，其他来源的需求可写上，会出现在代码提交日志的描述信息里"
                   },
                   "title": {
                     "type": "string",
@@ -15597,7 +15597,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交的验证信息。"
+                            "description": "提交��验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -16952,7 +16952,7 @@
                               "description": "验证时间。"
                             }
                           },
-                          "description": "提交的验证信息。"
+                          "description": "提交��验证信息。"
                         }
                       },
                       "description": "提交的详细信息。"
@@ -17189,7 +17189,7 @@
                             "description": "验证时间。"
                           }
                         },
-                        "description": "提交的验证信息。"
+                        "description": "提交��验证信息。"
                       }
                     },
                     "description": "提交的详细信息。"
@@ -17428,7 +17428,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交的验证信息。"
+                            "description": "提交��验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -17589,7 +17589,7 @@
                                   "description": "验证时间。"
                                 }
                               },
-                              "description": "提交的验证信息。"
+                              "description": "提交��验证信息。"
                             }
                           },
                           "description": "提交的详细信息。"
@@ -17794,7 +17794,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交的验证信息。"
+                            "description": "提交��验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -17954,7 +17954,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交的验证信息。"
+                            "description": "提交��验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -18977,7 +18977,7 @@
                                   "description": "验证时间。"
                                 }
                               },
-                              "description": "提交的验证信息。"
+                              "description": "提交��验证信息。"
                             }
                           },
                           "description": "提交的详细信息。"
@@ -19274,7 +19274,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交的验证信息。"
+                            "description": "提交��验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -19554,7 +19554,7 @@
                                 "description": "验证时间。"
                               }
                             },
-                            "description": "提交的验证信息。"
+                            "description": "提交��验证信息。"
                           }
                         },
                         "description": "提交的详细信息。"
@@ -19780,7 +19780,7 @@
         "category": "git",
         "filename": "get-presigned-lfs-download-link",
         "summary": "获取 git lfs 文件下载链接",
-        "description": "访问令牌调用此接口���包含以下权限。Required permissions for access token. repo-code:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -19910,7 +19910,7 @@
               },
               "imgPath": {
                 "type": "string",
-                "description": "图片���问链接的imgs后半部分，比如链接是 https://cnb.cool/cnb/feedback/-/imgs/abc/1234abcd.png，imgPath 就是 abc/1234abcd.png。",
+                "description": "图片访问链接的imgs后半部分，比如链接是 https://cnb.cool/cnb/feedback/-/imgs/abc/1234abcd.png，imgPath 就是 abc/1234abcd.png。",
                 "name": "imgPath",
                 "required": true
               }
@@ -22754,7 +22754,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库��称`",
                 "name": "repo",
                 "required": true
               },
@@ -23176,7 +23176,7 @@
                         },
                         "updated_at": {
                           "type": "string",
-                          "description": "最后更新时间。"
+                          "description": "最后更新时间���"
                         }
                       }
                     },
@@ -23389,7 +23389,7 @@
                               "description": "验证时间。"
                             }
                           },
-                          "description": "提交的验证信息。"
+                          "description": "提交��验证信息。"
                         }
                       },
                       "description": "提交的详细信息。"
@@ -25526,7 +25526,7 @@
                     },
                     "last_acted_at": {
                       "type": "string",
-                      "description": "Issue最后活动时间。"
+                      "description": "Issue最后活动时间���"
                     },
                     "number": {
                       "type": "string",
@@ -25638,7 +25638,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Issue处理人列表，最大限制为8。示例：`[\"处理人1\",\"处理人2\"]`"
+                    "description": "Issue处理人列表，最大限制为8。示例：`[\"处��人1\",\"处理人2\"]`"
                   },
                   "body": {
                     "type": "string",
@@ -25863,7 +25863,7 @@
               },
               "number": {
                 "type": "number",
-                "description": "Issue唯一标识编号��",
+                "description": "Issue唯一标识编号。",
                 "name": "number",
                 "required": true
               }
@@ -28207,7 +28207,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称���格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -31093,7 +31093,7 @@
               },
               "tab": {
                 "type": "string",
-                "description": "查询类型下开启或忽略的各风险类型概览数量,可选值：open,ignore,all，默认all",
+                "description": "查询类型下开启或忽略的各风险类型概��数量,可选值：open,ignore,all，默认all",
                 "name": "tab",
                 "required": false
               }

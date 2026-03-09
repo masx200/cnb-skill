@@ -125,10 +125,10 @@ CNB OpenAPI CLI 工具\n
   --help (可选)   显示此帮助文档
 
 使用示例：
-  node ./skills/scripts/core --help
-  node ./skills/scripts/core --module issues --help
-  node ./skills/scripts/core --module issues --tool list-issues --help
-  node ./skills/scripts/core --module issues --tool list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+  ${"npx cnb"} --help
+  ${"npx cnb"} --module issues --help
+  ${"npx cnb"} --module issues --tool list-issues --help
+  ${"npx cnb"} --module issues --tool list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
 `;
     console.log(helpMeg);
   }
