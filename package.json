@@ -8,12 +8,12 @@
     "gen:skill": "npx csg"
   },
   "bin": {
-    "cnb-cli": "./bin/cnb-cli.js"
+    "cnb-cli": ".bin/cnb-cli.js"
   },
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "skills": "^1.4.4",
-    "@tencent/cnb-api-generate": "^2.0.9"
+    "@tencent/cnb-api-generate": "^2.0.9",
+    "skills": "^1.4.4"
   }
 }
