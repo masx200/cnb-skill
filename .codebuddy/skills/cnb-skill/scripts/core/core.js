@@ -31,7 +31,8 @@ async function formatResponse(response) {
   return responseData;
 }
 async function clientFetch(data) {
-  const url = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
+  const domain = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
+  const url = `${domain}${data.url}`;
   const urlParse = new URL(url);
   if (data.params) {
     // eslint-disable-next-line no-restricted-syntax

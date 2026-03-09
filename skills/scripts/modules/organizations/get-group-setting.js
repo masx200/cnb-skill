@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.13
+ * @Version 2.0.14
  * @Source /{slug}/-/settings
  */
 
@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * group-manage:r
 * @tags Organizations
 * @name getGroupSetting
-* @summary 获取指定组织的配置详情。Get the configuration details for the specified organization.
+* @summary 获取指定组织的���置详情。Get the configuration details for the specified organization.
 * @request get:/{slug}/-/settings
 
 ----------------------------------

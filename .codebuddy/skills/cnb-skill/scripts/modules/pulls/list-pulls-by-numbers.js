@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.13
+ * @Version 2.0.14
  * @Source /{repo}/-/pull-in-batch
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-pr:r
 * @tags Pulls
 * @name listPullsByNumbers
-* @summary 根据 number 列表查询合并请求列表���List pull requests by numbers.
+* @summary 根据 number 列表查询合并请求列表。List pull requests by numbers.
 * @request get:/{repo}/-/pull-in-batch
 
 ----------------------------------

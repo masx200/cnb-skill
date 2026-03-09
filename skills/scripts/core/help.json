@@ -668,7 +668,7 @@
         "category": "organizations",
         "filename": "update-organization",
         "summary": "更新组织信息, 可更新的内容为: 组织描述, 组织展示名称, 组织网站, 组织联系邮箱。Updates organization information including: description, display name, website URL and contact email.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "description": "访问令牌调用此接口���包含以下权限。Required permissions for access token. group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -911,7 +911,7 @@
         "method": "get",
         "category": "organizations",
         "filename": "get-group-setting",
-        "summary": "获取指定组织的配置详情。Get the configuration details for the specified organization.",
+        "summary": "获取指定组织的���置详情。Get the configuration details for the specified organization.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
         "help": {
           "parameter": {
@@ -6214,7 +6214,7 @@
                 "properties": {
                   "codebuddy": {
                     "type": "string",
-                    "description": "CodeBuddy 国际版客户端 remote-ssh 访问 schema 地址"
+                    "description": "CodeBuddy 国际��客户端 remote-ssh 访问 schema 地址"
                   },
                   "codebuddycn": {
                     "type": "string",
@@ -7719,7 +7719,7 @@
         "category": "members",
         "filename": "list-member-access-level-of-repo",
         "summary": "获取指定仓库内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "description": "访��令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -8141,7 +8141,7 @@
         "method": "put",
         "category": "members",
         "filename": "update-outside-collaborators",
-        "summary": "更新���定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.",
+        "summary": "更新指定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
@@ -14078,7 +14078,7 @@
                   },
                   "message": {
                     "type": "string",
-                    "description": "徽章右侧显示��容"
+                    "description": "徽章右侧显示内容"
                   },
                   "sha": {
                     "type": "string",
@@ -16821,7 +16821,7 @@
                   "properties": {
                     "context": {
                       "type": "string",
-                      "description": "提交状���上下文标识符。"
+                      "description": "提交状态上下文标识符。"
                     },
                     "created_at": {
                       "type": "string",
@@ -18563,7 +18563,7 @@
                   },
                   "protected": {
                     "type": "boolean",
-                    "description": "分支是否是保护分支。"
+                    "description": "分支是否是保��分支。"
                   }
                 }
               }
@@ -20126,7 +20126,7 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表���List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
@@ -25522,7 +25522,7 @@
         "category": "pulls",
         "filename": "upload-files",
         "summary": "发起一个上传 files 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload files,returns upload URL.Use PUT to initiate a stream upload.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "description": "访问令牌调用此接口需包含���下权限。Required permissions for access token. repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25764,7 +25764,7 @@
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "分页页大小，输入值小于0，则调整为10;输入值大于100，则调整为100。",
+                "description": "分页页大小，输入值小于0，则调整为10;输入值大于100，则调��为100。",
                 "name": "page_size",
                 "required": false
               },
@@ -29405,7 +29405,7 @@
                         }
                       }
                     },
-                    "description": "Issue自定义属性列表���"
+                    "description": "Issue自定义属性列表。"
                   }
                 }
               }
@@ -30335,7 +30335,7 @@
                           },
                           "name": {
                             "type": "string",
-                            "description": "附件名称。"
+                            "description": "附件名称���"
                           },
                           "path": {
                             "type": "string",
@@ -30610,7 +30610,7 @@
                         },
                         "name": {
                           "type": "string",
-                          "description": "附件名称。"
+                          "description": "附件名称���"
                         },
                         "path": {
                           "type": "string",
@@ -30895,7 +30895,7 @@
                         },
                         "name": {
                           "type": "string",
-                          "description": "附件名称。"
+                          "description": "附件名称���"
                         },
                         "path": {
                           "type": "string",
@@ -31137,7 +31137,7 @@
                         },
                         "name": {
                           "type": "string",
-                          "description": "附件名称。"
+                          "description": "附件名称���"
                         },
                         "path": {
                           "type": "string",
@@ -31379,7 +31379,7 @@
                         },
                         "name": {
                           "type": "string",
-                          "description": "附件名称。"
+                          "description": "附件名称���"
                         },
                         "path": {
                           "type": "string",
@@ -32033,7 +32033,7 @@
                   },
                   "name": {
                     "type": "string",
-                    "description": "附件名称。"
+                    "description": "附件名称���"
                   },
                   "path": {
                     "type": "string",
@@ -32247,7 +32247,7 @@
               },
               "tab": {
                 "type": "string",
-                "description": "查询类型下开启或忽略的各风险类型概览数量,可选值：open,ignore,all，默认all",
+                "description": "查询类型下开启或忽略的各风险类型概览数量,可选值：open,ignore,all，���认all",
                 "name": "tab",
                 "required": false
               }
@@ -33253,7 +33253,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀���仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
