@@ -29,7 +29,7 @@ description: 提供与CNB（Cloud Native Build）OpenAPI的完整交互能力，
 在执行任何任务前，必须先运行以下命令获取最新的使用方式：
 
 ```bash
-node scripts/core/index.js --help
+npx cnb --help
 ```
 
 这将显示所有可用的模块及其工具列表。
@@ -38,21 +38,21 @@ node scripts/core/index.js --help
 使用 `--module` 参数查看特定模块的详细帮助：
 
 ```bash
-node scripts/core/index.js --module <模块名> -help
+npx cnb --module <模块名> -help
 ```
 
 ### 第三步：查看工具详细使用
 使用 `--module` 和 `--tool` 参数查看工具的详细参数说明：
 
 ```bash
-node scripts/core/index.js --module <模块名> --tool <工具名> --help
+npx cnb --module <模块名> --tool <工具名> --help
 ```
 
 ### 第四步：执行工具
 根据第三步获取的参数说明，执行工具：
 
 ```bash
-node scripts/core/index.js --module <模块名> --tool <工具名> --path '{"参数": "值"}' --query '{"参数": "值"}' --data '{"参数": "值"}'
+npx cnb --module <模块名> --tool <工具名> --path '{"参数": "值"}' --query '{"参数": "值"}' --data '{"参数": "值"}'
 ```
 
 **参数说明：**

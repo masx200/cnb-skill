@@ -14,6 +14,12 @@
 
 - Node.js 20.x 及以上版本
 
+该skills依赖cnb-cli工具库，在使用该skills前，请先在环境中安装cnb-cli
+
+```bash
+npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/     
+```
+
 ## 安装方式
 
 ### 使用Skills工具安装（推荐）

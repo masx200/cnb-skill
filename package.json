@@ -13,10 +13,10 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@tencent/cnb-api-generate": "^2.0.9",
+    "@tencent/cnb-api-generate": "^2.0.10",
     "skills": "^1.4.4"
   },
   "dependencies": {
-    "cnb-cli": "^0.0.3"
+    "cnb-cli": "^0.0.5"
   }
 }

@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.9
+ * @Version 2.0.10
  * @Source /{repo}/-/settings/pull-request
  */
 
@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:r
 * @tags GitSettings
 * @name getPullRequestSettings
-* @summary ���询仓库合并请求设置。List pull request settings.
+* @summary 查询仓库合并请求设置。List pull request settings.
 * @request get:/{repo}/-/settings/pull-request
 
 ----------------------------------
