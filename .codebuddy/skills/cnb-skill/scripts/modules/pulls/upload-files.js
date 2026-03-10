@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/upload/files
  */
 
@@ -33,7 +33,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访问令牌调用此接口需包含���下权限。Required permissions for access token. 
+* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
 * repo-contents:rw
 * @tags Pulls,Issues
 * @name uploadFiles
@@ -57,6 +57,14 @@ async function _default(repo, request, {
     url: `/${repo}/-/upload/files`,
     _apiTag: "/{repo}/-/upload/files",
     method: "post",
-    data: request
+    data: request,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{repo}/-/upload/files",
+      path: {
+        repo
+      },
+      body: request
+    }
   });
 }

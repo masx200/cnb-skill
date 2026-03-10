@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{mission}/-/settings/set_visibility
  */
 
@@ -63,6 +63,14 @@ async function _default({
     url: `/${mission}/-/settings/set_visibility`,
     _apiTag: "/{mission}/-/settings/set_visibility",
     method: "post",
-    params: query
+    params: query,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{mission}/-/settings/set_visibility",
+      path: {
+        mission
+      },
+      query: query
+    }
   });
 }

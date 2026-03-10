@@ -90,26 +90,3 @@ API 返回标准的 JSON 格式响应。请根据 HTTP 状态码判断请求是�
 - 500: 服务器内部错误
 
 当本地调用返回的 `status` 在 200 ~ 299 之间，只需要返回 `data` 内容给用户。只有当 `status >= 300` 时，才将 `status` 和 `trace` 返回给用户。
-
-#### 内容转换
-
-当用户请求获取issue或者pull request等类别的内容时，返回的数据中存在body字段，应该先将其`body`字段进行路径转换，再返回给用户。
-
-
-```bash
-node scripts/core/convertLink.js <body原始内容>
-```
-
-##### 示例
-
-**转换前：**
-```
-带有图片的内容
-<img width="2172" src="/-/imgs/vEI4iHhiIjK2mHJW6800vD/3d5403e5-6bd5-4633-a126-3ccab81fd79d.png" /> 
-```
-
-**转换后：**
-```
-带有图片的内容
-<img width="2172" src="https://cnb.cool/-/imgs/vEI4iHhiIjK2mHJW6800vD/3d5403e5-6bd5-4633-a126-3ccab81fd79d.png" /> 
-```

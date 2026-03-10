@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/pulls/{number}/labels/{name}
  */
 
@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
+* @description 访���令牌调用此接口需包含以下权限。Required permissions for access token. 
 * repo-pr:rw
 * @tags Pulls
 * @name deletePullLabel
@@ -63,6 +63,15 @@ async function _default({
     options: options,
     url: `/${repo}/-/pulls/${number}/labels/${name}`,
     _apiTag: "/{repo}/-/pulls/{number}/labels/{name}",
-    method: "delete"
+    method: "delete",
+    _originParams: {
+      method: "delete",
+      _apiTag: "/{repo}/-/pulls/{number}/labels/{name}",
+      path: {
+        repo,
+        number,
+        name
+      }
+    }
   });
 }

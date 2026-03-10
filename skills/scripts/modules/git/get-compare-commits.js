@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/git/compare/{base_head}
  */
 
@@ -62,6 +62,14 @@ async function _default({
     options: options,
     url: `/${repo}/-/git/compare/${base_head}`,
     _apiTag: "/{repo}/-/git/compare/{base_head}",
-    method: "get"
+    method: "get",
+    _originParams: {
+      method: "get",
+      _apiTag: "/{repo}/-/git/compare/{base_head}",
+      path: {
+        repo,
+        base_head
+      }
+    }
   });
 }

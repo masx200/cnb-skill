@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/settings/branch-protections/{id}
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:rw
 * @tags GitSettings
 * @name patchBranchProtection
-* @summary 更新仓库保护分支规则。Update branch protection rule.
+* @summary 更新仓���保护分支规则。Update branch protection rule.
 * @request patch:/{repo}/-/settings/branch-protections/{id}
 
 ----------------------------------
@@ -64,6 +64,15 @@ async function _default({
     url: `/${repo}/-/settings/branch-protections/${id}`,
     _apiTag: "/{repo}/-/settings/branch-protections/{id}",
     method: "patch",
-    data: branch_protection_form
+    data: branch_protection_form,
+    _originParams: {
+      method: "patch",
+      _apiTag: "/{repo}/-/settings/branch-protections/{id}",
+      path: {
+        repo,
+        id
+      },
+      body: branch_protection_form
+    }
   });
 }

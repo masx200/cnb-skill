@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/git/tags
  */
 
@@ -33,7 +33,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
+* @description 访问令牌调用此接口需包含以下权���。Required permissions for access token. 
 * repo-code:rw
 * @tags Git
 * @name createTag
@@ -57,6 +57,14 @@ async function _default(repo, post_tag_form, {
     url: `/${repo}/-/git/tags`,
     _apiTag: "/{repo}/-/git/tags",
     method: "post",
-    data: post_tag_form
+    data: post_tag_form,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{repo}/-/git/tags",
+      path: {
+        repo
+      },
+      body: post_tag_form
+    }
   });
 }

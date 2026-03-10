@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/build/status/{sn}
  */
 
@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
+* @description 访问令牌调用此接口需包含以下权限��Required permissions for access token. 
 * repo-cnb-trigger:r
 * @tags Build
 * @name getBuildStatus
@@ -62,6 +62,14 @@ async function _default({
     options: options,
     url: `/${repo}/-/build/status/${sn}`,
     _apiTag: "/{repo}/-/build/status/{sn}",
-    method: "get"
+    method: "get",
+    _originParams: {
+      method: "get",
+      _apiTag: "/{repo}/-/build/status/{sn}",
+      path: {
+        repo,
+        sn
+      }
+    }
   });
 }

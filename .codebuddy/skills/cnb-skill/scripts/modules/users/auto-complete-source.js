@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /user/autocomplete_source
  */
 
@@ -62,6 +62,11 @@ async function _default({
     url: "/user/autocomplete_source",
     _apiTag: "/user/autocomplete_source",
     method: "get",
-    params: query
+    params: query,
+    _originParams: {
+      method: "get",
+      _apiTag: "/user/autocomplete_source",
+      query: query
+    }
   });
 }

@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{slug}/-/outside-collaborators/{username}
  */
 
@@ -64,6 +64,15 @@ async function _default({
     url: `/${slug}/-/outside-collaborators/${username}`,
     _apiTag: "/{slug}/-/outside-collaborators/{username}",
     method: "put",
-    params: query
+    params: query,
+    _originParams: {
+      method: "put",
+      _apiTag: "/{slug}/-/outside-collaborators/{username}",
+      path: {
+        slug,
+        username
+      },
+      query: query
+    }
   });
 }

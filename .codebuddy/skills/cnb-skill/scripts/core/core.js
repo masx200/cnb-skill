@@ -4,9 +4,8 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-const CNB_DEFAULT_DOMAIN = 'api.cnb.cool';
-const CNB_DEFAULT_PROTOCOL = 'https';
-async function formatResponse(response) {
+var _fetchResponseHandler = require("./fetch-response-handler");
+async function formatResponse(data, response) {
   const responseData = {
     status: response.status,
     trace: response.headers.get('traceparent'),
@@ -27,6 +26,9 @@ async function formatResponse(response) {
     }
   } catch (err) {
     responseData.data = err?.message || 'Unknown Error';
+  }
+  if (responseData.status >= 200 && responseData.status < 300) {
+    return (0, _fetchResponseHandler.fetchResponseHandler)(data._originParams, responseData);
   }
   return responseData;
 }
@@ -49,7 +51,7 @@ async function clientFetch(data) {
       ...(data?.header || {})
     }
   });
-  return await formatResponse(response);
+  return await formatResponse(data, response);
 }
 var _default = exports.default = {
   request: clientFetch

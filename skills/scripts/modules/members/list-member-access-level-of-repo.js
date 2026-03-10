@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/members/{username}/access-level
  */
 
@@ -37,11 +37,11 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访��令牌调用此接口需包含以下权限。Required permissions for access token. 
+* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
 * repo-manage:r
 * @tags Members
 * @name listMemberAccessLevelOfRepo
-* @summary 获取指定仓库内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.
+* @summary 获取指定仓库内指定成员���权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.
 * @request get:/{repo}/-/members/{username}/access-level
 
 ----------------------------------
@@ -62,6 +62,14 @@ async function _default({
     options: options,
     url: `/${repo}/-/members/${username}/access-level`,
     _apiTag: "/{repo}/-/members/{username}/access-level",
-    method: "get"
+    method: "get",
+    _originParams: {
+      method: "get",
+      _apiTag: "/{repo}/-/members/{username}/access-level",
+      path: {
+        repo,
+        username
+      }
+    }
   });
 }

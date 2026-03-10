@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/settings/push-limit
  */
 
@@ -57,6 +57,14 @@ async function _default(repo, push_limit_form, {
     url: `/${repo}/-/settings/push-limit`,
     _apiTag: "/{repo}/-/settings/push-limit",
     method: "put",
-    data: push_limit_form
+    data: push_limit_form,
+    _originParams: {
+      method: "put",
+      _apiTag: "/{repo}/-/settings/push-limit",
+      path: {
+        repo
+      },
+      body: push_limit_form
+    }
   });
 }

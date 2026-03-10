@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{group}/-/members/access-level
  */
 
@@ -63,6 +63,14 @@ async function _default({
     url: `/${group}/-/members/access-level`,
     _apiTag: "/{group}/-/members/access-level",
     method: "get",
-    params: query
+    params: query,
+    _originParams: {
+      method: "get",
+      _apiTag: "/{group}/-/members/access-level",
+      path: {
+        group
+      },
+      query: query
+    }
   });
 }

@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /groups
  */
 
@@ -56,6 +56,11 @@ async function _default(request, {
     url: "/groups",
     _apiTag: "/groups",
     method: "post",
-    data: request
+    data: request,
+    _originParams: {
+      method: "post",
+      _apiTag: "/groups",
+      body: request
+    }
   });
 }

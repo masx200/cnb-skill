@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/releases/{release_id}/asset-upload-url
  */
 
@@ -64,6 +64,15 @@ async function _default({
     url: `/${repo}/-/releases/${release_id}/asset-upload-url`,
     _apiTag: "/{repo}/-/releases/{release_id}/asset-upload-url",
     method: "post",
-    data: create_release_asset_upload_url_form
+    data: create_release_asset_upload_url_form,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{repo}/-/releases/{release_id}/asset-upload-url",
+      path: {
+        repo,
+        release_id
+      },
+      body: create_release_asset_upload_url_form
+    }
   });
 }

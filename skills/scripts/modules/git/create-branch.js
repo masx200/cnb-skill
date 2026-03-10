@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/git/branches
  */
 
@@ -57,6 +57,14 @@ async function _default(repo, create_branch_form, {
     url: `/${repo}/-/git/branches`,
     _apiTag: "/{repo}/-/git/branches",
     method: "post",
-    data: create_branch_form
+    data: create_branch_form,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{repo}/-/git/branches",
+      path: {
+        repo
+      },
+      body: create_branch_form
+    }
   });
 }

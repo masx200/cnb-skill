@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/git/commit-annotations/{sha}
  */
 
@@ -64,6 +64,15 @@ async function _default({
     url: `/${repo}/-/git/commit-annotations/${sha}`,
     _apiTag: "/{repo}/-/git/commit-annotations/{sha}",
     method: "put",
-    data: put_commit_annotations_form
+    data: put_commit_annotations_form,
+    _originParams: {
+      method: "put",
+      _apiTag: "/{repo}/-/git/commit-annotations/{sha}",
+      path: {
+        repo,
+        sha
+      },
+      body: put_commit_annotations_form
+    }
   });
 }

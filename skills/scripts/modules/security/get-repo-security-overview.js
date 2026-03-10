@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/security/overview
  */
 
@@ -63,6 +63,14 @@ async function _default({
     url: `/${repo}/-/security/overview`,
     _apiTag: "/{repo}/-/security/overview",
     method: "get",
-    params: query
+    params: query,
+    _originParams: {
+      method: "get",
+      _apiTag: "/{repo}/-/security/overview",
+      path: {
+        repo
+      },
+      query: query
+    }
   });
 }

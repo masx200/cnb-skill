@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/pulls/{number}/assignees
  */
 
@@ -64,6 +64,15 @@ async function _default({
     url: `/${repo}/-/pulls/${number}/assignees`,
     _apiTag: "/{repo}/-/pulls/{number}/assignees",
     method: "delete",
-    data: delete_pull_assignees_form
+    data: delete_pull_assignees_form,
+    _originParams: {
+      method: "delete",
+      _apiTag: "/{repo}/-/pulls/{number}/assignees",
+      path: {
+        repo,
+        number
+      },
+      body: delete_pull_assignees_form
+    }
   });
 }

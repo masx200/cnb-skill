@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{repo}/-/pulls/{number}/reviews
  */
 
@@ -64,6 +64,15 @@ async function _default({
     url: `/${repo}/-/pulls/${number}/reviews`,
     _apiTag: "/{repo}/-/pulls/{number}/reviews",
     method: "post",
-    data: post_pull_review_form
+    data: post_pull_review_form,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{repo}/-/pulls/{number}/reviews",
+      path: {
+        repo,
+        number
+      },
+      body: post_pull_review_form
+    }
   });
 }

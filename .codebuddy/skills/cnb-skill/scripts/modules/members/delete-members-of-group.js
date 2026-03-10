@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{group}/-/members/{username}
  */
 
@@ -62,6 +62,14 @@ async function _default({
     options: options,
     url: `/${group}/-/members/${username}`,
     _apiTag: "/{group}/-/members/{username}",
-    method: "delete"
+    method: "delete",
+    _originParams: {
+      method: "delete",
+      _apiTag: "/{group}/-/members/{username}",
+      path: {
+        group,
+        username
+      }
+    }
   });
 }

@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.0.14
+ * @Version 2.1.1
  * @Source /{mission}/-/mission/view
  */
 
@@ -57,6 +57,14 @@ async function _default(mission, request, {
     url: `/${mission}/-/mission/view`,
     _apiTag: "/{mission}/-/mission/view",
     method: "post",
-    data: request
+    data: request,
+    _originParams: {
+      method: "post",
+      _apiTag: "/{mission}/-/mission/view",
+      path: {
+        mission
+      },
+      body: request
+    }
   });
 }
