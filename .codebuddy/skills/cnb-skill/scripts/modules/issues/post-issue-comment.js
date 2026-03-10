@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.1.3
+ * @Version 2.1.4
  * @Source /{repo}/-/issues/{number}/comments
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-notes:rw
 * @tags Issues
 * @name postIssueComment
-* @summary 创建一个 issue 评���。Create an issue comment.
+* @summary 创建一个 issue 评论。Create an issue comment.
 * @request post:/{repo}/-/issues/{number}/comments
 
 ----------------------------------
