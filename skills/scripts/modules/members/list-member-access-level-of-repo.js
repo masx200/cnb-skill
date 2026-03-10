@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:r
 * @tags Members
 * @name listMemberAccessLevelOfRepo
-* @summary 获取指定仓库内指定成员���权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.
+* @summary 获取指定仓库内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.
 * @request get:/{repo}/-/members/{username}/access-level
 
 ----------------------------------

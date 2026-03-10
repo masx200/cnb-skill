@@ -33,7 +33,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
+* @description 访问令牌调用此接口需包含以下���限。Required permissions for access token. 
 * repo-issue:rw
 * @tags Issues
 * @name createIssue

@@ -998,7 +998,7 @@
                     ],
                     "x-enum-descriptions": [
                       "DisableOrganizationReadme 是否关闭组织介绍页, 以组织设置为准",
-                      "CloudNativeDevOnly 仅可使用云���生开发, 以组织设置为准",
+                      "CloudNativeDevOnly 仅可使用云原生开发, 以组织设置为准",
                       "UseRootGroupBranchProtectionOnly 支持重写分支保护规则，打开时，如果保护分支规则有冲突的时候，可以覆盖根组织的规则",
                       "ForbidRedefineBranchProtection 打开后，禁止仓库修改保护分支规则，以根组织设置为准",
                       "EnableTAPDAccess 打开后，允许 TAPD 访问组织下的资源, 以组织设置为准",
@@ -1058,7 +1058,7 @@
                     ],
                     "x-enum-descriptions": [
                       "DisableOrganizationReadme 是否关闭组织介绍页, 以组织设置为准",
-                      "CloudNativeDevOnly 仅可使用云���生开发, 以组织设置为准",
+                      "CloudNativeDevOnly 仅可使用云原生开发, 以组织设置为准",
                       "UseRootGroupBranchProtectionOnly 支持重写分支保护规则，打开时，如果保护分支规则有冲突的时候，可以覆盖根组织的规则",
                       "ForbidRedefineBranchProtection 打开后，禁止仓库修改保护分支规则，以根组织设置为准",
                       "EnableTAPDAccess 打开后，允许 TAPD 访问组织下的资源, 以组织设置为准",
@@ -1452,7 +1452,7 @@
         "category": "users",
         "filename": "update-user-info",
         "summary": "更新指定用户的详情信息。Updates the specified user's profile information.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-profile:rw",
+        "description": "访问令牌��用此接口需包含以下权限。Required permissions for access token. account-profile:rw",
         "help": {
           "parameter": {
             "body": {
@@ -4305,7 +4305,7 @@
         "category": "starring",
         "filename": "get-user-all-stared-repos",
         "summary": "获取当前用户 star 的仓库列表。List all stared repositories.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "description": "访问���牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -5538,7 +5538,7 @@
                               "type": "string"
                             }
                           },
-                          "description": "公仓转私仓或仓库被删除后为 null"
+                          "description": "公��转私仓或仓库被删除后为 null"
                         },
                         "exposed_repo_path": {
                           "type": "string",
@@ -5946,7 +5946,7 @@
                   },
                   "sn": {
                     "type": "string",
-                    "description": "表示要删除的开发环境流水线构建号，sn 和 pipelineId 二选一，优先使用 pipelineId"
+                    "description": "表示要删除��开发环境流水线构建号，sn 和 pipelineId 二选一，优先使用 pipelineId"
                   }
                 }
               }
@@ -6414,7 +6414,7 @@
                             ],
                             "x-enum-descriptions": [
                               "Anonymous 匿名",
-                              "Guest 访��",
+                              "Guest 访客",
                               "REPORTER 助手",
                               "DEVELOPER 开发",
                               "MASTER 管理",
@@ -6617,7 +6617,7 @@
                       ],
                       "x-enum-descriptions": [
                         "Anonymous 匿名",
-                        "Guest 访��",
+                        "Guest 访客",
                         "REPORTER 助手",
                         "DEVELOPER 开发",
                         "MASTER 管理",
@@ -6785,7 +6785,7 @@
                     ],
                     "x-enum-descriptions": [
                       "Anonymous 匿名",
-                      "Guest 访��",
+                      "Guest 访客",
                       "REPORTER 助手",
                       "DEVELOPER 开发",
                       "MASTER 管理",
@@ -6985,7 +6985,7 @@
                       ],
                       "x-enum-descriptions": [
                         "Anonymous 匿名",
-                        "Guest 访��",
+                        "Guest 访客",
                         "REPORTER 助手",
                         "DEVELOPER 开发",
                         "MASTER 管理",
@@ -7186,7 +7186,7 @@
                             ],
                             "x-enum-descriptions": [
                               "Anonymous 匿名",
-                              "Guest 访��",
+                              "Guest 访客",
                               "REPORTER 助手",
                               "DEVELOPER 开发",
                               "MASTER 管理",
@@ -7389,7 +7389,7 @@
                       ],
                       "x-enum-descriptions": [
                         "Anonymous 匿名",
-                        "Guest 访��",
+                        "Guest 访客",
                         "REPORTER 助手",
                         "DEVELOPER 开发",
                         "MASTER 管理",
@@ -7557,7 +7557,7 @@
                     ],
                     "x-enum-descriptions": [
                       "Anonymous 匿名",
-                      "Guest 访��",
+                      "Guest 访客",
                       "REPORTER 助手",
                       "DEVELOPER 开发",
                       "MASTER 管理",
@@ -7718,7 +7718,7 @@
         "method": "get",
         "category": "members",
         "filename": "list-member-access-level-of-repo",
-        "summary": "获取指定仓库内指定成员���权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.",
+        "summary": "获取指定仓库内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
         "help": {
           "parameter": {
@@ -7757,7 +7757,7 @@
                       ],
                       "x-enum-descriptions": [
                         "Anonymous 匿名",
-                        "Guest 访��",
+                        "Guest 访客",
                         "REPORTER 助手",
                         "DEVELOPER 开发",
                         "MASTER 管理",
@@ -7874,7 +7874,7 @@
                       ],
                       "x-enum-descriptions": [
                         "Anonymous 匿名",
-                        "Guest 访��",
+                        "Guest 访客",
                         "REPORTER 助手",
                         "DEVELOPER 开发",
                         "MASTER 管理",
@@ -8070,7 +8070,7 @@
                       ],
                       "x-enum-descriptions": [
                         "Anonymous 匿名",
-                        "Guest 访��",
+                        "Guest 访客",
                         "REPORTER 助手",
                         "DEVELOPER 开发",
                         "MASTER 管理",
@@ -9283,7 +9283,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "���品名称。Name",
+                "description": "制品名称。Name",
                 "name": "name",
                 "required": true
               }
@@ -13914,7 +13914,7 @@
                 "properties": {
                   "branch": {
                     "type": "string",
-                    "description": "分支名，例如：main。不传则为默认分支，获取默认分支最新徽章。传了分支名，���获取该分支最新提交记录对应的徽章。"
+                    "description": "分支名，例如：main。不传则为默认分支，获取默认分支最新徽章。传了分支名，则获取该分支最新提交记录对应的徽章。"
                   }
                 }
               }
@@ -14009,7 +14009,7 @@
                             },
                             "typeEn": {
                               "type": "string",
-                              "description": "徽章分组���文类型"
+                              "description": "徽章分组英文类型"
                             }
                           },
                           "description": "徽章分组"
@@ -14667,7 +14667,7 @@
         "category": "build",
         "filename": "get-build-status",
         "summary": "查询流水线构建状态。Get pipeline build status.",
-        "description": "访问令牌调用此接口需包含以下权限��Required permissions for access token. repo-cnb-trigger:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:r",
         "help": {
           "parameter": {
             "path": {
@@ -16150,7 +16150,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后���的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -16523,7 +16523,7 @@
             "query": {
               "ttl": {
                 "type": "number",
-                "description": "附件保持的天数。0 表示永久，最���不能超过 180 天",
+                "description": "附件保持的天数。0 表示永久，最大不能超过 180 天",
                 "name": "ttl",
                 "required": false
               }
@@ -16833,7 +16833,7 @@
                     },
                     "state": {
                       "type": "string",
-                      "description": "提交状态。枚举���：`pending`,`success`,`failure`,`error`,`skip`"
+                      "description": "提交状态。枚举值：`pending`,`success`,`failure`,`error`,`skip`"
                     },
                     "target_url": {
                       "type": "string",
@@ -18285,7 +18285,7 @@
                         },
                         "sha": {
                           "type": "string",
-                          "description": "Git对象��哈希值。"
+                          "description": "Git对象的哈希值。"
                         },
                         "type": {
                           "type": "string",
@@ -18439,7 +18439,7 @@
                         },
                         "sha": {
                           "type": "string",
-                          "description": "Git对象��哈希值。"
+                          "description": "Git对象的哈希值。"
                         },
                         "type": {
                           "type": "string",
@@ -18635,7 +18635,7 @@
               },
               "ref_with_path": {
                 "type": "string",
-                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
+                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签��/文件路径`,`提交哈希/文件路径`",
                 "name": "ref_with_path",
                 "required": true
               }
@@ -19303,7 +19303,7 @@
         "category": "git",
         "filename": "create-tag",
         "summary": "创建一个 tag。Create a tag.",
-        "description": "访问令牌调用此接口需包含以下权���。Required permissions for access token. repo-code:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -20126,7 +20126,7 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表���List pull requests by numbers.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
@@ -22913,7 +22913,7 @@
         "category": "pulls",
         "filename": "post-pull-comment",
         "summary": "新增一个合并请求评论。Create a pull comment.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -24426,7 +24426,7 @@
         "category": "pulls",
         "filename": "delete-pull-label",
         "summary": "删除合并请求标签。Remove a label from a pull.",
-        "description": "访���令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -24874,7 +24874,7 @@
                         },
                         "start_side": {
                           "type": "string",
-                          "description": "评论起始位置的代码版本侧，subject_type=line时必��。可选值：`left`,`right`"
+                          "description": "评论起始位置的代码版本侧，subject_type=line时必填。可选值：`left`,`right`"
                         },
                         "subject_type": {
                           "type": "string",
@@ -25165,7 +25165,7 @@
                     },
                     "reply_to_comment_id": {
                       "type": "string",
-                      "description": "回复的父评论ID，如果是回复评论则不为空。"
+                      "description": "回复的父评论ID，如果是���复评论则不为空。"
                     },
                     "review_id": {
                       "type": "string",
@@ -25438,7 +25438,7 @@
                   },
                   "reply_to_comment_id": {
                     "type": "string",
-                    "description": "回复的父评论ID，如果是回复评论则不为空。"
+                    "description": "回复的父评论ID，如果是���复评论则不为空。"
                   },
                   "review_id": {
                     "type": "string",
@@ -25881,7 +25881,7 @@
                           }
                         }
                       },
-                      "description": "Issue处理人列表，最多支持8个处理���。"
+                      "description": "Issue处理人列表，最多支持8个处理人。"
                     },
                     "author": {
                       "type": "object",
@@ -26044,7 +26044,7 @@
         "category": "issues",
         "filename": "create-issue",
         "summary": "创建一个 Issue。Create an issue.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -26075,7 +26075,7 @@
                   },
                   "end_date": {
                     "type": "string",
-                    "description": "Issue结��日期。示例：`2026-12-30`"
+                    "description": "Issue结束日期。示例：`2026-12-30`"
                   },
                   "invisible": {
                     "type": "boolean",
@@ -28262,7 +28262,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不��.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -33080,7 +33080,7 @@
         "method": "patch",
         "category": "git-settings",
         "filename": "patch-branch-protection",
-        "summary": "更新仓���保护分支规则。Update branch protection rule.",
+        "summary": "更新仓库保护分支规则。Update branch protection rule.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
@@ -33331,7 +33331,7 @@
         "category": "git-settings",
         "filename": "put-pipeline-settings",
         "summary": "更新仓库云原生构建设置。Update pipeline settings.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -33459,7 +33459,7 @@
                   },
                   "merge_commit_message_style": {
                     "type": "string",
-                    "description": "直接提交合并操��时默认生成的提交信息内容。可选值：`default`,`pull_request_title`,`pull_request_title_with_body`"
+                    "description": "直接提交合并操作时默认生成的提交信息内容。可选值：`default`,`pull_request_title`,`pull_request_title_with_body`"
                   },
                   "squash_commit_message_style": {
                     "type": "string",
@@ -33559,7 +33559,7 @@
                   },
                   "merge_commit_message_style": {
                     "type": "string",
-                    "description": "直接提交合并操��时默认生成的提交信息内容。可选值：`default`,`pull_request_title`,`pull_request_title_with_body`"
+                    "description": "直接提交合并操作时默认生成的提交信息内容。可选值：`default`,`pull_request_title`,`pull_request_title_with_body`"
                   },
                   "squash_commit_message_style": {
                     "type": "string",

@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:rw
 * @tags GitSettings
 * @name patchBranchProtection
-* @summary 更新仓���保护分支规则。Update branch protection rule.
+* @summary 更新仓库保护分支规则。Update branch protection rule.
 * @request patch:/{repo}/-/settings/branch-protections/{id}
 
 ----------------------------------
