@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.fetchResponseHandler = fetchResponseHandler;
-function fetchResponseHandler(fetchOriginParams, response) {
+async function fetchResponseHandler(fetchOriginParams, response) {
   const config = require('./config/cag.config.js');
   const responseConverter = config?.skillConfig?.fetchConfig?.responseConverter;
   if (!responseConverter) {

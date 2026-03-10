@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.1.2
+ * @Version 2.1.3
  * @Source /{repo}/-/issues/{number}/assignees/{assignee}
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-issue:r
 * @tags Issues
 * @name canUserBeAssignedToIssue
-* @summary 检查用户是否可以被添加到 issue 的处理人中。 Checks if a user can be assigned to an issue.
+* @summary 检查用户是否可以被��加到 issue 的处理人中。 Checks if a user can be assigned to an issue.
 * @request get:/{repo}/-/issues/{number}/assignees/{assignee}
 
 ----------------------------------

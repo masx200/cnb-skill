@@ -5990,7 +5990,7 @@
               },
               "end": {
                 "type": "string",
-                "description": "查询结束时间。Query end time. format YYYY-MM-DD HH:mm:ssZZ, e.g. 2024-12-01 00:00:00+0800",
+                "description": "查询结束���间。Query end time. format YYYY-MM-DD HH:mm:ssZZ, e.g. 2024-12-01 00:00:00+0800",
                 "name": "end",
                 "required": false
               },
@@ -6062,7 +6062,7 @@
                         },
                         "file_list": {
                           "type": "string",
-                          "description": "备份的文���列表，仅前五个备份文件相对路径"
+                          "description": "备份的文件列表，仅前五个备份文件相对路径"
                         },
                         "latest_sha": {
                           "type": "string",
@@ -8371,7 +8371,7 @@
                             "time_selector"
                           ],
                           "x-enum-descriptions": [
-                            "OperatorTypeOldEqual 兼容��版本数据类型定义",
+                            "OperatorTypeOldEqual 兼容旧版本数据类型定义",
                             "OperatorTypeEqual ...",
                             "OperatorTypeNotEqual ...",
                             "OperatorTypeContains ...",
@@ -8537,7 +8537,7 @@
                             "time_selector"
                           ],
                           "x-enum-descriptions": [
-                            "OperatorTypeOldEqual 兼容��版本数据类型定义",
+                            "OperatorTypeOldEqual 兼容旧版本数据类型定义",
                             "OperatorTypeEqual ...",
                             "OperatorTypeNotEqual ...",
                             "OperatorTypeContains ...",
@@ -11237,7 +11237,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取���于最新推送."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
                       },
                       "image": {
                         "type": "object",
@@ -13859,7 +13859,7 @@
                     },
                     "record_type": {
                       "type": "string",
-                      "description": "资源类型，slug_img和slug_file可调用DeleteAsset接口直接删除该资源，repo_release和repo_commit则不���"
+                      "description": "资源类型，slug_img和slug_file可调用DeleteAsset接口直接删除该资源，repo_release和repo_commit则不行"
                     },
                     "referer": {
                       "type": "string"
@@ -14046,7 +14046,7 @@
         "category": "badge",
         "filename": "upload-badge",
         "summary": "上传徽章数据。Upload badge data",
-        "description": "访问令牌调用此接口需包��以下权限。Required permissions for access token. repo-commit-status:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-commit-status:rw",
         "help": {
           "parameter": {
             "path": {
@@ -14882,7 +14882,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀���仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -15401,7 +15401,7 @@
                           "description": "最新提交的哈希值。"
                         }
                       },
-                      "description": "分支指向的最新提交信息。"
+                      "description": "分支指向的最新提交信���。"
                     },
                     "locked": {
                       "type": "boolean",
@@ -20494,7 +20494,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓��名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
@@ -20517,7 +20517,7 @@
               "state": {
                 "type": "string",
                 "default": "open",
-                "description": "合并请求状态过滤���可选值：`open`,`closed`,`all`",
+                "description": "合并请求状态过滤。可选值：`open`,`closed`,`all`",
                 "name": "state",
                 "required": false
               },
@@ -20668,7 +20668,7 @@
                             },
                             "web_url": {
                               "type": "string",
-                              "description": "仓库的Web访问地址。"
+                              "description": "仓库的Web访问���址。"
                             }
                           },
                           "description": "关联的仓库信息。"
@@ -20720,7 +20720,7 @@
                             },
                             "web_url": {
                               "type": "string",
-                              "description": "仓库的Web访问地址。"
+                              "description": "仓库的Web访问���址。"
                             }
                           },
                           "description": "关联的仓库信息。"
@@ -20819,7 +20819,7 @@
                         },
                         "web_url": {
                           "type": "string",
-                          "description": "仓库的Web访问地址。"
+                          "description": "仓库的Web访问���址。"
                         }
                       },
                       "description": "仓库信息。"
@@ -21001,7 +21001,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -21045,7 +21045,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -21309,7 +21309,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -21353,7 +21353,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -21639,7 +21639,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -21683,7 +21683,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -22073,7 +22073,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -22117,7 +22117,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -22398,7 +22398,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -22442,7 +22442,7 @@
                           },
                           "web_url": {
                             "type": "string",
-                            "description": "仓库的Web访问地址。"
+                            "description": "仓库的Web访问���址。"
                           }
                         },
                         "description": "关联的仓库信息。"
@@ -25807,7 +25807,7 @@
               },
               "assignees": {
                 "type": "string",
-                "description": "Issue处理人过滤，多个处理人用英文逗号分隔，-表示未分��处理人。示例：`张三,李四`,`-`",
+                "description": "Issue处理人过滤，多个处理人用英文逗号分隔，-表示未分配处理人。示例：`张三,李四`,`-`",
                 "name": "assignees",
                 "required": false
               },
@@ -26044,7 +26044,7 @@
         "category": "issues",
         "filename": "create-issue",
         "summary": "创建一个 Issue。Create an issue.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27079,7 +27079,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/��库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -27963,7 +27963,7 @@
         "method": "get",
         "category": "issues",
         "filename": "can-user-be-assigned-to-issue",
-        "summary": "检查用户是否可以被添加到 issue 的处理人中。 Checks if a user can be assigned to an issue.",
+        "summary": "检查用户是否可以被��加到 issue 的处理人中。 Checks if a user can be assigned to an issue.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
         "help": {
           "parameter": {
@@ -27982,7 +27982,7 @@
               },
               "assignee": {
                 "type": "string",
-                "description": "Issue处理人用户名���",
+                "description": "Issue处理人用户名。",
                 "name": "assignee",
                 "required": true
               }
@@ -28255,7 +28255,7 @@
         "method": "post",
         "category": "issues",
         "filename": "post-issue-comment",
-        "summary": "创建一个 issue 评论。Create an issue comment.",
+        "summary": "创建一个 issue 评���。Create an issue comment.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
@@ -30451,7 +30451,7 @@
                     },
                     "tag_commitish": {
                       "type": "string",
-                      "description": "��签与提交标识符。"
+                      "description": "标签与提交标识符。"
                     },
                     "tag_name": {
                       "type": "string",
@@ -30726,7 +30726,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "��签与提交标识符。"
+                    "description": "标签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -31011,7 +31011,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "��签与提交标识符。"
+                    "description": "标签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -31253,7 +31253,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "��签与提交标识符。"
+                    "description": "标签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -31495,7 +31495,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "��签与提交标识符。"
+                    "description": "标签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -32415,7 +32415,7 @@
                       },
                       "medium_vul_open_cnt": {
                         "type": "number",
-                        "description": "打开的中风险级��漏洞的数量"
+                        "description": "打开的中风险级别漏洞的数量"
                       },
                       "open": {
                         "type": "number",
@@ -33529,7 +33529,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称���格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }

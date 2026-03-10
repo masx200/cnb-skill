@@ -28,7 +28,7 @@ async function formatResponse(data, response) {
     responseData.data = err?.message || 'Unknown Error';
   }
   if (responseData.status >= 200 && responseData.status < 300) {
-    return (0, _fetchResponseHandler.fetchResponseHandler)(data._originParams, responseData);
+    return await (0, _fetchResponseHandler.fetchResponseHandler)(data._originParams, responseData);
   }
   return responseData;
 }

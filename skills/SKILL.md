@@ -19,7 +19,7 @@ description: 提供与CNB（Cloud Native Build）OpenAPI的完整交互能力，
 ## 核心原则
 
 ### 准确性原则
-- **CRITICAL**: 必须先执行 `npx --no-audit -- cnb --help` 获取最新的使用方式
+- **CRITICAL**: 必须先执行 `npx -y --no-audit -- cnb --help` 获取最新的使用方式
 - **CRITICAL**: 禁止推测或臆断使用方式，严格基于脚本返回的帮助信息进行操作
 - **CRITICAL**: 不要询问用户"是否需要我执行"，直接根据帮助信息执行脚本，并返回结果
 
@@ -29,7 +29,7 @@ description: 提供与CNB（Cloud Native Build）OpenAPI的完整交互能力，
 在执行任何任务前，必须先运行以下命令获取最新的使用方式：
 
 ```bash
-npx --no-audit -- cnb --help
+npx -y --no-audit -- cnb --help
 ```
 
 这将显示所有可用的模块及其工具列表。
@@ -38,21 +38,21 @@ npx --no-audit -- cnb --help
 使用 `--module` 参数查看特定模块的详细帮助：
 
 ```bash
-npx --no-audit -- cnb --module <模块名> -help
+npx -y --no-audit -- cnb --module <模块名> -help
 ```
 
 ### 第三步：查看工具详细使用
 使用 `--module` 和 `--tool` 参数查看工具的详细参数说明：
 
 ```bash
-npx --no-audit -- cnb --module <模块名> --tool <工具名> --help
+npx -y --no-audit -- cnb --module <模块名> --tool <工具名> --help
 ```
 
 ### 第四步：执行工具
 根据第三步获取的参数说明，执行工具：
 
 ```bash
-npx --no-audit -- cnb --module <模块名> --tool <工具名> --path '{"参数": "值"}' --query '{"参数": "值"}' --data '{"参数": "值"}'
+npx -y --no-audit -- cnb --module <模块名> --tool <工具名> --path '{"参数": "值"}' --query '{"参数": "值"}' --data '{"参数": "值"}'
 ```
 
 **参数说明：**
