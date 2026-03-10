@@ -1452,7 +1452,7 @@
         "category": "users",
         "filename": "update-user-info",
         "summary": "更新指定用户的详情信息。Updates the specified user's profile information.",
-        "description": "访问令牌��用此接口需包含以下权限。Required permissions for access token. account-profile:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-profile:rw",
         "help": {
           "parameter": {
             "body": {
@@ -4305,7 +4305,7 @@
         "category": "starring",
         "filename": "get-user-all-stared-repos",
         "summary": "获取当前用户 star 的仓库列表。List all stared repositories.",
-        "description": "访问���牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -5538,7 +5538,7 @@
                               "type": "string"
                             }
                           },
-                          "description": "公��转私仓或仓库被删除后为 null"
+                          "description": "公仓转私仓或仓库被删除后为 null"
                         },
                         "exposed_repo_path": {
                           "type": "string",
@@ -5946,7 +5946,7 @@
                   },
                   "sn": {
                     "type": "string",
-                    "description": "表示要删除��开发环境流水线构建号，sn 和 pipelineId 二选一，优先使用 pipelineId"
+                    "description": "表示要删除的开发环境流水线构建号，sn 和 pipelineId 二选一，优先使用 pipelineId"
                   }
                 }
               }
@@ -6062,7 +6062,7 @@
                         },
                         "file_list": {
                           "type": "string",
-                          "description": "备份的文件列表，仅前五个备份文件相对路径"
+                          "description": "备份的文���列表，仅前五个备份文件相对路径"
                         },
                         "latest_sha": {
                           "type": "string",
@@ -8371,7 +8371,7 @@
                             "time_selector"
                           ],
                           "x-enum-descriptions": [
-                            "OperatorTypeOldEqual 兼容旧版本数据类型定义",
+                            "OperatorTypeOldEqual 兼容��版本数据类型定义",
                             "OperatorTypeEqual ...",
                             "OperatorTypeNotEqual ...",
                             "OperatorTypeContains ...",
@@ -8537,7 +8537,7 @@
                             "time_selector"
                           ],
                           "x-enum-descriptions": [
-                            "OperatorTypeOldEqual 兼容旧版本数据类型定义",
+                            "OperatorTypeOldEqual 兼容��版本数据类型定义",
                             "OperatorTypeEqual ...",
                             "OperatorTypeNotEqual ...",
                             "OperatorTypeContains ...",
@@ -11237,7 +11237,7 @@
                       },
                       "has_provenance": {
                         "type": "boolean",
-                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取决于最新推送."
+                        "description": "HasProvenance 是否有出生证明; pypi和conan制品由于有多架构，取���于最新推送."
                       },
                       "image": {
                         "type": "object",
@@ -13859,7 +13859,7 @@
                     },
                     "record_type": {
                       "type": "string",
-                      "description": "资源类型，slug_img和slug_file可调用DeleteAsset接口直接删除该资源，repo_release和repo_commit则不行"
+                      "description": "资源类型，slug_img和slug_file可调用DeleteAsset接口直接删除该资源，repo_release和repo_commit则不���"
                     },
                     "referer": {
                       "type": "string"
@@ -14046,7 +14046,7 @@
         "category": "badge",
         "filename": "upload-badge",
         "summary": "上传徽章数据。Upload badge data",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-commit-status:rw",
+        "description": "访问令牌调用此接口需包��以下权限。Required permissions for access token. repo-commit-status:rw",
         "help": {
           "parameter": {
             "path": {
@@ -20126,7 +20126,7 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表���List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
@@ -20517,7 +20517,7 @@
               "state": {
                 "type": "string",
                 "default": "open",
-                "description": "合并请求状态过滤。可选值：`open`,`closed`,`all`",
+                "description": "合并请求状态过滤���可选值：`open`,`closed`,`all`",
                 "name": "state",
                 "required": false
               },
@@ -22913,7 +22913,7 @@
         "category": "pulls",
         "filename": "post-pull-comment",
         "summary": "新增一个合并请求评论。Create a pull comment.",
-        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25165,7 +25165,7 @@
                     },
                     "reply_to_comment_id": {
                       "type": "string",
-                      "description": "回复的父评论ID，如果是���复评论则不为空。"
+                      "description": "回复的父评论ID，如果是回复评论则不为空。"
                     },
                     "review_id": {
                       "type": "string",
@@ -25438,7 +25438,7 @@
                   },
                   "reply_to_comment_id": {
                     "type": "string",
-                    "description": "回复的父评论ID，如果是���复评论则不为空。"
+                    "description": "回复的父评论ID，如果是回复评论则不为空。"
                   },
                   "review_id": {
                     "type": "string",
@@ -25807,7 +25807,7 @@
               },
               "assignees": {
                 "type": "string",
-                "description": "Issue处理人过滤，多个处理人用英文逗号分隔，-表示未分配处理人。示例：`张三,李四`,`-`",
+                "description": "Issue处理人过滤，多个处理人用英文逗号分隔，-表示未分��处理人。示例：`张三,李四`,`-`",
                 "name": "assignees",
                 "required": false
               },
@@ -26044,7 +26044,7 @@
         "category": "issues",
         "filename": "create-issue",
         "summary": "创建一个 Issue。Create an issue.",
-        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-issue:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27079,7 +27079,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/��库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -27982,7 +27982,7 @@
               },
               "assignee": {
                 "type": "string",
-                "description": "Issue处理人用户名。",
+                "description": "Issue处理人用户名���",
                 "name": "assignee",
                 "required": true
               }
@@ -28262,7 +28262,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不��.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -30451,7 +30451,7 @@
                     },
                     "tag_commitish": {
                       "type": "string",
-                      "description": "标签与提交标识符。"
+                      "description": "��签与提交标识符。"
                     },
                     "tag_name": {
                       "type": "string",
@@ -30726,7 +30726,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "标签与提交标识符。"
+                    "description": "��签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -31011,7 +31011,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "标签与提交标识符。"
+                    "description": "��签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -31253,7 +31253,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "标签与提交标识符。"
+                    "description": "��签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -31495,7 +31495,7 @@
                   },
                   "tag_commitish": {
                     "type": "string",
-                    "description": "标签与提交标识符。"
+                    "description": "��签与提交标识符。"
                   },
                   "tag_name": {
                     "type": "string",
@@ -32415,7 +32415,7 @@
                       },
                       "medium_vul_open_cnt": {
                         "type": "number",
-                        "description": "打开的中风险级别漏洞的数量"
+                        "description": "打开的中风险级��漏洞的数量"
                       },
                       "open": {
                         "type": "number",
@@ -33331,7 +33331,7 @@
         "category": "git-settings",
         "filename": "put-pipeline-settings",
         "summary": "更新仓库云原生构建设置。Update pipeline settings.",
-        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
