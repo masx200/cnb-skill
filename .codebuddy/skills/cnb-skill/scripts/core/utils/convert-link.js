@@ -1,12 +1,8 @@
 "use strict";
 
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = convertLink;
 /**
  * 把文本里的相对路径转换为绝对路径
- * 与 codebuddy/skills/cnb-text-relative-path-converter/scripts/convertLink.js 逻辑一致
+ * 与 src/helpers/convertLink.ts 逻辑一致
  *
  * @param {String} text 待转换的文本
  * @param {String} repoSlug 仓库路径
@@ -47,9 +43,10 @@ function convertLink(text, repoSlug, branchOrSha) {
   const excludedRanges = [...codeBlockPositions, ...inlineCodeBlockPositions].reduce((result, item, index) => {
     if (index % 2 === 0) {
       return result.concat([[item]]);
+    } else {
+      result[result.length - 1].push(item);
+      return result;
     }
-    result[result.length - 1].push(item);
-    return result;
   }, []);
 
   // Helper function to check if an index is within excluded ranges
@@ -61,8 +58,8 @@ function convertLink(text, repoSlug, branchOrSha) {
   // Collect all replacements with their positions
   const replacements = [];
 
-  // Match markdown links and images: [text](url) and ![alt](url)
-  const markdownLinkRegex = /!?\[([^\]]+)\]\(([^)]+)\)/g;
+  // Match markdown links and images: [alt](url), [](url), ![alt](url) and ![](url)
+  const markdownLinkRegex = /!?\[([^\]]*)\]\(([^)]+)\)/g;
   while ((match = markdownLinkRegex.exec(text)) !== null) {
     if (!isInExcludedRange(match.index)) {
       // Calculate URL position: match.index + length of "![" + match[1] + "]("
@@ -114,7 +111,7 @@ function convertLink(text, repoSlug, branchOrSha) {
 
 /**
  * 相对路径转换为绝对路径
- * 与 codebuddy/skills/cnb-text-relative-path-converter/scripts/convertLink.js 逻辑一致
+ * 与 src/helpers/convertLink.ts 逻辑一致
  *
  * @param {String} link 待转换的链接
  * @param {String} repoSlug 仓库路径
@@ -122,7 +119,10 @@ function convertLink(text, repoSlug, branchOrSha) {
  * @returns {String}
  */
 function normaliseLink(link, repoSlug, branchOrSha = 'HEAD') {
-  const baseURL = `${process.env.CNB_WEB_ENDPOINT}/${repoSlug}`;
+  const {
+    CNB_WEB_ENDPOINT
+  } = process.env;
+  const baseURL = `${CNB_WEB_ENDPOINT}/${repoSlug}`;
   if (link.startsWith('/-/')) {
     return `${baseURL}${link}`;
   }
@@ -138,3 +138,12 @@ function normaliseLink(link, repoSlug, branchOrSha = 'HEAD') {
   }
   return link;
 }
+
+// =======
+// 开始执行
+// =======
+
+const args = process.argv.slice(2);
+const text = args[0] ?? '';
+const content = convertLink(args[0], process.env.CNB_REPO_SLUG, process.env.CNB_BRANCH);
+console.log(content);

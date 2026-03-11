@@ -459,7 +459,7 @@
                   },
                   "all_sub_mission_count": {
                     "type": "number",
-                    "description": "下面所有层级子任务"
+                    "description": "下面所���层级子任务"
                   },
                   "all_sub_registry_count": {
                     "type": "number"
@@ -758,7 +758,7 @@
         "method": "post",
         "category": "organizations",
         "filename": "transfer-group",
-        "summary": "转移组织。Transfer an organization.",
+        "summary": "转���组织。Transfer an organization.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
         "help": {
           "parameter": {
@@ -1213,7 +1213,7 @@
                     },
                     "all_sub_mission_count": {
                       "type": "number",
-                      "description": "下面所有层级子任务"
+                      "description": "下面所���层级子任务"
                     },
                     "all_sub_registry_count": {
                       "type": "number"
@@ -5156,7 +5156,7 @@
                             },
                             "all_sub_mission_count": {
                               "type": "number",
-                              "description": "下面所有层级子任务"
+                              "description": "下面所���层级子任务"
                             },
                             "all_sub_registry_count": {
                               "type": "number"
@@ -6731,7 +6731,7 @@
                     },
                     "verified_expire_in": {
                       "type": "string",
-                      "description": "认证过期时��"
+                      "description": "认证过期时间"
                     }
                   }
                 }
@@ -7503,7 +7503,7 @@
                     },
                     "verified_expire_in": {
                       "type": "string",
-                      "description": "认证过期时��"
+                      "description": "认证过期时间"
                     }
                   }
                 }
@@ -7988,7 +7988,7 @@
                     },
                     "verified_expire_in": {
                       "type": "string",
-                      "description": "认证过期时��"
+                      "description": "认证过期时间"
                     }
                   }
                 }
@@ -10752,7 +10752,7 @@
         "category": "registries",
         "filename": "get-package-tag-detail",
         "summary": "获取制品标签详情。 Get the specific tag under specific package.",
-        "description": "制品详情页-版本详情* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "description": "制��详情页-版本详情* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
         "help": {
           "parameter": {
             "path": {
@@ -14046,7 +14046,7 @@
         "category": "badge",
         "filename": "upload-badge",
         "summary": "上传徽章数据。Upload badge data",
-        "description": "访问令牌调用���接口需包含以下权限。Required permissions for access token. repo-commit-status:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-commit-status:rw",
         "help": {
           "parameter": {
             "path": {
@@ -18635,7 +18635,7 @@
               },
               "ref_with_path": {
                 "type": "string",
-                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
+                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签��/文件路径`,`提交哈希/文件路径`",
                 "name": "ref_with_path",
                 "required": true
               }
@@ -18831,7 +18831,7 @@
                           "type": "any"
                         }
                       },
-                      "description": "元数据信息，用于记录标签元数据的更新操作信息，包括操���者、操作时间、平台来源等审计信息。"
+                      "description": "元数据信息，用于记录标签元数据的更新操作信息，包括操作者、操作时间、平台来源等审计信息。"
                     },
                     "value": {
                       "type": "string",
@@ -27102,7 +27102,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Issue处理人用户名���表，最大限制为8。示例：`[\"zhangsan\", \"lisi\"]`"
+                    "description": "Issue处理人用户名列表，最大限制为8。示例：`[\"zhangsan\", \"lisi\"]`"
                   }
                 }
               }
@@ -27696,7 +27696,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Issue处理人用户名列表，最大限制为8。示���：`[\"zhangsan\", \"lisi\"]`"
+                    "description": "Issue处理人用户名列表，最大限制为8。示例：`[\"zhangsan\", \"lisi\"]`"
                   }
                 }
               }
@@ -28056,7 +28056,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git���缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -29570,7 +29570,7 @@
                         "properties": {
                           "labels": {
                             "type": "string",
-                            "description": "逗号分隔的标签字符串，如 \"bug,feature\""
+                            "description": "逗号分隔的��签字符串，如 \"bug,feature\""
                           },
                           "state": {
                             "type": "string",
@@ -29729,7 +29729,7 @@
                   },
                   "top_k": {
                     "type": "number",
-                    "description": "返回结果��数量"
+                    "description": "返回结果的数量"
                   }
                 }
               }
