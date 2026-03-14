@@ -53,3 +53,22 @@ CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流�
 
 - 查询、新增、修改、删除
 - 评论、合并、审批等协作功能
+
+## 环境变量
+
+```shell
+# 访问凭证
+CNB_TOKEN
+
+# example https://cnb.cool
+CNB_WEB_ENDPOINT
+
+# example https://api.cnb.cool
+CNB_API_ENDPOINT
+
+# example cnb/feedback
+CNB_REPO_SLUG
+
+# main
+CNB_BRANCH
+```
