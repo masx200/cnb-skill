@@ -15,11 +15,15 @@ if (!helpFileContent) {
 const helpData = JSON.parse(helpFileContent);
 /**
  * 解析命令行参数
+ * 支持两种格式：
+ * 1. 新格式：cnb <module> <tool> [options]
+ * 2. 旧格式：cnb --module <module> --tool <tool> [options]
  * @returns 解析后的参数对象
  */
 function parseArguments() {
   const args = process.argv.slice(2);
   const result = {};
+
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
 
@@ -36,6 +40,28 @@ function parseArguments() {
       }
     }
   }
+
+  // 如果没有通过--module和--tool指定，则尝试从位置参数获取
+  if (!result.module || !result.tool) {
+    const positionalArgs = args.filter(arg => !arg.startsWith('--'));
+
+    // 新格式：cnb <module> <tool>
+    if (positionalArgs.length >= 2) {
+      if (!result.module) {
+        result.module = positionalArgs[0];
+      }
+      if (!result.tool) {
+        result.tool = positionalArgs[1];
+      }
+    }
+    // 单个位置参数的情况：cnb <module> 或 cnb <module> --help
+    else if (positionalArgs.length === 1 && !result.tool) {
+      if (!result.module) {
+        result.module = positionalArgs[0];
+      }
+    }
+  }
+
   return result;
 }
 
@@ -117,18 +143,22 @@ CNB OpenAPI CLI 工具\n
 可用模块：
   ${moduleListMsg}
 参数说明：
-  --module (必须) 模块名称，可与--help配合使用显示模块帮助
-  --tool (必须)   工具名称
-  --path (可选)   路径参数，JSON字符串
-  --query (可选)  查询参数，JSON字符串
-  --data (可选)   数据参数，JSON字符串
-  --help (可选)   显示此帮助文档
+  <module>         模块名称（位置参数，必须）
+  <tool>           工具名称（位置参数，必须）
+  --path (可选)    路径参数，JSON字符串
+  --query (可选)   查询参数，JSON字符串
+  --data (可选)    数据参数，JSON字符串
+  --help, -h (可选) 显示帮助文档
 
 使用示例：
-  ${"cnb"} --help
-  ${"cnb"} --module issues --help
-  ${"cnb"} --module issues --tool list-issues --help
-  ${"cnb"} --module issues --tool list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+  cnb --help
+  cnb issues --help
+  cnb issues list-issues --help
+  cnb issues list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+
+兼容旧格式：
+  cnb --module issues --tool list-issues --help
+  cnb --module issues --tool list-issues --path '{"repo": "my-project"}'
 `;
     console.log(helpMeg);
   }
