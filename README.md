@@ -56,19 +56,8 @@ CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流�
 
 ## 环境变量
 
-```shell
-# 访问凭证
-CNB_TOKEN
-
-# example https://cnb.cool
-CNB_WEB_ENDPOINT
-
-# example https://api.cnb.cool
-CNB_API_ENDPOINT
-
-# example cnb/feedback
-CNB_REPO_SLUG
-
-# main
-CNB_BRANCH
-```
+| 变量名 | 描述 | 是否必需 | 示例值 |
+|--------|------|----------|--------|
+| CNB_TOKEN | 访问凭证 | 必须 | - |
+| CNB_API_ENDPOINT | API端点地址 | 必须 | https://api.cnb.cool |
+| CNB_BRANCH | 默认分支 | 选填 | main |
