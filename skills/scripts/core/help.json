@@ -24,6 +24,7 @@
     "security": 1,
     "git-settings": 11,
     "charge": 1,
+    "repo-code-issue": 2,
     "repo-contributor": 1
   },
   "modulesHelp": {
@@ -459,7 +460,7 @@
                   },
                   "all_sub_mission_count": {
                     "type": "number",
-                    "description": "下面所���层级子任务"
+                    "description": "下面所有层级子任务"
                   },
                   "all_sub_registry_count": {
                     "type": "number"
@@ -758,7 +759,7 @@
         "method": "post",
         "category": "organizations",
         "filename": "transfer-group",
-        "summary": "转���组织。Transfer an organization.",
+        "summary": "转移组织。Transfer an organization.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
         "help": {
           "parameter": {
@@ -1213,7 +1214,7 @@
                     },
                     "all_sub_mission_count": {
                       "type": "number",
-                      "description": "下面所���层级子任务"
+                      "description": "下面所有层级子任务"
                     },
                     "all_sub_registry_count": {
                       "type": "number"
@@ -5156,7 +5157,7 @@
                             },
                             "all_sub_mission_count": {
                               "type": "number",
-                              "description": "下面所���层级子任务"
+                              "description": "下面所有层级子任务"
                             },
                             "all_sub_registry_count": {
                               "type": "number"
@@ -5798,7 +5799,7 @@
         "category": "followers",
         "filename": "get-followers-by-user-id",
         "summary": "获取指定用户的粉丝列表。Get the followers list of specified user.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "description": "访问令牌��用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -10752,7 +10753,7 @@
         "category": "registries",
         "filename": "get-package-tag-detail",
         "summary": "获取制品标签详情。 Get the specific tag under specific package.",
-        "description": "制��详情页-版本详情* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "description": "制品详情页-版本详情* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
         "help": {
           "parameter": {
             "path": {
@@ -16841,7 +16842,7 @@
                     },
                     "updated_at": {
                       "type": "string",
-                      "description": "更新时间。"
+                      "description": "��新时间。"
                     }
                   }
                 }
@@ -20126,7 +20127,7 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表���List pull requests by numbers.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
@@ -22913,7 +22914,7 @@
         "category": "pulls",
         "filename": "post-pull-comment",
         "summary": "新增一个合并请求评论。Create a pull comment.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -26044,7 +26045,7 @@
         "category": "issues",
         "filename": "create-issue",
         "summary": "创建一个 Issue。Create an issue.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -28056,7 +28057,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git���缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -28262,7 +28263,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不��.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -28283,6 +28284,9 @@
                   "body": {
                     "type": "string",
                     "description": "Issue评论内容。"
+                  },
+                  "work_mode": {
+                    "type": "boolean"
                   }
                 }
               }
@@ -29570,7 +29574,7 @@
                         "properties": {
                           "labels": {
                             "type": "string",
-                            "description": "逗号分隔的��签字符串，如 \"bug,feature\""
+                            "description": "逗号分隔的标签字符串，如 \"bug,feature\""
                           },
                           "state": {
                             "type": "string",
@@ -33331,7 +33335,7 @@
         "category": "git-settings",
         "filename": "put-pipeline-settings",
         "summary": "更新仓库云原生构建设置。Update pipeline settings.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -33908,6 +33912,361 @@
                   "storage_object_gib": {
                     "type": "number",
                     "description": "对象存储空间"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "repo-code-issue": {
+      "list-code-issue-open-api": {
+        "path": "/{slug}/-/code/issues",
+        "method": "get",
+        "category": "repo-code-issue",
+        "filename": "list-code-issue-open-api",
+        "summary": "获取源码扫描问题列表",
+        "description": "获取指定仓库的源码扫描问题列表，支持按问题规则和严重程度筛选* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "slug": {
+                "type": "string",
+                "description": "repo",
+                "name": "slug",
+                "required": true
+              }
+            },
+            "query": {
+              "issue_rule": {
+                "type": "string",
+                "description": "问题规则，用于筛选特定类型的问题",
+                "name": "issue_rule",
+                "required": false
+              },
+              "risk_level": {
+                "type": "string",
+                "description": "严重程度，用于筛选特定风险等级的问题",
+                "name": "risk_level",
+                "required": false
+              },
+              "page": {
+                "type": "number",
+                "default": 1,
+                "description": "分页页码",
+                "name": "page",
+                "required": false
+              },
+              "page_size": {
+                "type": "number",
+                "default": 10,
+                "description": "每页条数",
+                "name": "page_size",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "author_email": {
+                          "type": "string",
+                          "description": "责任人邮箱（git 原始信息）"
+                        },
+                        "author_name": {
+                          "type": "string",
+                          "description": "责任人姓名（git 原始信息）"
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "description": "问题创建时间"
+                        },
+                        "display_name": {
+                          "type": "string",
+                          "description": "规则展示名称"
+                        },
+                        "file_path": {
+                          "type": "string",
+                          "description": "包含问题的文件路径"
+                        },
+                        "id": {
+                          "type": "string",
+                          "description": "问题ID"
+                        },
+                        "line_no": {
+                          "type": "number",
+                          "description": "行号"
+                        },
+                        "occur_version": {
+                          "type": "string",
+                          "description": "引入问题的 commit"
+                        },
+                        "repo_id": {
+                          "type": "string",
+                          "description": "仓库ID"
+                        },
+                        "revision": {
+                          "type": "string",
+                          "description": "问题所在的 commit"
+                        },
+                        "risk_level": {
+                          "type": "string",
+                          "description": "严重级别"
+                        },
+                        "rule": {
+                          "type": "string",
+                          "description": "问题规则"
+                        },
+                        "rule_title": {
+                          "type": "string",
+                          "description": "规则名称"
+                        },
+                        "tool": {
+                          "type": "string",
+                          "description": "扫描工具"
+                        }
+                      }
+                    },
+                    "description": "问题列表"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "请求参数错误",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "服务器内部错误",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get-code-issue-detail-open-api": {
+        "path": "/{slug}/-/code/issues/{record_id}",
+        "method": "get",
+        "category": "repo-code-issue",
+        "filename": "get-code-issue-detail-open-api",
+        "summary": "获取源码扫描问题详情",
+        "description": "根据问题记录ID获取源码扫描问题的详细信息，包括问题位置、责任人、规则描述等* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "slug": {
+                "type": "string",
+                "description": "repo",
+                "name": "slug",
+                "required": true
+              },
+              "record_id": {
+                "type": "number",
+                "description": "源码扫描问题记录ID",
+                "name": "record_id",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "author_email": {
+                    "type": "string",
+                    "description": "责任人邮箱（git 原始信息）"
+                  },
+                  "author_name": {
+                    "type": "string",
+                    "description": "责任人姓名（git 原始信息）"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "description": "问题创建时间"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "问题描述"
+                  },
+                  "display_name": {
+                    "type": "string",
+                    "description": "规则展示名称"
+                  },
+                  "extra_msg": {
+                    "type": "string",
+                    "description": "额外信息"
+                  },
+                  "file_path": {
+                    "type": "string",
+                    "description": "包含问题的文件路径"
+                  },
+                  "id": {
+                    "type": "string",
+                    "description": "问题ID"
+                  },
+                  "ignored_at": {
+                    "type": "string",
+                    "description": "忽略时间"
+                  },
+                  "introduce": {
+                    "type": "string",
+                    "description": "问题介绍"
+                  },
+                  "line_no": {
+                    "type": "number",
+                    "description": "行号"
+                  },
+                  "occur_version": {
+                    "type": "string",
+                    "description": "引入问题的 commit"
+                  },
+                  "reopen_at": {
+                    "type": "string",
+                    "description": "重新开启时间"
+                  },
+                  "repo_id": {
+                    "type": "string",
+                    "description": "仓库ID"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "description": "问题所在的 commit"
+                  },
+                  "risk_level": {
+                    "type": "string",
+                    "description": "严重级别"
+                  },
+                  "rule": {
+                    "type": "string",
+                    "description": "问题规则"
+                  },
+                  "rule_title": {
+                    "type": "string",
+                    "description": "规则名称"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "问题状态（open/ignored）"
+                  },
+                  "tool": {
+                    "type": "string",
+                    "description": "扫描工具"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "请求参数错误",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "服务器内部错误",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
                   }
                 }
               }

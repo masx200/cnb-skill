@@ -1,5 +1,9 @@
 "use strict";
 
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = convertLink;
 /**
  * 把文本里的相对路径转换为绝对路径
  * 与 src/helpers/convertLink.ts 逻辑一致
@@ -138,12 +142,3 @@ function normaliseLink(link, repoSlug, branchOrSha = 'HEAD') {
   }
   return link;
 }
-
-// =======
-// 开始执行
-// =======
-
-const args = process.argv.slice(2);
-const text = args[0] ?? '';
-const content = convertLink(args[0], process.env.CNB_REPO_SLUG, process.env.CNB_BRANCH);
-console.log(content);
