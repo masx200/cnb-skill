@@ -18,11 +18,21 @@ async function formatResponse(data, response) {
   };
   const contentType = response.headers.get('content-type') || '';
   const isJson = ['application/vnd.cnb.api+json', 'application/json', 'text/json'].some(t => contentType.includes(t));
+  const isText = contentType.startsWith('text/') || contentType.includes('xml');
   try {
     if (isJson) {
       responseData.data = await response.json();
-    } else {
+    } else if (isText) {
       responseData.data = await response.text();
+    } else {
+      const contentType = response.headers.get('content-type') || '';
+      const buffer = await response.arrayBuffer();
+      const base64String = Buffer.from(buffer).toString('base64');
+      responseData.data = {
+        type: 'base64',
+        data: base64String,
+        mimeType: contentType || 'application/octet-stream'
+      };
     }
   } catch (err) {
     responseData.data = err?.message || 'Unknown Error';
@@ -43,7 +53,7 @@ async function clientFetch(data) {
     }
   }
   const response = await fetch(urlParse.href, {
-    method: data.method,
+    method: data.method.toUpperCase(),
     body: data.data ? JSON.stringify(data.data) : undefined,
     headers: {
       Authorization: `Bearer ${process.env.CNB_TOKEN}`,

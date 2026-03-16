@@ -5799,7 +5799,7 @@
         "category": "followers",
         "filename": "get-followers-by-user-id",
         "summary": "获取指定用户的粉丝列表。Get the followers list of specified user.",
-        "description": "访问令牌��用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -8702,7 +8702,7 @@
         "category": "missions",
         "filename": "post-mission-view-list",
         "summary": "排序任务集视图。Sort mission view list.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "description": "访问令牌���用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16516,7 +16516,7 @@
               },
               "asset_path": {
                 "type": "string",
-                "description": "PostCommitAssetUploadURL接口返回值verify_url字段提取的asset_path。",
+                "description": "PostCommitAssetUploadURL接口返回值verify_url字���提取的asset_path。",
                 "name": "asset_path",
                 "required": true
               }
@@ -16842,7 +16842,7 @@
                     },
                     "updated_at": {
                       "type": "string",
-                      "description": "��新时间。"
+                      "description": "更新时间。"
                     }
                   }
                 }
@@ -18636,7 +18636,7 @@
               },
               "ref_with_path": {
                 "type": "string",
-                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签��/文件路径`,`提交哈希/文件路径`",
+                "description": "包含路径的Git引用。格式：`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
                 "name": "ref_with_path",
                 "required": true
               }
@@ -20127,7 +20127,7 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表���List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
@@ -20767,7 +20767,7 @@
                     },
                     "mergeable_state": {
                       "type": "string",
-                      "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                      "description": "可合并状态���枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
                     },
                     "merged_by": {
                       "type": "object",
@@ -21244,7 +21244,7 @@
               },
               "number": {
                 "type": "string",
-                "description": "Pull唯一标识编号。",
+                "description": "Pull唯一标���编号。",
                 "name": "number",
                 "required": true
               }
@@ -22914,7 +22914,7 @@
         "category": "pulls",
         "filename": "post-pull-comment",
         "summary": "新增一个合并请求评论。Create a pull comment.",
-        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25170,7 +25170,7 @@
                     },
                     "review_id": {
                       "type": "string",
-                      "description": "所属Review的唯一标识符。"
+                      "description": "所属Review的唯��标识符。"
                     },
                     "review_state": {
                       "type": "string",
@@ -25443,7 +25443,7 @@
                   },
                   "review_id": {
                     "type": "string",
-                    "description": "所属Review的唯一标识符。"
+                    "description": "所属Review的唯��标识符。"
                   },
                   "review_state": {
                     "type": "string",
@@ -25749,7 +25749,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称��格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
@@ -26045,7 +26045,7 @@
         "category": "issues",
         "filename": "create-issue",
         "summary": "创建一个 Issue。Create an issue.",
-        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-issue:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -28263,7 +28263,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不��.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -30069,7 +30069,7 @@
         "category": "repo-labels",
         "filename": "delete-label",
         "summary": "删除指定的仓库标签。Delete the specified repository label.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此接口需包含以下权限��Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -32686,7 +32686,7 @@
         "method": "post",
         "category": "git-settings",
         "filename": "post-branch-protection",
-        "summary": "新增仓库保护分支规则。Create branch protection rule.",
+        "summary": "新增仓库保��分支规则。Create branch protection rule.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
@@ -33004,7 +33004,7 @@
         "method": "delete",
         "category": "git-settings",
         "filename": "delete-branch-protection",
-        "summary": "删除仓库保护分支规则。 Delete branch protection rule.",
+        "summary": "删除仓库保护分支��则。 Delete branch protection rule.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
@@ -33335,7 +33335,7 @@
         "category": "git-settings",
         "filename": "put-pipeline-settings",
         "summary": "更新仓库云原生构建设置。Update pipeline settings.",
-        "description": "访问令牌调用此��口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -33459,7 +33459,7 @@
                   },
                   "master_auto_as_reviewer": {
                     "type": "boolean",
-                    "description": "是否允许自动添加仓库管理员为评审者。"
+                    "description": "是否允许自动添加仓库管理员��评审者。"
                   },
                   "merge_commit_message_style": {
                     "type": "string",
@@ -33559,7 +33559,7 @@
                   },
                   "master_auto_as_reviewer": {
                     "type": "boolean",
-                    "description": "是否允许自动添加仓库管理员为评审者。"
+                    "description": "是否允许自动添加仓库管理员��评审者。"
                   },
                   "merge_commit_message_style": {
                     "type": "string",
@@ -33641,7 +33641,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格���：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
