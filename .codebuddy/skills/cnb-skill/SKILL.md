@@ -90,3 +90,10 @@ API 返回标准的 JSON 格式响应。请根据 HTTP 状态码判断请求是�
 - 500: 服务器内部错误
 
 当本地调用返回的 `status` 在 200 ~ 299 之间，只需要返回 `data` 内容给用户。只有当 `status >= 300` 时，才将 `status` 和 `trace` 返回给用户。
+
+#### 资源处理
+
+当尝试下载图片进行图片分析时，遇到图片下载异常时，请使用以下工具进行图片下载！
+  ```bash
+  node scripts/core/index.js assets get-imgs --help
+```

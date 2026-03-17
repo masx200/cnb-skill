@@ -13,11 +13,11 @@
     "missions": 9,
     "registries": 9,
     "ai": 1,
-    "assets": 2,
+    "assets": 4,
     "badge": 3,
     "build": 8,
     "git": 35,
-    "pulls": 32,
+    "pulls": 30,
     "issues": 19,
     "knowledge-base": 4,
     "repo-labels": 4,
@@ -4754,6 +4754,16 @@
                   "union"
                 ]
               },
+              "status": {
+                "type": "string",
+                "description": "仓库状态。Repository status",
+                "name": "status",
+                "required": false,
+                "enum": [
+                  "active",
+                  "archived"
+                ]
+              },
               "desc": {
                 "type": "boolean",
                 "default": false,
@@ -5062,6 +5072,16 @@
                 "enum": [
                   "intersection",
                   "union"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "description": "仓库状态。Repository status",
+                "name": "status",
+                "required": false,
+                "enum": [
+                  "active",
+                  "archived"
                 ]
               },
               "page": {
@@ -14180,6 +14200,74 @@
           }
         }
       },
+      "get-files": {
+        "path": "/{repo}/-/files/{filePath}",
+        "method": "get",
+        "category": "assets",
+        "filename": "get-files",
+        "summary": "获取 issue 文件或合并请求文件的请求，返回文件二进制内容。Request to retrieve file of issues and pull requests, returns binary content.",
+        "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "仓库路径",
+                "name": "repo",
+                "required": true
+              },
+              "filePath": {
+                "type": "string",
+                "description": "文件路径，如果完整文件路径是 https://cnb.cool/cnb/feedback/-/files/path/to/file.txt，则 filePath 是 path/to/file.txt",
+                "name": "filePath",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get-imgs": {
+        "path": "/{repo}/-/imgs/{imgPath}",
+        "method": "get",
+        "category": "assets",
+        "filename": "get-imgs",
+        "summary": "获取 issue 图片或合并请求图片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.",
+        "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "仓库路径",
+                "name": "repo",
+                "required": true
+              },
+              "imgPath": {
+                "type": "string",
+                "description": "图片路径，如果完整图片路径是 https://cnb.cool/cnb/feedback/-/imgs/to/img.png，则 imgPath 是 to/img.png",
+                "name": "imgPath",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
       "list-assets": {
         "path": "/{slug}/-/list-assets",
         "method": "get",
@@ -17326,7 +17414,7 @@
               },
               "until": {
                 "type": "string",
-                "description": "提交时间结束范围。示例：`2025-12-31T23:59:59Z`",
+                "description": "提交时间结束范围。��例：`2025-12-31T23:59:59Z`",
                 "name": "until",
                 "required": false
               },
@@ -20439,40 +20527,6 @@
       }
     },
     "pulls": {
-      "get-files": {
-        "path": "/{repo}/-/files/{filePath}",
-        "method": "get",
-        "category": "pulls",
-        "filename": "get-files",
-        "summary": "获取 issue 文件或合并请求文件的请求，返回文件二进制内容。Request to retrieve file of issues and pull requests, returns binary content.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "仓库路径",
-                "name": "repo",
-                "required": true
-              },
-              "filePath": {
-                "type": "string",
-                "description": "文件路径，如果完整文件路径是 https://cnb.cool/cnb/feedback/-/files/path/to/file.txt，则 filePath 是 path/to/file.txt",
-                "name": "filePath",
-                "required": true
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
       "delete-repo-files": {
         "path": "/{repo}/-/files/{filePath}",
         "method": "delete",
@@ -20493,40 +20547,6 @@
                 "type": "string",
                 "description": "文件访问链接的files后半部分，比如链接是 https://cnb.cool/cnb/feedback/-/files/abc/1234abcd/test.zip，filePath 就是 abc/1234abcd/test.zip。",
                 "name": "filePath",
-                "required": true
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "get-imgs": {
-        "path": "/{repo}/-/imgs/{imgPath}",
-        "method": "get",
-        "category": "pulls",
-        "filename": "get-imgs",
-        "summary": "获取 issue 图片或合并请求图片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "仓库路径",
-                "name": "repo",
-                "required": true
-              },
-              "imgPath": {
-                "type": "string",
-                "description": "图片路径，如果完整图片路径是 https://cnb.cool/cnb/feedback/-/imgs/to/img.png，则 imgPath 是 to/img.png",
-                "name": "imgPath",
                 "required": true
               }
             }
@@ -20581,7 +20601,7 @@
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
         "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "description": "访问令牌调用此接口需���含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -20709,7 +20729,7 @@
                     },
                     "blocked_on": {
                       "type": "string",
-                      "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
+                      "description": "阻塞原因。枚举值��`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                     },
                     "created_at": {
                       "type": "string",
@@ -29219,7 +29239,7 @@
               },
               "number": {
                 "type": "number",
-                "description": "Issue唯一标识编号��",
+                "description": "Issue唯一标识编号。",
                 "name": "number",
                 "required": true
               },
@@ -30325,6 +30345,10 @@
                       "issue": {
                         "type": "object",
                         "properties": {
+                          "exclude_labels": {
+                            "type": "string",
+                            "description": "逗号分隔的排除标签字符串"
+                          },
                           "labels": {
                             "type": "string",
                             "description": "逗号分隔的标签字符串，如 \"bug,feature\""
