@@ -86,7 +86,7 @@ ${_util.default.inspect(schema, {
 `;
     }
   }
-  const exampleMsg = [`node ./skills/scripts/core --module ${moduleName} --tool ${tool}`];
+  const exampleMsg = [`node ./skills/scripts/core ${moduleName} ${tool}`];
   if (Object.keys(pathParamsExample).length > 0) {
     exampleMsg.push(`--path '${JSON.stringify(pathParamsExample)}'`);
   }
@@ -102,12 +102,12 @@ ${_util.default.inspect(schema, {
   1. ${summary}
   2. ${description}
 \n参数说明：
-  --module (必须) 模块名称，可与--help配合使用显示模块帮助
-  --tool (必须)   工具名称
-  --path (可选)   路径参数，JSON字符串
-  --query (可选)  查询参数，JSON字符串
-  --data (可选)   数据参数，JSON字符串
-  --help (可选)   显示此帮助文档
+  <module> (必须) 模块名称 (例如: issues)，可直接配合 --help 查看该模块帮助
+  <tool>   (必须) 工具/动作名称 (例如: list-issues)
+  --path   (可选) 路径参数，JSON字符串
+  --query  (可选) 查询参数，JSON字符串
+  --data   (可选) 数据参数，JSON字符串
+  --help   (可选) 显示此帮助文档
 ${pathMsg && `\n${pathMsg}`}${queryMsg && `\n${queryMsg}`}${bodyMsg && `\n${bodyMsg}`}
 \n使用示例：
   ${exampleMsg.join(' ')}

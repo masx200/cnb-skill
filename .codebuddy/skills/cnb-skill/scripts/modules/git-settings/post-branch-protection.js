@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.1.8
+ * @Version 2.2.0
  * @Source /{repo}/-/settings/branch-protections
  */
 
@@ -37,7 +37,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:rw
 * @tags GitSettings
 * @name postBranchProtection
-* @summary 新增仓库保��分支规则。Create branch protection rule.
+* @summary 新增仓库保护分支规则。Create branch protection rule.
 * @request post:/{repo}/-/settings/branch-protections
 
 ----------------------------------

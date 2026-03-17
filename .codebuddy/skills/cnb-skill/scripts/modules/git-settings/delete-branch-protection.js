@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.1.8
+ * @Version 2.2.0
  * @Source /{repo}/-/settings/branch-protections/{id}
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-manage:rw
 * @tags GitSettings
 * @name deleteBranchProtection
-* @summary 删除仓库保护分支��则。 Delete branch protection rule.
+* @summary 删除仓库保护分支规则。 Delete branch protection rule.
 * @request delete:/{repo}/-/settings/branch-protections/{id}
 
 ----------------------------------

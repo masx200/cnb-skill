@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 "use strict";
 
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.parseArguments = parseArguments;
 var _fs = _interopRequireDefault(require("fs"));
 var _path = _interopRequireDefault(require("path"));
 var _modules = require("./modules.help");
@@ -17,23 +21,87 @@ const helpData = JSON.parse(helpFileContent);
  * 解析命令行参数
  * @returns 解析后的参数对象
  */
+// function parseArguments(): Record<string, string | boolean | undefined> {
+//   const args = process.argv.slice(2);
+//   const result: Record<string, string | boolean | undefined> = {};
+
+//   for (let i = 0; i < args.length; i++) {
+//     const arg = args[i];
+
+//     // 检查是否是参数名（以--开头）
+//     if (arg.startsWith('--')) {
+//       const paramName = arg.slice(2);
+
+//       // 检查下一个参数是否是值（不是以--开头）
+//       if (i + 1 < args.length && !args[i + 1].startsWith('--')) {
+//         result[paramName] = args[i + 1];
+//         i++; // 跳过下一个参数（值）
+//       } else {
+//         result[paramName] = paramName === 'help' ? true : undefined;
+//       }
+//     }
+//   }
+//   return result;
+// }
+
 function parseArguments() {
   const args = process.argv.slice(2);
   const result = {};
-  for (let i = 0; i < args.length; i++) {
+  let positionalCount = 0;
+  let i = 0;
+  while (i < args.length) {
     const arg = args[i];
-
-    // 检查是否是参数名（以--开头）
     if (arg.startsWith('--')) {
-      const paramName = arg.slice(2);
+      // --- 处理命名参数 (Options) ---
+      const fullKey = arg.slice(2);
 
-      // 检查下一个参数是否是值（不是以--开头）
-      if (i + 1 < args.length && !args[i + 1].startsWith('--')) {
-        result[paramName] = args[i + 1];
-        i++; // 跳过下一个参数（值）
-      } else {
-        result[paramName] = paramName === 'help' ? true : undefined;
+      // 支持 key=value 格式 (e.g., --config=file.json)
+      if (fullKey.includes('=')) {
+        const [key, ...valueParts] = fullKey.split('=');
+        result[key] = valueParts.join('=');
+        i++;
+        continue;
       }
+      const key = fullKey;
+
+      // 检查下一个参数是否是值
+      const nextArg = args[i + 1];
+      const isNextArgValue = i + 1 < args.length && !nextArg.startsWith('--') && !nextArg.startsWith('-'); // 也防止捕获短参数作为值
+
+      if (isNextArgValue) {
+        result[key] = nextArg;
+        i += 2; // 跳过 key 和 value
+      } else {
+        // 没有值，视为布尔标志 (flag)
+        // 特殊处理：如果用户显式想要 undefined 行为，可以在这里调整，但通常 CLI 中 flag 存在即为 true
+        result[key] = true;
+        i++;
+      }
+    } else if (arg.startsWith('-') && arg.length > 1 && !/^-?\d+$/.test(arg)) {
+      // --- 处理短参数 (Short flags, e.g., -h, -v) ---
+      // 注意：排除负数数字的情况
+      const key = arg.slice(1);
+
+      // 简单处理：短参数通常不带长值，或者支持 -f value
+      const nextArg = args[i + 1];
+      const isNextArgValue = i + 1 < args.length && !nextArg.startsWith('--') && !nextArg.startsWith('-');
+      if (isNextArgValue && key.length === 1) {
+        // 只有单字符短参才自动吞并下一个值 (如 -o output.txt)，多字符连写 (如 -abc) 通常视为多个布尔旗标
+        result[key] = nextArg;
+        i += 2;
+      } else {
+        result[key] = true;
+        i++;
+      }
+    } else {
+      // --- 处理位置参数 (Positional Args) ---
+      if (positionalCount === 0) {
+        result.module = arg;
+      } else if (positionalCount === 1) {
+        result.tool = arg;
+      }
+      positionalCount++;
+      i++;
     }
   }
   return result;
@@ -117,18 +185,18 @@ CNB OpenAPI CLI 工具\n
 可用模块：
   ${moduleListMsg}
 参数说明：
-  --module (必须) 模块名称，可与--help配合使用显示模块帮助
-  --tool (必须)   工具名称
-  --path (可选)   路径参数，JSON字符串
-  --query (可选)  查询参数，JSON字符串
-  --data (可选)   数据参数，JSON字符串
-  --help (可选)   显示此帮助文档
+  <module> (必须) 模块名称 (例如: issues)，可直接配合 --help 查看该模块帮助
+  <tool>   (必须) 工具/动作名称 (例如: list-issues)
+  --path   (可选) 路径参数，JSON字符串
+  --query  (可选) 查询参数，JSON字符串
+  --data   (可选) 数据参数，JSON字符串
+  --help   (可选) 显示此帮助文档
 
 使用示例：
   ${"cnb"} --help
-  ${"cnb"} --module issues --help
-  ${"cnb"} --module issues --tool list-issues --help
-  ${"cnb"} --module issues --tool list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+  ${"cnb"} issues --help
+  ${"cnb"} issues list-issues --help
+  ${"cnb"} issues list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
 `;
     console.log(helpMeg);
   }
