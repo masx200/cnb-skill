@@ -14760,7 +14760,7 @@
                         },
                         "labels": {
                           "type": "string",
-                          "description": "流水线标签"
+                          "description": "��水线标签"
                         },
                         "nickName": {
                           "type": "string",
@@ -17414,7 +17414,7 @@
               },
               "until": {
                 "type": "string",
-                "description": "提交时间结束范围。��例：`2025-12-31T23:59:59Z`",
+                "description": "提交时间结束范围。示例：`2025-12-31T23:59:59Z`",
                 "name": "until",
                 "required": false
               },
@@ -20601,7 +20601,7 @@
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
         "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
-        "description": "访问令牌调用此接口需���含以下权限。Required permissions for access token. repo-pr:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -20729,7 +20729,7 @@
                     },
                     "blocked_on": {
                       "type": "string",
-                      "description": "阻塞原因。枚举值��`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
+                      "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                     },
                     "created_at": {
                       "type": "string",
@@ -21617,7 +21617,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                    "description": "关联的标签列表（含创建者和贴标者信息）���"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -21985,7 +21985,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                    "description": "关联的标签列表（含创建者和贴标者信息）���"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -22375,7 +22375,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                    "description": "关联的标签列表（含创建者和贴标者信息）���"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -22869,7 +22869,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                    "description": "关联的标签列表（含创建者和贴标者信息）���"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -23254,7 +23254,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                    "description": "关联的标签列表（含创建者和贴标者信息）���"
                   },
                   "mergeable_state": {
                     "type": "string",
