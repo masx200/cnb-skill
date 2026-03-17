@@ -14544,7 +14544,7 @@
                   },
                   "message": {
                     "type": "string",
-                    "description": "徽章��侧显示内容"
+                    "description": "徽章右侧显示内容"
                   },
                   "sha": {
                     "type": "string",
@@ -14772,7 +14772,7 @@
                         },
                         "pipelineSuccessCount": {
                           "type": "number",
-                          "description": "成��的子流水线个数"
+                          "description": "成功的子流水线个数"
                         },
                         "pipelineTotalCount": {
                           "type": "number",
@@ -17396,7 +17396,7 @@
               },
               "author": {
                 "type": "string",
-                "description": "作者匹配模式，支持Git原生正则表达式匹配作者信息。",
+                "description": "作者匹配模��，支持Git原生正则表达式匹配作者信息。",
                 "name": "author",
                 "required": false
               },
@@ -17414,7 +17414,7 @@
               },
               "until": {
                 "type": "string",
-                "description": "提交时间结束范围。��例：`2025-12-31T23:59:59Z`",
+                "description": "提交时间结束范围。示例：`2025-12-31T23:59:59Z`",
                 "name": "until",
                 "required": false
               },
@@ -20601,7 +20601,7 @@
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
         "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "description": "访问令牌调用此接口需���含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -30046,7 +30046,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后��的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -33359,7 +33359,7 @@
                     },
                     "allow_master_pushes": {
                       "type": "boolean",
-                      "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
+                      "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
                     },
                     "allow_pushes": {
                       "type": "boolean",
@@ -33512,7 +33512,7 @@
                   },
                   "allow_master_pushes": {
                     "type": "boolean",
-                    "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
+                    "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
                   },
                   "allow_pushes": {
                     "type": "boolean",
@@ -33678,7 +33678,7 @@
                   },
                   "allow_master_pushes": {
                     "type": "boolean",
-                    "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
+                    "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
                   },
                   "allow_pushes": {
                     "type": "boolean",
@@ -33916,7 +33916,7 @@
                   },
                   "allow_master_pushes": {
                     "type": "boolean",
-                    "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
+                    "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
                   },
                   "allow_pushes": {
                     "type": "boolean",

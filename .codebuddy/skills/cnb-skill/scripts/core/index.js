@@ -212,7 +212,7 @@ async function main() {
   // 验证必须参数（当没有请求帮助时）
   if (!validateRequiredParams(params)) {
     showHelp(params.module, params.tool);
-    process.exit(1);
+    process.exit(0);
   }
 
   // 格式化参数
