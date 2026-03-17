@@ -20,6 +20,7 @@ description: 提供与CNB（Cloud Native Build）OpenAPI的完整交互能力，
 
 ### 准确性原则
 - **CRITICAL**: 必须先执行 `cnb --help` 获取最新的使用方式
+- **CRITICAL**: 必须通过使用 `cnb`命令行工具，按照帮助信息执行操作
 - **CRITICAL**: 禁止推测或臆断使用方式，严格基于脚本返回的帮助信息进行操作
 - **CRITICAL**: 不要询问用户"是否需要我执行"，直接根据帮助信息执行脚本，并返回结果
 

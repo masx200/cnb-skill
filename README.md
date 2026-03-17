@@ -61,3 +61,8 @@ CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流�
 | CNB_TOKEN | 访问凭证 | 必须 | - |
 | CNB_API_ENDPOINT | API端点地址 | 必须 | https://api.cnb.cool |
 | CNB_BRANCH | 默认分支 | 选填 | main |
+
+
+## 临时文件
+
+本skill当遇到需要拉取图片进行分析时，可能会生成临时文件。临时文件通过`os.tmpdir()`获取。具体看运行系统的临时文件路径。

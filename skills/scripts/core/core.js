@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = void 0;
 var _fs = _interopRequireDefault(require("fs"));
 var _path = _interopRequireDefault(require("path"));
+var _os = _interopRequireDefault(require("os"));
 var _fetchResponseHandler = require("./fetch-response-handler");
 var _generateUniqueId = require("./utils/generate-unique-id");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
@@ -40,7 +41,8 @@ async function formatResponse(data, response) {
 
       // 构建本地保存路径
       // 注意：请确保 './downloads' 目录存在，或者使用 fs.mkdirSync 创建它
-      const uploadDir = _path.default.join(process.cwd(), 'downloads');
+      const tempDir = _os.default.tmpdir();
+      const uploadDir = _path.default.join(tempDir, 'cnb-skill');
       if (!_fs.default.existsSync(uploadDir)) {
         _fs.default.mkdirSync(uploadDir, {
           recursive: true

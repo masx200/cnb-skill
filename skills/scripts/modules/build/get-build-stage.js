@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.2.2
+ * @Version 2.2.3
  * @Source /{repo}/-/build/logs/stage/{sn}/{pipelineId}/{stageId}
  */
 

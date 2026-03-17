@@ -14544,7 +14544,7 @@
                   },
                   "message": {
                     "type": "string",
-                    "description": "徽章右侧显示内容"
+                    "description": "徽章��侧显示内容"
                   },
                   "sha": {
                     "type": "string",
@@ -14760,7 +14760,7 @@
                         },
                         "labels": {
                           "type": "string",
-                          "description": "��水线标签"
+                          "description": "流水线标签"
                         },
                         "nickName": {
                           "type": "string",
@@ -14772,7 +14772,7 @@
                         },
                         "pipelineSuccessCount": {
                           "type": "number",
-                          "description": "成功的子流水线个数"
+                          "description": "成��的子流水线个数"
                         },
                         "pipelineTotalCount": {
                           "type": "number",
@@ -17414,7 +17414,7 @@
               },
               "until": {
                 "type": "string",
-                "description": "提交时间结束范围。示例：`2025-12-31T23:59:59Z`",
+                "description": "提交时间结束范围。��例：`2025-12-31T23:59:59Z`",
                 "name": "until",
                 "required": false
               },
@@ -20729,7 +20729,7 @@
                     },
                     "blocked_on": {
                       "type": "string",
-                      "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
+                      "description": "阻塞原因。枚举值��`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                     },
                     "created_at": {
                       "type": "string",
@@ -21617,7 +21617,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）���"
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -21985,7 +21985,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）���"
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -22375,7 +22375,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）���"
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -22869,7 +22869,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）���"
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -23254,7 +23254,7 @@
                         }
                       }
                     },
-                    "description": "关联的标签列表（含创建者和贴标者信息）���"
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
                   },
                   "mergeable_state": {
                     "type": "string",
@@ -30046,7 +30046,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后��的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
