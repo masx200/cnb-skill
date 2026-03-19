@@ -38,7 +38,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 
 /**
 * @description 制品详情页-删除制品
-* 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
+* 访问令牌调用此��口需包含以下权限。Required permissions for access token. 
 * registry-package-delete:rw
 * @tags Registries
 * @name deletePackage
