@@ -2,6 +2,7 @@
   "mainHelp": {
     "event": 1,
     "organizations": 12,
+    "rank": 5,
     "search": 1,
     "users": 6,
     "repositories": 15,
@@ -18,7 +19,7 @@
     "build": 8,
     "git": 35,
     "pulls": 30,
-    "issues": 19,
+    "issues": 21,
     "knowledge-base": 4,
     "repo-labels": 4,
     "releases": 12,
@@ -1304,6 +1305,1181 @@
         }
       }
     },
+    "rank": {
+      "get-repo-annual-rank": {
+        "path": "/ranks/repo/annual",
+        "method": "get",
+        "category": "rank",
+        "filename": "get-repo-annual-rank",
+        "summary": "获取公仓年榜",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "help": {
+          "parameter": {
+            "query": {
+              "language": {
+                "type": "string",
+                "default": "all-languages",
+                "description": "语言",
+                "name": "language",
+                "required": false
+              },
+              "flags": {
+                "type": "string",
+                "description": "仓库类型",
+                "name": "flags",
+                "required": false,
+                "enum": [
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
+                ]
+              },
+              "year": {
+                "type": "string",
+                "default": "",
+                "description": "年榜年份，格式为2006，不填默认为本年",
+                "name": "year",
+                "required": false
+              },
+              "topN": {
+                "type": "number",
+                "default": 100,
+                "description": "排行前n名",
+                "name": "topN",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "display_module": {
+                      "type": "object",
+                      "properties": {
+                        "activity": {
+                          "type": "boolean",
+                          "description": "仓库动态"
+                        },
+                        "contributors": {
+                          "type": "boolean",
+                          "description": "仓库贡献者"
+                        },
+                        "release": {
+                          "type": "boolean",
+                          "description": "仓库版本"
+                        }
+                      }
+                    },
+                    "flags": {
+                      "type": "string",
+                      "enum": [
+                        "Unknown",
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
+                      ],
+                      "x-enum-descriptions": [
+                        "Unknown 未知",
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
+                      ]
+                    },
+                    "fork_count": {
+                      "type": "number"
+                    },
+                    "forked_from_repo": {
+                      "type": "object",
+                      "properties": {
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "freeze": {
+                          "type": "boolean"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "resource_id": {
+                          "type": "number"
+                        },
+                        "resource_type": {
+                          "type": "number",
+                          "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4
+                          ],
+                          "x-enum-descriptions": [
+                            "SlugTypeGroup 分组",
+                            "SlugTypeRepo 仓库",
+                            "SlugTypeMission 任务集",
+                            "SlugTypeRegistry 包",
+                            "SlugTypeUnknown unknown"
+                          ]
+                        },
+                        "root_freeze": {
+                          "type": "boolean"
+                        },
+                        "root_id": {
+                          "type": "number"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "预留"
+                    },
+                    "freeze": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "increase_fork": {
+                      "type": "number"
+                    },
+                    "increase_star": {
+                      "type": "number"
+                    },
+                    "language": {
+                      "type": "string",
+                      "description": "仓库程序语言，预留"
+                    },
+                    "languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "仓库语言"
+                    },
+                    "last_update_nickname": {
+                      "type": "string",
+                      "description": "最新代码更新人姓名"
+                    },
+                    "last_update_username": {
+                      "type": "string",
+                      "description": "最新代码更新人账户名"
+                    },
+                    "last_updated_at": {
+                      "type": "object",
+                      "properties": {
+                        "time": {
+                          "type": "string"
+                        },
+                        "valid": {
+                          "type": "boolean",
+                          "description": "Valid is true if Time is not NULL"
+                        }
+                      },
+                      "description": "最新代码更新时间"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "mark_count": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "npc_builded_count": {
+                      "type": "number"
+                    },
+                    "npc_created_pull_count": {
+                      "type": "number"
+                    },
+                    "npc_merged_pull_count": {
+                      "type": "number"
+                    },
+                    "open_issue_count": {
+                      "type": "number",
+                      "description": "开启的issue数"
+                    },
+                    "open_pull_request_count": {
+                      "type": "number",
+                      "description": "开启的pull request数"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "完整仓库路径"
+                    },
+                    "second_languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "第二语言"
+                    },
+                    "site": {
+                      "type": "string"
+                    },
+                    "star_count": {
+                      "type": "number"
+                    },
+                    "stared": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "topics": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "type": "string"
+                    },
+                    "visibility_level": {
+                      "type": "string",
+                      "enum": [
+                        "Private",
+                        "Public",
+                        "Secret"
+                      ],
+                      "x-enum-descriptions": [
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
+                        "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
+                        "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
+                      ]
+                    },
+                    "web_url": {
+                      "type": "string"
+                    },
+                    "weight_score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get-repo-daily-rank": {
+        "path": "/ranks/repo/daily",
+        "method": "get",
+        "category": "rank",
+        "filename": "get-repo-daily-rank",
+        "summary": "获取公仓日榜",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "help": {
+          "parameter": {
+            "query": {
+              "language": {
+                "type": "string",
+                "default": "all-languages",
+                "description": "语言",
+                "name": "language",
+                "required": false
+              },
+              "flags": {
+                "type": "string",
+                "description": "仓库类型",
+                "name": "flags",
+                "required": false,
+                "enum": [
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "description": "日榜日期，默认为昨天",
+                "name": "date",
+                "required": false
+              },
+              "topN": {
+                "type": "number",
+                "default": 100,
+                "description": "排行前n名",
+                "name": "topN",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "display_module": {
+                      "type": "object",
+                      "properties": {
+                        "activity": {
+                          "type": "boolean",
+                          "description": "仓库动态"
+                        },
+                        "contributors": {
+                          "type": "boolean",
+                          "description": "仓库贡献者"
+                        },
+                        "release": {
+                          "type": "boolean",
+                          "description": "仓库版本"
+                        }
+                      }
+                    },
+                    "flags": {
+                      "type": "string",
+                      "enum": [
+                        "Unknown",
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
+                      ],
+                      "x-enum-descriptions": [
+                        "Unknown 未知",
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
+                      ]
+                    },
+                    "fork_count": {
+                      "type": "number"
+                    },
+                    "forked_from_repo": {
+                      "type": "object",
+                      "properties": {
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "freeze": {
+                          "type": "boolean"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "resource_id": {
+                          "type": "number"
+                        },
+                        "resource_type": {
+                          "type": "number",
+                          "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4
+                          ],
+                          "x-enum-descriptions": [
+                            "SlugTypeGroup 分组",
+                            "SlugTypeRepo 仓库",
+                            "SlugTypeMission 任务集",
+                            "SlugTypeRegistry 包",
+                            "SlugTypeUnknown unknown"
+                          ]
+                        },
+                        "root_freeze": {
+                          "type": "boolean"
+                        },
+                        "root_id": {
+                          "type": "number"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "预留"
+                    },
+                    "freeze": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "increase_fork": {
+                      "type": "number"
+                    },
+                    "increase_star": {
+                      "type": "number"
+                    },
+                    "language": {
+                      "type": "string",
+                      "description": "仓库程序语言，预留"
+                    },
+                    "languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "仓库语言"
+                    },
+                    "last_update_nickname": {
+                      "type": "string",
+                      "description": "最新代码更新人姓名"
+                    },
+                    "last_update_username": {
+                      "type": "string",
+                      "description": "最新代码更新人账户名"
+                    },
+                    "last_updated_at": {
+                      "type": "object",
+                      "properties": {
+                        "time": {
+                          "type": "string"
+                        },
+                        "valid": {
+                          "type": "boolean",
+                          "description": "Valid is true if Time is not NULL"
+                        }
+                      },
+                      "description": "最新代码更新时间"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "mark_count": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "npc_builded_count": {
+                      "type": "number"
+                    },
+                    "npc_created_pull_count": {
+                      "type": "number"
+                    },
+                    "npc_merged_pull_count": {
+                      "type": "number"
+                    },
+                    "open_issue_count": {
+                      "type": "number",
+                      "description": "开启的issue数"
+                    },
+                    "open_pull_request_count": {
+                      "type": "number",
+                      "description": "开启的pull request数"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "完整仓库路径"
+                    },
+                    "second_languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "第二语言"
+                    },
+                    "site": {
+                      "type": "string"
+                    },
+                    "star_count": {
+                      "type": "number"
+                    },
+                    "stared": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "topics": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "type": "string"
+                    },
+                    "visibility_level": {
+                      "type": "string",
+                      "enum": [
+                        "Private",
+                        "Public",
+                        "Secret"
+                      ],
+                      "x-enum-descriptions": [
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
+                        "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
+                        "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
+                      ]
+                    },
+                    "web_url": {
+                      "type": "string"
+                    },
+                    "weight_score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get-language-list": {
+        "path": "/ranks/repo/language-list",
+        "method": "get",
+        "category": "rank",
+        "filename": "get-language-list",
+        "summary": "获取排行榜语言",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "help": {
+          "parameter": {
+            "query": {
+              "rankType": {
+                "type": "string",
+                "description": "排行榜类型",
+                "name": "rankType",
+                "required": true,
+                "enum": [
+                  "daily",
+                  "weekly",
+                  "monthly",
+                  "annual"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "description": "日期",
+                "name": "date",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "rank_type": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get-repo-monthly-rank": {
+        "path": "/ranks/repo/monthly",
+        "method": "get",
+        "category": "rank",
+        "filename": "get-repo-monthly-rank",
+        "summary": "获取公仓月榜",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "help": {
+          "parameter": {
+            "query": {
+              "language": {
+                "type": "string",
+                "default": "all-languages",
+                "description": "语言",
+                "name": "language",
+                "required": false
+              },
+              "flags": {
+                "type": "string",
+                "description": "仓库类型",
+                "name": "flags",
+                "required": false,
+                "enum": [
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
+                ]
+              },
+              "month": {
+                "type": "string",
+                "default": "",
+                "description": "月榜月份，格式为200601，不填默认为本月",
+                "name": "month",
+                "required": false
+              },
+              "topN": {
+                "type": "number",
+                "default": 100,
+                "description": "排行前n名",
+                "name": "topN",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "display_module": {
+                      "type": "object",
+                      "properties": {
+                        "activity": {
+                          "type": "boolean",
+                          "description": "仓库动态"
+                        },
+                        "contributors": {
+                          "type": "boolean",
+                          "description": "仓库贡献者"
+                        },
+                        "release": {
+                          "type": "boolean",
+                          "description": "仓库版本"
+                        }
+                      }
+                    },
+                    "flags": {
+                      "type": "string",
+                      "enum": [
+                        "Unknown",
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
+                      ],
+                      "x-enum-descriptions": [
+                        "Unknown 未知",
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
+                      ]
+                    },
+                    "fork_count": {
+                      "type": "number"
+                    },
+                    "forked_from_repo": {
+                      "type": "object",
+                      "properties": {
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "freeze": {
+                          "type": "boolean"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "resource_id": {
+                          "type": "number"
+                        },
+                        "resource_type": {
+                          "type": "number",
+                          "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4
+                          ],
+                          "x-enum-descriptions": [
+                            "SlugTypeGroup 分组",
+                            "SlugTypeRepo 仓库",
+                            "SlugTypeMission 任务集",
+                            "SlugTypeRegistry 包",
+                            "SlugTypeUnknown unknown"
+                          ]
+                        },
+                        "root_freeze": {
+                          "type": "boolean"
+                        },
+                        "root_id": {
+                          "type": "number"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "预留"
+                    },
+                    "freeze": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "increase_fork": {
+                      "type": "number"
+                    },
+                    "increase_star": {
+                      "type": "number"
+                    },
+                    "language": {
+                      "type": "string",
+                      "description": "仓库程序语言，预留"
+                    },
+                    "languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "仓库语言"
+                    },
+                    "last_update_nickname": {
+                      "type": "string",
+                      "description": "最新代码更新人姓名"
+                    },
+                    "last_update_username": {
+                      "type": "string",
+                      "description": "最新代码更新人账户名"
+                    },
+                    "last_updated_at": {
+                      "type": "object",
+                      "properties": {
+                        "time": {
+                          "type": "string"
+                        },
+                        "valid": {
+                          "type": "boolean",
+                          "description": "Valid is true if Time is not NULL"
+                        }
+                      },
+                      "description": "最新代码更新时间"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "mark_count": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "npc_builded_count": {
+                      "type": "number"
+                    },
+                    "npc_created_pull_count": {
+                      "type": "number"
+                    },
+                    "npc_merged_pull_count": {
+                      "type": "number"
+                    },
+                    "open_issue_count": {
+                      "type": "number",
+                      "description": "开启的issue数"
+                    },
+                    "open_pull_request_count": {
+                      "type": "number",
+                      "description": "开启的pull request数"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "完整仓库路径"
+                    },
+                    "second_languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "第二语言"
+                    },
+                    "site": {
+                      "type": "string"
+                    },
+                    "star_count": {
+                      "type": "number"
+                    },
+                    "stared": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "topics": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "type": "string"
+                    },
+                    "visibility_level": {
+                      "type": "string",
+                      "enum": [
+                        "Private",
+                        "Public",
+                        "Secret"
+                      ],
+                      "x-enum-descriptions": [
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
+                        "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
+                        "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
+                      ]
+                    },
+                    "web_url": {
+                      "type": "string"
+                    },
+                    "weight_score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get-repo-weekly-rank": {
+        "path": "/ranks/repo/weekly",
+        "method": "get",
+        "category": "rank",
+        "filename": "get-repo-weekly-rank",
+        "summary": "获取公仓周榜",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "help": {
+          "parameter": {
+            "query": {
+              "language": {
+                "type": "string",
+                "default": "all-languages",
+                "description": "语言",
+                "name": "language",
+                "required": false
+              },
+              "flags": {
+                "type": "string",
+                "description": "仓库类型",
+                "name": "flags",
+                "required": false,
+                "enum": [
+                  "KnowledgeBase",
+                  "NPC",
+                  "Skills"
+                ]
+              },
+              "start": {
+                "type": "string",
+                "default": "",
+                "description": "周榜周一日期，格式为20060102，不填默认为本周",
+                "name": "start",
+                "required": false
+              },
+              "topN": {
+                "type": "number",
+                "default": 100,
+                "description": "排行前n名",
+                "name": "topN",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "display_module": {
+                      "type": "object",
+                      "properties": {
+                        "activity": {
+                          "type": "boolean",
+                          "description": "仓库动态"
+                        },
+                        "contributors": {
+                          "type": "boolean",
+                          "description": "仓库贡献者"
+                        },
+                        "release": {
+                          "type": "boolean",
+                          "description": "仓库版本"
+                        }
+                      }
+                    },
+                    "flags": {
+                      "type": "string",
+                      "enum": [
+                        "Unknown",
+                        "KnowledgeBase",
+                        "NPC",
+                        "Skills"
+                      ],
+                      "x-enum-descriptions": [
+                        "Unknown 未知",
+                        "KnowledgeBase 知识库",
+                        "NPC NPC",
+                        "Skills 技能"
+                      ]
+                    },
+                    "fork_count": {
+                      "type": "number"
+                    },
+                    "forked_from_repo": {
+                      "type": "object",
+                      "properties": {
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "freeze": {
+                          "type": "boolean"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "resource_id": {
+                          "type": "number"
+                        },
+                        "resource_type": {
+                          "type": "number",
+                          "enum": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4
+                          ],
+                          "x-enum-descriptions": [
+                            "SlugTypeGroup 分组",
+                            "SlugTypeRepo 仓库",
+                            "SlugTypeMission 任务集",
+                            "SlugTypeRegistry 包",
+                            "SlugTypeUnknown unknown"
+                          ]
+                        },
+                        "root_freeze": {
+                          "type": "boolean"
+                        },
+                        "root_id": {
+                          "type": "number"
+                        },
+                        "updated_at": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "预留"
+                    },
+                    "freeze": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "increase_fork": {
+                      "type": "number"
+                    },
+                    "increase_star": {
+                      "type": "number"
+                    },
+                    "language": {
+                      "type": "string",
+                      "description": "仓库程序语言，预留"
+                    },
+                    "languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "仓库语言"
+                    },
+                    "last_update_nickname": {
+                      "type": "string",
+                      "description": "最新代码更新人姓名"
+                    },
+                    "last_update_username": {
+                      "type": "string",
+                      "description": "最新代码更新人账户名"
+                    },
+                    "last_updated_at": {
+                      "type": "object",
+                      "properties": {
+                        "time": {
+                          "type": "string"
+                        },
+                        "valid": {
+                          "type": "boolean",
+                          "description": "Valid is true if Time is not NULL"
+                        }
+                      },
+                      "description": "最新代码更新时间"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "mark_count": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "npc_builded_count": {
+                      "type": "number"
+                    },
+                    "npc_created_pull_count": {
+                      "type": "number"
+                    },
+                    "npc_merged_pull_count": {
+                      "type": "number"
+                    },
+                    "open_issue_count": {
+                      "type": "number",
+                      "description": "开启的issue数"
+                    },
+                    "open_pull_request_count": {
+                      "type": "number",
+                      "description": "开启的pull request数"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "完整仓库路径"
+                    },
+                    "second_languages": {
+                      "type": "object",
+                      "properties": {
+                        "color": {
+                          "type": "string"
+                        },
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "第二语言"
+                    },
+                    "site": {
+                      "type": "string"
+                    },
+                    "star_count": {
+                      "type": "number"
+                    },
+                    "stared": {
+                      "type": "boolean"
+                    },
+                    "status": {
+                      "type": "number"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "topics": {
+                      "type": "string"
+                    },
+                    "updated_at": {
+                      "type": "string"
+                    },
+                    "visibility_level": {
+                      "type": "string",
+                      "enum": [
+                        "Private",
+                        "Public",
+                        "Secret"
+                      ],
+                      "x-enum-descriptions": [
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
+                        "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
+                        "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
+                      ]
+                    },
+                    "web_url": {
+                      "type": "string"
+                    },
+                    "weight_score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "search": {
       "list-public-repos": {
         "path": "/search/public-repos",
@@ -1319,7 +2495,7 @@
                 "type": "string",
                 "description": "key",
                 "name": "key",
-                "required": true
+                "required": false
               },
               "flags": {
                 "type": "string",
@@ -1362,18 +2538,11 @@
                 "name": "desc",
                 "required": false
               },
-              "page": {
-                "type": "number",
-                "default": 1,
-                "description": "页码",
-                "name": "page",
-                "required": false
-              },
-              "page_size": {
+              "topN": {
                 "type": "number",
                 "default": 10,
-                "description": "每页数量",
-                "name": "page_size",
+                "description": "排行前N位，默认10，最大值100",
+                "name": "topN",
                 "required": false
               }
             }
@@ -4705,7 +5874,7 @@
         "method": "get",
         "category": "starring",
         "filename": "get-user-all-stared-repos",
-        "summary": "获取当前用户 star 的仓库列表。List all stared repositories.",
+        "summary": "获取当前用户 star 的仓库列表���List all stared repositories.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
@@ -6490,7 +7659,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "开发环境状态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
+                "description": "开发环境��态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
                 "name": "status",
                 "required": false
               }
@@ -6969,6 +8138,15 @@
                           "locked": {
                             "type": "boolean"
                           },
+                          "member_channel": {
+                            "type": "string",
+                            "enum": [
+                              "invite",
+                              "direct_add",
+                              "transfer",
+                              "admin_add"
+                            ]
+                          },
                           "nickname": {
                             "type": "string"
                           },
@@ -7171,6 +8349,15 @@
                     },
                     "locked": {
                       "type": "boolean"
+                    },
+                    "member_channel": {
+                      "type": "string",
+                      "enum": [
+                        "invite",
+                        "direct_add",
+                        "transfer",
+                        "admin_add"
+                      ]
                     },
                     "nickname": {
                       "type": "string"
@@ -7741,6 +8928,15 @@
                           "locked": {
                             "type": "boolean"
                           },
+                          "member_channel": {
+                            "type": "string",
+                            "enum": [
+                              "invite",
+                              "direct_add",
+                              "transfer",
+                              "admin_add"
+                            ]
+                          },
                           "nickname": {
                             "type": "string"
                           },
@@ -7943,6 +9139,15 @@
                     },
                     "locked": {
                       "type": "boolean"
+                    },
+                    "member_channel": {
+                      "type": "string",
+                      "enum": [
+                        "invite",
+                        "direct_add",
+                        "transfer",
+                        "admin_add"
+                      ]
                     },
                     "nickname": {
                       "type": "string"
@@ -8428,6 +9633,15 @@
                     },
                     "locked": {
                       "type": "boolean"
+                    },
+                    "member_channel": {
+                      "type": "string",
+                      "enum": [
+                        "invite",
+                        "direct_add",
+                        "transfer",
+                        "admin_add"
+                      ]
                     },
                     "nickname": {
                       "type": "string"
@@ -17396,7 +18610,7 @@
               },
               "author": {
                 "type": "string",
-                "description": "作者匹配模��，支持Git原生正则表达式匹配作者信息。",
+                "description": "作者匹配模式，支持Git原生正则表达式匹配作者信息。",
                 "name": "author",
                 "required": false
               },
@@ -20601,7 +21815,7 @@
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
         "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
-        "description": "访问令牌调用此接口需���含以下权限。Required permissions for access token. repo-pr:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -20729,7 +21943,7 @@
                     },
                     "blocked_on": {
                       "type": "string",
-                      "description": "阻塞原因。枚举值��`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
+                      "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
                     },
                     "created_at": {
                       "type": "string",
@@ -25594,7 +26808,7 @@
         "category": "pulls",
         "filename": "post-pull-review",
         "summary": "新增一次合并请求评审。Create a pull review.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此接口需包含以下��限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -26036,7 +27250,7 @@
               },
               "number": {
                 "type": "number",
-                "description": "Pull唯一标识编号。",
+                "description": "Pull唯一标���编号。",
                 "name": "number",
                 "required": true
               },
@@ -26296,7 +27510,7 @@
         "category": "pulls",
         "filename": "upload-files",
         "summary": "发起一个上传 files 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload files,returns upload URL.Use PUT to initiate a stream upload.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "description": "访问令牌调用此接口需包含以��权限。Required permissions for access token. repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27426,7 +28640,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织��称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -27732,6 +28946,304 @@
           }
         }
       },
+      "list-issue-activities": {
+        "path": "/{repo}/-/issues/{number}/activities",
+        "method": "get",
+        "category": "issues",
+        "filename": "list-issue-activities",
+        "summary": "查询指定 Issue 的 Timeline Activity",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "number": {
+                "type": "number",
+                "description": "Issue唯一标识编号。",
+                "name": "number",
+                "required": true
+              }
+            },
+            "query": {
+              "page": {
+                "type": "number",
+                "default": 1,
+                "description": "分页页码。",
+                "name": "page",
+                "required": false
+              },
+              "page_size": {
+                "type": "number",
+                "default": 10,
+                "description": "分页页大小。",
+                "name": "page_size",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "actor": {
+                      "type": "object",
+                      "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
+                        "is_npc": {
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
+                        },
+                        "nickname": {
+                          "type": "string",
+                          "description": "昵称。"
+                        },
+                        "username": {
+                          "type": "string",
+                          "description": "用户名。"
+                        }
+                      },
+                      "description": "动态发起人。"
+                    },
+                    "actor_access_role": {
+                      "type": "string",
+                      "description": "动态发起人的仓库访问角色。"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "description": "创建时间。"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "动态唯一标识。"
+                    },
+                    "payload": {
+                      "description": "动态详细内容。"
+                    },
+                    "submitted_at": {
+                      "type": "string",
+                      "description": "提交时间。"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "动态类型。"
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "list-issue-activities-latest": {
+        "path": "/{repo}/-/issues/{number}/activities/latest/{id}",
+        "method": "get",
+        "category": "issues",
+        "filename": "list-issue-activities-latest",
+        "summary": "查询某一动态之后的 Issue Activity",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "number": {
+                "type": "number",
+                "description": "Issue唯一标识编号。",
+                "name": "number",
+                "required": true
+              },
+              "id": {
+                "type": "number",
+                "description": "Activity ID，查询此 ID 之后的动态。",
+                "name": "id",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "actor": {
+                      "type": "object",
+                      "properties": {
+                        "avatar": {
+                          "type": "string",
+                          "description": "用户头像。"
+                        },
+                        "email": {
+                          "type": "string",
+                          "description": "用户邮箱。"
+                        },
+                        "freeze": {
+                          "type": "boolean",
+                          "description": "是否冻结。"
+                        },
+                        "is_npc": {
+                          "type": "boolean",
+                          "description": "是否是 NPC。"
+                        },
+                        "nickname": {
+                          "type": "string",
+                          "description": "昵称。"
+                        },
+                        "username": {
+                          "type": "string",
+                          "description": "用户名。"
+                        }
+                      },
+                      "description": "动态发起人。"
+                    },
+                    "actor_access_role": {
+                      "type": "string",
+                      "description": "动态发起人的仓库访问角色。"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "description": "创建时间。"
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "动态唯一标识。"
+                    },
+                    "payload": {
+                      "description": "动态详细内容。"
+                    },
+                    "submitted_at": {
+                      "type": "string",
+                      "description": "提交时间。"
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "动态类型。"
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "list-issue-assignees": {
         "path": "/{repo}/-/issues/{number}/assignees",
         "method": "get",
@@ -27744,7 +29256,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的��库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -30623,7 +32135,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "repo",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
@@ -30632,20 +32144,20 @@
               "page": {
                 "type": "number",
                 "default": 1,
-                "description": "pagination page number",
+                "description": "分页页码。",
                 "name": "page",
                 "required": false
               },
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "pagination page size",
+                "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
               },
               "keyword": {
                 "type": "string",
-                "description": "label search key",
+                "description": "标签搜索关键词，支持模糊匹配。",
                 "name": "keyword",
                 "required": false
               }
@@ -30740,7 +32252,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "repo",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               }
@@ -30754,13 +32266,15 @@
                 "properties": {
                   "color": {
                     "type": "string",
-                    "description": "The hexadecimal color code for the label, without the leading `#`."
+                    "description": "标签颜色。示例值: `ff0000`,`00ff00`,`0000ff`,`ffffff`。"
                   },
                   "description": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "标签描述信息。"
                   },
                   "name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "标签名称。"
                   }
                 }
               }
@@ -30852,13 +32366,13 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "repo",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
               "name": {
                 "type": "string",
-                "description": "label name",
+                "description": "标签名称。",
                 "name": "name",
                 "required": true
               }
@@ -30932,13 +32446,13 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "repo",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
               "name": {
                 "type": "string",
-                "description": "label name",
+                "description": "标签名称。",
                 "name": "name",
                 "required": true
               }
@@ -30952,13 +32466,15 @@
                 "properties": {
                   "color": {
                     "type": "string",
-                    "description": "The hexadecimal color code for the label, without the leading `#`."
+                    "description": "标签颜色。示例值: `ff0000`,`00ff00`,`0000ff`,`ffffff`。"
                   },
                   "description": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "标签描述信息。"
                   },
                   "new_name": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "标签名称。"
                   }
                 }
               }
@@ -33359,7 +34875,7 @@
                     },
                     "allow_master_pushes": {
                       "type": "boolean",
-                      "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
+                      "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
                     },
                     "allow_pushes": {
                       "type": "boolean",
@@ -33512,7 +35028,7 @@
                   },
                   "allow_master_pushes": {
                     "type": "boolean",
-                    "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
+                    "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
                   },
                   "allow_pushes": {
                     "type": "boolean",
@@ -33678,7 +35194,7 @@
                   },
                   "allow_master_pushes": {
                     "type": "boolean",
-                    "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
+                    "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
                   },
                   "allow_pushes": {
                     "type": "boolean",
@@ -33916,7 +35432,7 @@
                   },
                   "allow_master_pushes": {
                     "type": "boolean",
-                    "description": "是否仅允许仓库管理员及负责人推送代码到��护分支中。"
+                    "description": "是否仅允许仓库管理员及负责人推送代码到保护分支中。"
                   },
                   "allow_pushes": {
                     "type": "boolean",
@@ -34438,6 +35954,10 @@
                     "type": "boolean",
                     "description": "是否开启单次更新分支和标签的个数限制。"
                   },
+                  "commit_must_be_signatured": {
+                    "type": "boolean",
+                    "description": "强制要求提交必须有签名。"
+                  },
                   "only_master_can_push_tag": {
                     "type": "boolean",
                     "description": "是否仅允许负责人和管理员推送或删除标签、创建或删除版本。"
@@ -34529,6 +36049,10 @@
                   "check_single_push_number": {
                     "type": "boolean",
                     "description": "是否开启单次更新分支和标签的个数限制。"
+                  },
+                  "commit_must_be_signatured": {
+                    "type": "boolean",
+                    "description": "强制要求提交必须有签名。"
                   },
                   "only_master_can_push_tag": {
                     "type": "boolean",

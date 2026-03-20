@@ -126,10 +126,21 @@ function validateRequiredParams(params) {
  */
 function tryParseJSON(str) {
   if (typeof str !== 'string') return str;
+
+  // 先将真实控制字符转义为 JSON 合法形式，处理 shell/AI 传入的原始换行等情况
+  const escaped = str.replace(/[\x00-\x1F\x7F]/g, ch => {
+    const map = {
+      '\n': '\\n',
+      '\r': '\\r',
+      '\t': '\\t',
+      '\b': '\\b',
+      '\f': '\\f'
+    };
+    return map[ch] || '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0');
+  });
   try {
-    return JSON.parse(str);
+    return JSON.parse(escaped);
   } catch (error) {
-    // 如果解析失败，返回原始字符串
     return str;
   }
 }

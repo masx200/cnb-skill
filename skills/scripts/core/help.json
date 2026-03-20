@@ -2538,18 +2538,11 @@
                 "name": "desc",
                 "required": false
               },
-              "page": {
-                "type": "number",
-                "default": 1,
-                "description": "页码",
-                "name": "page",
-                "required": false
-              },
-              "page_size": {
+              "topN": {
                 "type": "number",
                 "default": 10,
-                "description": "每页数量",
-                "name": "page_size",
+                "description": "排行前N位，默认10，最大值100",
+                "name": "topN",
                 "required": false
               }
             }
@@ -5881,7 +5874,7 @@
         "method": "get",
         "category": "starring",
         "filename": "get-user-all-stared-repos",
-        "summary": "获取当前用户 star 的仓库列表。List all stared repositories.",
+        "summary": "获取当前用户 star 的仓库列表���List all stared repositories.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
@@ -7666,7 +7659,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "开发环境状态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
+                "description": "开发环境��态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
                 "name": "status",
                 "required": false
               }
@@ -12390,7 +12383,7 @@
         "category": "registries",
         "filename": "delete-package",
         "summary": "删除制品。 Delete the specific package.",
-        "description": "制品详情页-删除制品* 访问令牌调用此��口需包含以下权限。Required permissions for access token. registry-package-delete:rw",
+        "description": "制品详情页-删除制品* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -15961,7 +15954,7 @@
                         },
                         "duration": {
                           "type": "number",
-                          "description": "构建耗时��单位：ms"
+                          "description": "构建耗时，单位：ms"
                         },
                         "event": {
                           "type": "string",
@@ -26815,7 +26808,7 @@
         "category": "pulls",
         "filename": "post-pull-review",
         "summary": "新增一次合并请求评审。Create a pull review.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此接口需包含以下��限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27245,7 +27238,7 @@
         "category": "pulls",
         "filename": "post-pull-request-review-reply",
         "summary": "回复一个 review 评审",
-        "description": "访问令牌调用此接口需包��以下权限。Required permissions for access token. repo-notes:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27257,7 +27250,7 @@
               },
               "number": {
                 "type": "number",
-                "description": "Pull唯一标识编号。",
+                "description": "Pull唯一标���编号。",
                 "name": "number",
                 "required": true
               },
@@ -27517,7 +27510,7 @@
         "category": "pulls",
         "filename": "upload-files",
         "summary": "发起一个上传 files 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload files,returns upload URL.Use PUT to initiate a stream upload.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "description": "访问令牌调用此接口需包含以��权限。Required permissions for access token. repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -28647,7 +28640,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织��称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -29263,7 +29256,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的��库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },

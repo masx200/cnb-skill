@@ -13,7 +13,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@tencent/cnb-api-generate": "^2.2.4",
+    "@tencent/cnb-api-generate": "^2.2.5",
     "skills": "^1.4.4"
   }
 }
