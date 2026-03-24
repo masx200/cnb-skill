@@ -66,13 +66,51 @@ async function formatResponse(data, response) {
   } catch (err) {
     responseData.data = err?.message || 'Unknown Error';
   }
+  // 非 2xx 响应时添加有意义的错误提示
+  if (responseData.status >= 400) {
+    const statusMessages = {
+      400: 'Bad request. Please check your request parameters.',
+      401: 'Authentication failed. Please check your CNB_TOKEN.',
+      403: 'Access denied. Please check your CNB_TOKEN permissions.',
+      404: 'Resource not found. Please check the API URL and parameters.',
+      500: 'Internal server error. Please try again later.'
+    };
+    responseData.message = statusMessages[responseData.status] || `Request failed with status ${responseData.status}`;
+  }
   if (responseData.status >= 200 && responseData.status < 300) {
     return await (0, _fetchResponseHandler.fetchResponseHandler)(data._originParams, responseData);
   }
   return responseData;
 }
+/**
+ * 清理环境变量值：去除首尾空白和双引号
+ * 解决 Windows CMD 中 set CNB_TOKEN="value" 导致引号被包含在值中的问题
+ */
+function sanitizeEnvValue(value) {
+  if (typeof value !== 'string') return value || '';
+  let cleaned = value.trim();
+  if (cleaned.length >= 2 && cleaned[0] === '"' && cleaned[cleaned.length - 1] === '"') {
+    cleaned = cleaned.slice(1, -1);
+  }
+  return cleaned;
+}
 async function clientFetch(data) {
-  const domain = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
+  // 处理 CNB_TOKEN：trim + 去除引号 + 空值检查
+  const token = sanitizeEnvValue(process.env.CNB_TOKEN);
+  if (!token) {
+    const errorMsg = 'CNB_TOKEN is not set. Please set it using:\n' +
+      '  Linux/macOS:  export CNB_TOKEN=<your_token>\n' +
+      '  Windows CMD:  set CNB_TOKEN=<your_token>\n' +
+      '  PowerShell:   $env:CNB_TOKEN="<your_token>"';
+    console.error(errorMsg);
+    return {
+      status: 401,
+      trace: null,
+      header: {},
+      data: { message: errorMsg }
+    };
+  }
+  const domain = sanitizeEnvValue(process.env.CNB_API_ENDPOINT) || 'https://api.cnb.cool';
   const url = `${domain}${data.url}`;
   const urlParse = new URL(url);
   if (data.params) {
@@ -85,7 +123,7 @@ async function clientFetch(data) {
     method: data.method.toUpperCase(),
     body: data.data ? JSON.stringify(data.data) : undefined,
     headers: {
-      Authorization: `Bearer ${process.env.CNB_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.cnb.api+json',
       ...(data?.header || {})
     }
