@@ -42,7 +42,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-contents:r
 * @tags Assets,Pulls,Issues
 * @name getImgs
-* @summary 获取 issue 图片或合并请求���片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.
+* @summary 获取 issue 图片或合并请求图片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.
 * @request get:/{repo}/-/imgs/{imgPath}
 
 ----------------------------------

@@ -1574,7 +1574,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -2577,7 +2577,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -2825,7 +2825,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -3174,7 +3174,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -3420,7 +3420,7 @@
                       "Secret"
                     ],
                     "x-enum-descriptions": [
-                      "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                      "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                       "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                       "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                     ]
@@ -3440,7 +3440,7 @@
         "category": "repositories",
         "filename": "delete-repo",
         "summary": "删除指定仓库。Delete the specified repository.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-delete:rw",
+        "description": "访问令牌调用此接口需包含��下权限。Required permissions for access token. repo-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -3906,7 +3906,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -4150,7 +4150,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -4263,7 +4263,7 @@
               },
               "descendant": {
                 "type": "string",
-                "description": "查全部/查���直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
+                "description": "查全部/查询直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
                 "name": "descendant",
                 "required": false,
                 "enum": [
@@ -4495,7 +4495,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -4926,7 +4926,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -5250,7 +5250,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -5896,7 +5896,7 @@
                                 "Secret"
                               ],
                               "x-enum-descriptions": [
-                                "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                                "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                                 "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                                 "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                               ]
@@ -8196,7 +8196,7 @@
               "names": {
                 "type": "string",
                 "default": "",
-                "description": "精准匹配用户名,多个用户名用逗号间隔。Exact username matching, multiple usernames separated by commas.",
+                "description": "精准匹配用户名,多个用户名用逗号间隔��Exact username matching, multiple usernames separated by commas.",
                 "name": "names",
                 "required": false
               },
@@ -9277,7 +9277,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -13914,7 +13914,7 @@
                         "Secret"
                       ],
                       "x-enum-descriptions": [
-                        "VisibilityPrivate 私有仓库 - 仓库的访��必须显式授予每个用户",
+                        "VisibilityPrivate 私有仓库 - 仓库的访问必须显式授予每个用户",
                         "VisibilityPublic 公共仓库 - 可以不经任何身份验证克隆该项目",
                         "VisibilitySecret 加密仓库 - 仓库特定角色身份才能读取解密"
                       ]
@@ -14208,7 +14208,7 @@
         "method": "get",
         "category": "assets",
         "filename": "get-imgs",
-        "summary": "获取 issue 图片或合并请求���片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.",
+        "summary": "获取 issue 图片或合并请求图片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.",
         "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
         "help": {
           "parameter": {
@@ -15471,7 +15471,7 @@
               },
               "ref_with_path": {
                 "type": "string",
-                "description": "包含路径的Git引��。格式：`分支名`,`标签名`,`提交哈希`,`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
+                "description": "包含路径的Git引用。格式：`分支名`,`标签名`,`提交哈希`,`分支名/文件路径`,`标签名/文件路径`,`提交哈希/文件路径`",
                 "name": "ref_with_path",
                 "required": true
               }
@@ -16184,7 +16184,7 @@
                             }
                           }
                         },
-                        "description": "父提���列表。"
+                        "description": "父提交列表。"
                       },
                       "sha": {
                         "type": "string",
@@ -16685,7 +16685,7 @@
         "category": "git",
         "filename": "delete-commit-annotation",
         "summary": "删除指定 commit 的元数据。Delete commit annotation.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16950,7 +16950,7 @@
               },
               "asset_path": {
                 "type": "string",
-                "description": "PostCommitAssetUploadURL接口返回值verify_url字段提取的asset_path。",
+                "description": "PostCommitAssetUploadURL接口���回值verify_url字段提取的asset_path。",
                 "name": "asset_path",
                 "required": true
               }
@@ -17060,7 +17060,7 @@
                   },
                   "ttl": {
                     "type": "number",
-                    "description": "附件存在时间，单位为天"
+                    "description": "���件存在时间，单位为天"
                   }
                 }
               }
@@ -17559,7 +17559,7 @@
                           }
                         }
                       },
-                      "description": "父提���列表。"
+                      "description": "父提交列表。"
                     },
                     "sha": {
                       "type": "string",
@@ -17804,7 +17804,7 @@
                         }
                       }
                     },
-                    "description": "父提���列表。"
+                    "description": "父提交列表。"
                   },
                   "sha": {
                     "type": "string",
@@ -18051,7 +18051,7 @@
                             }
                           }
                         },
-                        "description": "父提���列表。"
+                        "description": "父提交列表。"
                       },
                       "sha": {
                         "type": "string",
@@ -18220,7 +18220,7 @@
                               }
                             }
                           },
-                          "description": "父提���列表。"
+                          "description": "父提交列表。"
                         },
                         "sha": {
                           "type": "string",
@@ -18433,7 +18433,7 @@
                             }
                           }
                         },
-                        "description": "父提���列表。"
+                        "description": "父提交列表。"
                       },
                       "sha": {
                         "type": "string",
@@ -18601,7 +18601,7 @@
                             }
                           }
                         },
-                        "description": "父提���列表。"
+                        "description": "父提交列表。"
                       },
                       "sha": {
                         "type": "string",
@@ -18716,7 +18716,7 @@
                         },
                         "path": {
                           "type": "string",
-                          "description": "对象在仓库中的完整路径。"
+                          "description": "对象��仓库中的完整路径。"
                         },
                         "sha": {
                           "type": "string",
@@ -18870,7 +18870,7 @@
                         },
                         "path": {
                           "type": "string",
-                          "description": "对象在仓库中的完整路径。"
+                          "description": "对象��仓库中的完整路径。"
                         },
                         "sha": {
                           "type": "string",
@@ -19632,7 +19632,7 @@
                               }
                             }
                           },
-                          "description": "父提���列表。"
+                          "description": "父提交列表。"
                         },
                         "sha": {
                           "type": "string",
@@ -19937,7 +19937,7 @@
                             }
                           }
                         },
-                        "description": "父提���列表。"
+                        "description": "父提交列表。"
                       },
                       "sha": {
                         "type": "string",
@@ -20225,7 +20225,7 @@
                             }
                           }
                         },
-                        "description": "父提���列表。"
+                        "description": "父提交列表。"
                       },
                       "sha": {
                         "type": "string",
@@ -23069,7 +23069,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀��仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -23374,7 +23374,7 @@
                 "properties": {
                   "body": {
                     "type": "string",
-                    "description": "评���内容。"
+                    "description": "评论内容。"
                   }
                 }
               }
@@ -23542,7 +23542,7 @@
         "category": "pulls",
         "filename": "get-pull-comment",
         "summary": "获取一个合并请求评论。Get a pull comment.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -24248,7 +24248,7 @@
                           }
                         }
                       },
-                      "description": "父提���列表。"
+                      "description": "父提交列表。"
                     },
                     "sha": {
                       "type": "string",
@@ -24867,7 +24867,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git��缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -25267,7 +25267,7 @@
               },
               "number": {
                 "type": "string",
-                "description": "Pull唯一标识编号。",
+                "description": "Pull唯一��识编号。",
                 "name": "number",
                 "required": true
               }
@@ -25508,7 +25508,7 @@
                         "properties": {
                           "content": {
                             "type": "string",
-                            "description": "实际内容文本。"
+                            "description": "实���内容文本。"
                           },
                           "left_line_number": {
                             "type": "number",
@@ -25604,7 +25604,7 @@
                     },
                     "review_id": {
                       "type": "string",
-                      "description": "所属Review的唯一标识符。"
+                      "description": "所属Review的唯一标���符。"
                     },
                     "review_state": {
                       "type": "string",
@@ -25781,7 +25781,7 @@
                       "properties": {
                         "content": {
                           "type": "string",
-                          "description": "实际内容文本。"
+                          "description": "实���内容文本。"
                         },
                         "left_line_number": {
                           "type": "number",
@@ -25877,7 +25877,7 @@
                   },
                   "review_id": {
                     "type": "string",
-                    "description": "所属Review的唯一标识符。"
+                    "description": "所属Review的唯一标���符。"
                   },
                   "review_state": {
                     "type": "string",
@@ -29192,7 +29192,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git���缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -30306,7 +30306,7 @@
                         "properties": {
                           "labels": {
                             "type": "string",
-                            "description": "逗号分隔的标签字符串，如 \"bug,feature\""
+                            "description": "��号分隔的标签字符串，如 \"bug,feature\""
                           },
                           "state": {
                             "type": "string",
