@@ -2,8 +2,9 @@
   "name": "cnb-cli",
   "version": "1.0.0",
   "description": "CNB Skill",
-  "main": "skills/scripts/index.js",
+  "main": "skills/cnb-skill/scripts/index.js",
   "scripts": {
+    "link:all": "npx skills add ./skills --agent codebuddy --copy -y --skill '*'",
     "link:skill": "npx skills add ./skills --agent codebuddy --copy -y",
     "gen:skill": "npx csg"
   },
