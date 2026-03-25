@@ -14,22 +14,41 @@
 
 - Node.js 20.x 及以上版本
 
-该skills依赖cnb-cli工具库，在使用该skills前，请先在环境中安装cnb-cli
+## 一键安装（推荐）
 
-```bash
-npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g  
+将以下提示词复制后发送给 AI 智能体（如 CodeBuddy），即可自动完成所有安装：
+
+```
+请帮我安装 cnb-skill 的运行环境，依次执行以下步骤：
+
+1. 全局安装 cnb-cli：
+   npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g
+   安装完成后运行 cnb --help 验证是否安装成功。
+
+2. 全局安装 skills 工具：
+   npm install skills -g
+
+3. 通过 skills 工具安装 cnb-skill 到当前工作目录：
+   npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y --copy
+
+每一步执行完后告诉我结果，如果有报错请帮我解决。
 ```
 
-## 安装方式
+## 手动安装
 
-### 使用Skills工具安装（推荐）
+如果需要手动安装，请按以下步骤操作：
 
-1. 首先安装Skills工具：
+1. 安装 cnb-cli：
+```bash
+npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g
+```
+
+2. 安装 skills 工具：
 ```bash
 npm install skills -g
 ```
 
-2. 通过Skills工具安装cnb-skill到工作目录：
+3. 安装 cnb-skill 到工作目录：
 ```bash
 npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y --copy
 ```
