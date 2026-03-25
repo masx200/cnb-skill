@@ -1,5 +1,5 @@
 {
-  "name": "cnb-cli",
+  "name": "@cnbcool/cnb-cli",
   "version": "1.0.0",
   "description": "CNB Skill",
   "main": "skills/cnb-skill/scripts/index.js",
