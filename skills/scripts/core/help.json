@@ -1142,7 +1142,7 @@
                   },
                   "show_private_repo_watermark": {
                     "type": "number",
-                    "description": "是否对外显示��有仓库水印，0 - 否, 1 - 是"
+                    "description": "是否对外显示私有仓库水印，0 - 否, 1 - 是"
                   },
                   "values": {
                     "type": "string",
@@ -7617,7 +7617,7 @@
         "category": "workspace",
         "filename": "list-workspaces",
         "summary": "获取我的云原生开发环境列表。List my workspaces.",
-        "description": "访问令牌��用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -7659,7 +7659,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "开发环境��态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
+                "description": "开发环境状态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
                 "name": "status",
                 "required": false
               }
@@ -12436,7 +12436,7 @@
         "category": "registries",
         "filename": "get-package-tag-detail",
         "summary": "获取制品标签详情。 Get the specific tag under specific package.",
-        "description": "制品详情页-版本详情* ���问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "description": "制品详情页-版本详情* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
         "help": {
           "parameter": {
             "path": {
@@ -17366,7 +17366,7 @@
                                 "description": "树对象的哈希值。"
                               }
                             },
-                            "description": "提交对应���树对象信息。"
+                            "description": "提交对应的树对象信息。"
                           },
                           "verification": {
                             "type": "object",
@@ -18741,7 +18741,7 @@
                               "description": "树对象的哈希值。"
                             }
                           },
-                          "description": "提交对应���树对象信息。"
+                          "description": "提交对应的树对象信息。"
                         },
                         "verification": {
                           "type": "object",
@@ -18986,7 +18986,7 @@
                             "description": "树对象的哈希值。"
                           }
                         },
-                        "description": "提交对应���树对象信息。"
+                        "description": "提交对应的树对象信息。"
                       },
                       "verification": {
                         "type": "object",
@@ -19233,7 +19233,7 @@
                                 "description": "树对象的哈希值。"
                               }
                             },
-                            "description": "提交对应���树对象信息。"
+                            "description": "提交对应的树对象信息。"
                           },
                           "verification": {
                             "type": "object",
@@ -19402,7 +19402,7 @@
                                   "description": "树对象的哈希值。"
                                 }
                               },
-                              "description": "提交对应���树对象信息。"
+                              "description": "提交对应的树对象信息。"
                             },
                             "verification": {
                               "type": "object",
@@ -19615,7 +19615,7 @@
                                 "description": "树对象的哈希值。"
                               }
                             },
-                            "description": "提交对应���树对象信息。"
+                            "description": "提交对应的树对象信息。"
                           },
                           "verification": {
                             "type": "object",
@@ -19783,7 +19783,7 @@
                                 "description": "树对象的哈希值。"
                               }
                             },
-                            "description": "提交对应���树对象信息。"
+                            "description": "提交对应的树对象信息。"
                           },
                           "verification": {
                             "type": "object",
@@ -20519,7 +20519,7 @@
                           "type": "any"
                         }
                       },
-                      "description": "元数据信息，用于记录标签元数据的更新操作信息，包括操作者、操作时间��平台来源等审计信息。"
+                      "description": "元数据信息，用于记录标签元数据的更新操作信息，包括操作者、操作时间、平台来源等审计信息。"
                     },
                     "value": {
                       "type": "string",
@@ -20814,7 +20814,7 @@
                                   "description": "树对象的哈希值。"
                                 }
                               },
-                              "description": "提交对应���树对象信息。"
+                              "description": "提交对应的树对象信息。"
                             },
                             "verification": {
                               "type": "object",
@@ -21119,7 +21119,7 @@
                                 "description": "树对象的哈希值。"
                               }
                             },
-                            "description": "提交对应���树对象信息。"
+                            "description": "提交对应的树对象信息。"
                           },
                           "verification": {
                             "type": "object",
@@ -21407,7 +21407,7 @@
                                 "description": "树对象的哈希值。"
                               }
                             },
-                            "description": "提交对应���树对象信息。"
+                            "description": "提交对应的树对象信息。"
                           },
                           "verification": {
                             "type": "object",
@@ -21815,7 +21815,7 @@
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
         "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "description": "访问令牌调���此接口需包含以下权限。Required permissions for access token. repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -25749,7 +25749,7 @@
                               "description": "树对象的哈希值。"
                             }
                           },
-                          "description": "提交对应���树对象信息。"
+                          "description": "提交对应的树对象信息。"
                         },
                         "verification": {
                           "type": "object",
@@ -26433,7 +26433,7 @@
         "category": "pulls",
         "filename": "delete-pull-label",
         "summary": "删除合并请求标签。Remove a label from a pull.",
-        "description": "访问令牌调用此接口需包含以���权限。Required permissions for access token. repo-pr:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27771,7 +27771,7 @@
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "分页页大小，输入值小于0，则调整为10;输入值大于100，则调整为100。",
+                "description": "分页页大小，输入值小于0，则调整为10;��入值大于100，则调整为100。",
                 "name": "page_size",
                 "required": false
               },
@@ -29269,7 +29269,7 @@
         "category": "issues",
         "filename": "list-issue-assignees",
         "summary": "查询指定 issue 的处理人。 List repository issue assignees.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "description": "访问令牌调��此接口需包含以下权限。Required permissions for access token. repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -32029,7 +32029,7 @@
                         "description": "\"and\" 或 \"or\"，默认 \"and\""
                       }
                     },
-                    "description": "元数据过滤条件"
+                    "description": "元数据过滤条��"
                   },
                   "query": {
                     "type": "string",
@@ -34455,7 +34455,7 @@
         "category": "releases",
         "filename": "delete-release-asset",
         "summary": "删除指定的 release 附件 the specified release asset.",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "description": "访问令牌调用���接口需包含以下权限。Required permissions for access token. repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -36191,7 +36191,7 @@
                   },
                   "compute_develop_corehour": {
                     "type": "number",
-                    "description": "云原生开发cpu核时"
+                    "description": "云原生开发cpu核���"
                   },
                   "compute_develop_desc": {
                     "type": "string"
