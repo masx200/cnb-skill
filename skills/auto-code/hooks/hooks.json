@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "(?i)^(?!.*(代码评审|代码审查|code\\s*review|review\\s*PR|review\\s*MR)).*(实现|开发|编写|写|修复|fix|修改|改|添加|加|新增|增加|删除|移除|重构|优化|更新|调整|完善|补充|implement|develop|write|add|remove|delete|refactor|update|modify|change).*(代码|功能|模块|接口|方法|函数|类|组件|页面|服务|code|feature|module|function|class|component|service)",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "用户请求修改代码。请使用 auto-code 技能来完成：创建或切换到工作分支、编写代码、提交变更、推送并更新或创建合并请求。"
+          }
+        ]
+      }
+    ]
+  }
+}
