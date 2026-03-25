@@ -46,7 +46,7 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-skill --ski
 ### 使用 cnb-skill 还需安装 cnb-cli
 
 ```bash
-npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g
+npm install @cnbcool/cnb-cli -g
 ```
 
 安装完成后运行 `cnb --help` 验证是否安装成功。
@@ -59,7 +59,7 @@ npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/package
 请帮我安装 CNB Skills 的运行环境，依次执行以下步骤：
 
 1. 全局安装 cnb-cli：
-   npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g
+   npm install @cnbcool/cnb-cli -g
    安装完成后运行 cnb --help 验证是否安装成功。
 
 2. 全局安装 skills 工具：
@@ -69,41 +69,6 @@ npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/package
    npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill '*' --agent codebuddy -y --copy
 
 每一步执行完后告诉我结果，如果有报错请帮我解决。
-```
-
-## 本地开发
-
-```bash
-# 安装依赖
-npm install
-
-# 本地链接所有 Skill（开发调试用）
-npm run link:all
-
-# 重新生成 cnb-skill（基于 OpenAPI Swagger）
-npm run gen:skill
-```
-
-## 目录结构
-
-```
-.
-├── skills/
-│   ├── cnb-skill/              # CNB OpenAPI 交互
-│   ├── cnb-code-import/        # 代码仓库批量迁移
-│   ├── artifact-migrate/       # 制品批量迁移
-│   ├── code-review/            # PR 代码评审
-│   ├── pr-diff/                # PR diff 获取
-│   ├── pr-summary/             # PR 变更总结
-│   ├── auto-code/              # 自动编码
-│   ├── dialog-ci-log/          # CI 日志查询
-│   ├── diagnose-pr-pipeline/   # PR 流水线诊断
-│   ├── tapd-resource-fetcher/  # Tapd 资源获取
-│   └── text-path-converter/    # 路径转换器
-├── bin/
-│   └── cnb.js                  # cnb-cli 入口
-├── package.json
-└── cag.config.js               # OpenAPI 生成配置
 ```
 
 ## 环境变量
