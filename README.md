@@ -17,7 +17,19 @@
 该skills依赖cnb-cli工具库，在使用该skills前，请先在环境中安装cnb-cli
 
 ```bash
-npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g  
+npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g
+```
+
+### 一键安装（推荐）
+
+如果你正在使用 AI 智能体（如 CodeBuddy），可以直接复制以下提示词发给智能体，它会自动帮你完成全局安装：
+
+```
+请帮我全局安装 cnb-cli 工具，执行以下命令：
+
+npm install cnb-cli --registry=https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/ -g
+
+安装完成后，请运行 cnb --help 验证是否安装成功。
 ```
 
 ## 安装方式
