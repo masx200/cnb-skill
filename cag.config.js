@@ -1,6 +1,6 @@
 module.exports = {
-  target: 'https://api.cnb-dev.woa.com/swagger.json',
-  skillsOutputDir: `./skills`,
+  target: 'https://api.cnb.cool/swagger.json',
+  skillsOutputDir: `./skills/cnb-skill`,
   // skillsDev: true,
   skillConfig: {
     fetchConfig: {
