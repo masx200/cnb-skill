@@ -9,6 +9,7 @@ var _fs = _interopRequireDefault(require("fs"));
 var _path = _interopRequireDefault(require("path"));
 var _modules = require("./modules.help");
 var _tools = require("./tools.help");
+var _shortcuts = require("./shortcuts");
 var _util = _interopRequireDefault(require("util"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const helpFileContent = _fs.default.readFileSync(_path.default.join(__dirname, 'help.json'), 'utf8');
@@ -146,6 +147,37 @@ function tryParseJSON(str) {
 }
 
 /**
+ * 尝试从文件引用读取内容（支持 @filepath 语法，类似 curl -d @file）
+ * @param str 要检查的字符串
+ * @returns 文件内容或原始字符串
+ */
+/**
+ * 从文件引用或 stdin 读取内容（类似 curl 的 @file / @- 语法）
+ * @param str 要检查的字符串
+ * @returns 文件/stdin 内容或原始字符串
+ */
+function tryReadFileRef(str) {
+  if (typeof str !== 'string' || !str.startsWith('@')) return str;
+  const ref = str.slice(1);
+
+  // @- 表示从 stdin 读取
+  if (ref === '-') {
+    try {
+      return _fs.default.readFileSync(0, 'utf8').trim();
+    } catch (e) {
+      console.error('从 stdin 读取失败:', e.message);
+      return str;
+    }
+  }
+
+  // @/path/to/file 表示从文件读取
+  if (_fs.default.existsSync(ref)) {
+    return _fs.default.readFileSync(ref, 'utf8').trim();
+  }
+  return str;
+}
+
+/**
  * 格式化参数对象
  * @param params 原始参数对象
  * @returns 格式化后的参数对象
@@ -156,19 +188,19 @@ function formatParams(params) {
   // 处理每个参数
   for (const [key, value] of Object.entries(params)) {
     if (typeof value === 'string') {
-      formatted[key] = tryParseJSON(value);
+      formatted[key] = tryParseJSON(tryReadFileRef(value));
     } else if (typeof value === 'boolean') {
       formatted[key] = value;
     }
   }
 
   // 当没有传递query时，要判断当前tool是否支持query
-  if (!formatted.query) {
+  if (formatted.query === undefined) {
     const {
       module,
       tool
     } = formatted;
-    const toolsHelp = helpData.modulesHelp[module][tool];
+    const toolsHelp = helpData.modulesHelp?.[module]?.[tool];
     const toolsParam = toolsHelp?.help?.parameter || {};
     if (toolsParam.query) {
       formatted.query = {};
@@ -202,9 +234,11 @@ CNB OpenAPI CLI 工具\n
   --query  (可选) 查询参数，JSON字符串
   --data   (可选) 数据参数，JSON字符串
   --help   (可选) 显示此帮助文档
+  --short  (可选) 显示操作当前仓库（Issue/PR）的快捷命令
 
 使用示例：
   ${"cnb"} --help
+  ${"cnb"} --short
   ${"cnb"} issues --help
   ${"cnb"} issues list-issues --help
   ${"cnb"} issues list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
@@ -219,6 +253,36 @@ CNB OpenAPI CLI 工具\n
 async function main() {
   // 解析命令行参数
   const params = parseArguments();
+
+  // 处理 --short：显示当前场景的快捷命令
+  if (params.short) {
+    (0, _shortcuts.showShort)();
+    process.exit(0);
+  }
+
+  // 尝试解析快捷命令（如 cnb issues get → get-issue）
+  const shortcut = (0, _shortcuts.resolveShortcut)(params.module, params.tool);
+  if (shortcut) {
+    // 快捷命令：替换为实际 tool 名
+    params.tool = shortcut.tool;
+
+    // 自动注入 path 参数（如果用户没有手动传 --path）
+    if (!params.path) {
+      if (Object.keys(shortcut.autoPath).length > 0) {
+        params.path = JSON.stringify(shortcut.autoPath);
+      } else {
+        // 环境变量未设置，提示用户
+        const envHint = params.module === 'issues' ? 'CNB_REPO_SLUG 和 CNB_ISSUE_IID' : 'CNB_REPO_SLUG 和 CNB_PULL_REQUEST_IID';
+        console.error(`快捷命令需要环境变量 ${envHint}，或手动传 --path 参数。\n` + `提示：运行 ${"cnb" || 'cnb'} --short 查看快捷命令详情。`);
+        process.exit(1);
+      }
+    }
+
+    // 自动注入 data 参数（如 close → {"state":"closed"}）
+    if (shortcut.autoData && !params.data) {
+      params.data = JSON.stringify(shortcut.autoData);
+    }
+  }
 
   // 验证必须参数（当没有请求帮助时）
   if (!validateRequiredParams(params)) {
@@ -253,7 +317,7 @@ async function main() {
     }
     if (formattedParams.query) {
       pathAndQueryParams = {
-        ...pathAndQueryParams,
+        ...(pathAndQueryParams && typeof pathAndQueryParams === 'object' ? pathAndQueryParams : {}),
         ...formattedParams.query
       };
     }

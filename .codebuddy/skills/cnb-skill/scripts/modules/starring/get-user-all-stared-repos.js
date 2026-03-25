@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 2.2.5
+ * @Version 2.3.0
  * @Source /user/stared-repos
  */
 
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * account-engage:r
 * @tags Starring
 * @name getUserAllStaredRepos
-* @summary 获取当前用户 star 的仓库列表���List all stared repositories.
+* @summary 获取当前用户 star 的仓库列表。List all stared repositories.
 * @request get:/user/stared-repos
 
 ----------------------------------
