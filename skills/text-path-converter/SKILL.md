@@ -1,5 +1,5 @@
 ---
-name: CNB-Text-Relative-Path-Converter
+name: text-path-converter
 description: 读取 CNB (Cloud Native Build) ISSUE 或合并请求的内容时使用。将描述、评论、Review 中包含的相对路径（如 `./src/foo.ts`）转换为绝对路径，避免因路径歧义导致误读，支持纯文本与 Markdown 格式。
 requires:
   bins: [node]

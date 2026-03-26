@@ -1,5 +1,5 @@
 ---
-name: auto-code
+name: code-to-pr
 description: 编写代码并提交，更新或创建 PR（即合并请求）。当用户请求实现功能、修复 Bug、修改代码、重构、优化时使用。
 allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 ---

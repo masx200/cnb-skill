@@ -1,3 +1,3 @@
 #!/usr/bin/env node
 
-require("../skills/cnb-skill/scripts/core/index.js");
+require("../skills/cnb-api/scripts/core/index.js");

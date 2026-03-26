@@ -43,7 +43,7 @@ export CNB_API_ENDPOINT="https://api.cnb.cool"
 ```
 .
 ├── skills/                         # 所有 skill 的根目录
-│   ├── cnb-skill/                  # CNB OpenAPI 交互（核心 skill）
+│   ├── cnb-api/                    # CNB OpenAPI 交互（核心 skill）
 │   │   ├── SKILL.md                #   Skill 描述文件
 │   │   └── scripts/                #   脚本目录
 │   │       ├── core/               #     核心模块
@@ -71,7 +71,7 @@ export CNB_API_ENDPOINT="https://api.cnb.cool"
 │   │   └── SKILL.md
 │   ├── pr-summary/                 # PR 变更总结
 │   │   └── SKILL.md
-│   ├── auto-code/                  # 自动编码并创建 PR
+│   ├── code-to-pr/                  # 自动编码并创建 PR
 │   │   ├── SKILL.md
 │   │   └── hooks/hooks.json        #   PreToolUse 钩子
 │   ├── dialog-ci-log/              # CI 流水线日志查询
@@ -100,7 +100,7 @@ export CNB_API_ENDPOINT="https://api.cnb.cool"
 |------|------|
 | `npm run link:all` | 将 `skills/` 下所有 skill 安装到本地 CodeBuddy（`--copy` 模式） |
 | `npm run link:skill` | 交互式选择 skill 安装到本地 CodeBuddy |
-| `npm run gen:skill` | 基于 OpenAPI Swagger 重新生成 cnb-skill 的 scripts 代码 |
+| `npm run gen:skill` | 基于 OpenAPI Swagger 重新生成 cnb-api 的 scripts 代码 |
 
 ## 开发流程
 
@@ -116,7 +116,7 @@ npm run link:all
 npm run link:skill
 
 # 或直接用 npx 命令安装指定 skill
-npx skills add ./skills --agent codebuddy --copy -y --skill cnb-skill
+npx skills add ./skills --agent codebuddy --copy -y --skill cnb-api
 ```
 
 > **说明**：`--copy` 参数会将文件拷贝到 `~/.codebuddy/skills/` 目录下，修改源代码后需要重新执行安装命令来更新。
@@ -142,7 +142,7 @@ requires:                         # 运行依赖（可选）
 
 ### 3. 开发带脚本的 Skill
 
-如果 skill 需要调用自定义脚本（如 `cnb-skill`、`text-path-converter`、`dialog-ci-log`），脚本放在对应 skill 的 `scripts/` 目录中。
+如果 skill 需要调用自定义脚本（如 `cnb-api`、`text-path-converter`、`dialog-ci-log`），脚本放在对应 skill 的 `scripts/` 目录中。
 
 在 SKILL.md 中通过以下方式引用脚本：
 
@@ -184,13 +184,13 @@ Hooks 用于在 AI 对话中自动触发 skill。当前支持的 hook 类型是 
 
 **`matcher`** 是正则表达式，匹配用户输入。当匹配成功时，`prompt` 中的内容会被注入到 AI 的上下文中。
 
-### 5. 重新生成 cnb-skill（OpenAPI 代码生成）
+### 5. 重新生成 cnb-api（OpenAPI 代码生成）
 
-`cnb-skill` 的 `scripts/modules/` 下的代码是基于 CNB OpenAPI Swagger 自动生成的。
+`cnb-api` 的 `scripts/modules/` 下的代码是基于 CNB OpenAPI Swagger 自动生成的。
 
 生成配置分为两个层级：
 
-- **根目录** `cag.config.js`：开发时使用的配置，`skillsOutputDir` 指向 `./skills/cnb-skill`
+- **根目录** `cag.config.js`：开发时使用的配置，`skillsOutputDir` 指向 `./skills/cnb-api`
 - **skill 内** `scripts/core/config/cag.config.js`：安装到用户机器后使用的配置，`skillsOutputDir` 指向 `./skills`
 
 当 OpenAPI 有更新时，执行重新生成：
@@ -200,7 +200,7 @@ Hooks 用于在 AI 对话中自动触发 skill。当前支持的 hook 类型是 
 npm run gen:skill
 ```
 
-生成后检查 `skills/cnb-skill/scripts/modules/` 下的变更是否正确，然后重新安装到本地测试：
+生成后检查 `skills/cnb-api/scripts/modules/` 下的变更是否正确，然后重新安装到本地测试：
 
 ```bash
 npm run link:all
@@ -252,12 +252,12 @@ npx skills add ./skills --agent codebuddy --copy -y --skill my-new-skill
 部分 skill 之间存在依赖调用关系：
 
 ```
-code-review ──依赖──▶ pr-diff ──依赖──▶ cnb-skill
-pr-summary  ──依赖──▶ pr-diff ──依赖──▶ cnb-skill
-auto-code   ──依赖──▶ cnb-skill
-diagnose-pr-pipeline ──依赖──▶ cnb-skill
-dialog-ci-log ──依赖──▶ cnb-skill
-text-path-converter  ──被──▶ cnb-skill 使用（响应转换器）
+code-review ──依赖──▶ pr-diff ──依赖──▶ cnb-api
+pr-summary  ──依赖──▶ pr-diff ──依赖──▶ cnb-api
+code-to-pr  ──依赖──▶ cnb-api
+diagnose-pr-pipeline ──依赖──▶ cnb-api
+dialog-ci-log ──依赖──▶ cnb-api
+text-path-converter  ──被──▶ cnb-api 使用（响应转换器）
 ```
 
 > **提示**：开发涉及上下游依赖的 skill 时，确保相关 skill 都已安装到本地。
