@@ -11,7 +11,6 @@
 | Node.js | >= 20.x | 推荐使用 LTS 版本 |
 | npm | >= 10.x | 随 Node.js 自带 |
 | Git | >= 2.x | 代码版本管理 |
-| Docker | 可选 | 部分 skill（如 cnb-code-import、artifact-migrate）需要 Docker 环境 |
 
 ### 初始化
 
@@ -65,11 +64,6 @@ export CNB_API_ENDPOINT="https://api.cnb.cool"
 │   │           ├── registries/     #       制品库
 │   │           ├── releases/       #       发版管理
 │   │           └── ...             #       其他模块
-│   ├── cnb-code-import/            # 代码仓库批量迁移
-│   │   ├── SKILL.md
-│   │   └── scripts/migrate.sh
-│   ├── artifact-migrate/           # 制品批量迁移
-│   │   └── SKILL.md
 │   ├── code-review/                # PR 代码评审
 │   │   ├── SKILL.md
 │   │   └── hooks/hooks.json        #   PreToolUse 钩子
@@ -333,13 +327,4 @@ npx skills add ./skills --agent codebuddy --copy -y --skill <skill-name>
 
 ```bash
 ls ~/.codebuddy/skills/
-```
-
-### Q: Docker 相关的 skill 本地怎么测试？
-
-`cnb-code-import` 和 `artifact-migrate` 需要 Docker 环境。确保本地安装了 Docker 并可正常运行：
-
-```bash
-docker --version
-docker run --rm hello-world
 ```
