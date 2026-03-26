@@ -5,8 +5,6 @@ CNB 平台技能集合，在一个仓库中维护多个 CodeBuddy Skill，可通
 ## 包含的 Skills
 
 - **cnb-skill** — 提供与 CNB OpenAPI 的完整交互能力，支持项目、组织、代码仓库、Issue、PR、流水线、制品库等操作
-- **cnb-code-import** — 批量迁移代码仓库到 CNB 平台，支持 GitHub、GitLab、CODING、Gitee 等主流平台
-- **artifact-migrate** — CNB 制品批量迁移工具，支持 Maven、NPM、Docker 等多种制品类型迁移
 - **code-review** — PR 代码评审，提供标准化评审流程和行级评论
 - **pr-diff** — 获取 PR 的 diff 变更信息
 - **pr-summary** — PR 变更总结，生成结构化的变更说明
@@ -77,4 +75,4 @@ npm install @cnbcool/cnb-cli -g
 
 ## 关键词
 
-CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流水线、制品库、代码迁移、制品迁移、代码评审、CI/CD
+CNB、云原生构建、组织、代码仓库、Issue、PR、合并请求、流水线、代码评审、CI/CD
