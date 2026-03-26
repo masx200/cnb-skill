@@ -42,7 +42,7 @@ async function formatResponse(data, response) {
       // 构建本地保存路径
       // 注意：请确保 './downloads' 目录存在，或者使用 fs.mkdirSync 创建它
       const tempDir = _os.default.tmpdir();
-      const uploadDir = _path.default.join(tempDir, 'cnb-skill');
+      const uploadDir = _path.default.join(tempDir, 'cnb-api');
       if (!_fs.default.existsSync(uploadDir)) {
         _fs.default.mkdirSync(uploadDir, {
           recursive: true

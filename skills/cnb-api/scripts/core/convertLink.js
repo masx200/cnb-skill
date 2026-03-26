@@ -114,7 +114,7 @@ function convertLink(text, repoSlug, branchOrSha) {
 
 /**
  * 相对路径转换为绝对路径
- * 与 codebuddy/skills/cnb-text-relative-path-converter/scripts/convertLink.js 逻辑一致
+ * 与 codebuddy/skills/text-path-converter/scripts/convertLink.js 逻辑一致
  *
  * @param {String} link 待转换的链接
  * @param {String} repoSlug 仓库路径

@@ -4,15 +4,15 @@ CNB 平台技能集合，在一个仓库中维护多个 CodeBuddy Skill，可通
 
 ## 包含的 Skills
 
-- **cnb-skill** — 提供与 CNB OpenAPI 的完整交互能力，支持项目、组织、代码仓库、Issue、PR、流水线、制品库等操作
+- **cnb-api** — 提供与 CNB OpenAPI 的完整交互能力，支持项目、组织、代码仓库、Issue、PR、流水线、制品库等操作
 - **code-review** — PR 代码评审，提供标准化评审流程和行级评论
 - **pr-diff** — 获取 PR 的 diff 变更信息
 - **pr-summary** — PR 变更总结，生成结构化的变更说明
-- **auto-code** — 自动编码并创建/更新 PR
+- **code-to-pr** — 自动编码并创建/更新 PR
 - **dialog-ci-log** — 查询 CI 流水线的错误日志
 - **diagnose-pr-pipeline** — 获取 PR 触发的 CI 报错详细信息
 - **tapd-saas-resource-fetcher-skills** — 获取 Tapd SaaS 资源（需求、缺陷、任务、迭代）
-- **CNB-Text-Relative-Path-Converter** — 将 ISSUE/PR 内容中的相对路径转换为绝对路径
+- **text-path-converter** — 将 ISSUE/PR 内容中的相对路径转换为绝对路径
 
 ## 运行环境要求
 
@@ -23,7 +23,7 @@ CNB 平台技能集合，在一个仓库中维护多个 CodeBuddy Skill，可通
 ### 一键安装所有 Skill
 
 ```bash
-npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill '*' --agent codebuddy -y
+npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y
 ```
 
 ### 只安装指定的 Skill
@@ -33,13 +33,13 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill '*' --agent cod
 npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --list
 
 # 安装单个 Skill
-npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-skill --agent codebuddy -y
+npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --agent codebuddy -y
 
 # 安装多个指定 Skill
-npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-skill --skill code-review --skill pr-diff --agent codebuddy -y
+npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --skill code-review --skill pr-diff --agent codebuddy -y
 ```
 
-### 使用 cnb-skill 还需安装 cnb-cli
+### 使用 cnb-api 还需安装 cnb-cli
 
 ```bash
 npm install @cnbcool/cnb-cli -g
@@ -62,7 +62,7 @@ npm install @cnbcool/cnb-cli -g
    npm install skills -g
 
 3. 通过 skills 工具安装所有 skill 到当前工作目录：
-   npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill '*' --agent codebuddy -y --copy
+   npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y --copy
 
 每一步执行完后告诉我结果，如果有报错请帮我解决。
 ```

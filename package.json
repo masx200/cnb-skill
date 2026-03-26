@@ -2,13 +2,13 @@
   "name": "@cnbcool/cnb-cli",
   "version": "1.0.0",
   "description": "CNB OpenAPI 命令行工具，基于 CNB 平台 Swagger 自动生成，支持 Issues、PR、Git、组织管理等全部 API 操作",
-  "main": "skills/cnb-skill/scripts/core/index.js",
+  "main": "skills/cnb-api/scripts/core/index.js",
   "bin": {
     "cnb": "bin/cnb.js"
   },
   "files": [
     "bin/",
-    "skills/cnb-skill/scripts/"
+    "skills/cnb-api/scripts/"
   ],
   "engines": {
     "node": ">=18.0.0"
