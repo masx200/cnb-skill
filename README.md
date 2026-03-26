@@ -4,19 +4,17 @@ CNB 平台技能集合，在一个仓库中维护多个 CodeBuddy Skill，可通
 
 ## 包含的 Skills
 
-| Skill | 描述 |
-|-------|------|
-| **cnb-skill** | 提供与 CNB OpenAPI 的完整交互能力，支持项目、组织、代码仓库、Issue、PR、流水线、制品库等操作 |
-| **cnb-code-import** | 批量迁移代码仓库到 CNB 平台，支持 GitHub、GitLab、CODING、Gitee 等主流平台 |
-| **artifact-migrate** | CNB 制品批量迁移工具，支持 Maven、NPM、Docker 等多种制品类型迁移 |
-| **code-review** | PR 代码评审，提供标准化评审流程和行级评论 |
-| **pr-diff** | 获取 PR 的 diff 变更信息 |
-| **pr-summary** | PR 变更总结，生成结构化的变更说明 |
-| **auto-code** | 自动编码并创建/更新 PR |
-| **dialog-ci-log** | 查询 CI 流水线的错误日志 |
-| **diagnose-pr-pipeline** | 获取 PR 触发的 CI 报错详细信息 |
-| **tapd-saas-resource-fetcher-skills** | 获取 Tapd SaaS 资源（需求、缺陷、任务、迭代） |
-| **CNB-Text-Relative-Path-Converter** | 将 ISSUE/PR 内容中的相对路径转换为绝对路径 |
+- **cnb-skill** — 提供与 CNB OpenAPI 的完整交互能力，支持项目、组织、代码仓库、Issue、PR、流水线、制品库等操作
+- **cnb-code-import** — 批量迁移代码仓库到 CNB 平台，支持 GitHub、GitLab、CODING、Gitee 等主流平台
+- **artifact-migrate** — CNB 制品批量迁移工具，支持 Maven、NPM、Docker 等多种制品类型迁移
+- **code-review** — PR 代码评审，提供标准化评审流程和行级评论
+- **pr-diff** — 获取 PR 的 diff 变更信息
+- **pr-summary** — PR 变更总结，生成结构化的变更说明
+- **auto-code** — 自动编码并创建/更新 PR
+- **dialog-ci-log** — 查询 CI 流水线的错误日志
+- **diagnose-pr-pipeline** — 获取 PR 触发的 CI 报错详细信息
+- **tapd-saas-resource-fetcher-skills** — 获取 Tapd SaaS 资源（需求、缺陷、任务、迭代）
+- **CNB-Text-Relative-Path-Converter** — 将 ISSUE/PR 内容中的相对路径转换为绝对路径
 
 ## 运行环境要求
 
@@ -73,11 +71,9 @@ npm install @cnbcool/cnb-cli -g
 
 ## 环境变量
 
-| 变量名 | 描述 | 是否必需 | 示例值 |
-|--------|------|----------|--------|
-| CNB_TOKEN | 访问凭证 | 必须 | - |
-| CNB_API_ENDPOINT | API端点地址 | 必须 | https://api.cnb.cool |
-| CNB_BRANCH | 默认分支 | 选填 | main |
+- **CNB_TOKEN** — 访问凭证（必须）
+- **CNB_API_ENDPOINT** — API 端点地址（必须），示例：`https://api.cnb.cool`
+- **CNB_BRANCH** — 默认分支（选填），示例：`main`
 
 ## 关键词
 
