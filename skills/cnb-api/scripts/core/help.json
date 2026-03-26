@@ -3440,7 +3440,7 @@
         "category": "repositories",
         "filename": "delete-repo",
         "summary": "删除指定仓库。Delete the specified repository.",
-        "description": "访问令牌调用此接口需包含��下权限。Required permissions for access token. repo-delete:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8196,7 +8196,7 @@
               "names": {
                 "type": "string",
                 "default": "",
-                "description": "精准匹配用户名,多个用户名用逗号间隔��Exact username matching, multiple usernames separated by commas.",
+                "description": "精准匹配用户名,多个用户名用逗号间隔。Exact username matching, multiple usernames separated by commas.",
                 "name": "names",
                 "required": false
               },
@@ -16685,7 +16685,7 @@
         "category": "git",
         "filename": "delete-commit-annotation",
         "summary": "删除指定 commit 的元数据。Delete commit annotation.",
-        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-code:rw",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16950,7 +16950,7 @@
               },
               "asset_path": {
                 "type": "string",
-                "description": "PostCommitAssetUploadURL接口���回值verify_url字段提取的asset_path。",
+                "description": "PostCommitAssetUploadURL接口返回值verify_url字段提取的asset_path。",
                 "name": "asset_path",
                 "required": true
               }
@@ -17060,7 +17060,7 @@
                   },
                   "ttl": {
                     "type": "number",
-                    "description": "���件存在时间，单位为天"
+                    "description": "附件存在时间，单位为天"
                   }
                 }
               }
@@ -18716,7 +18716,7 @@
                         },
                         "path": {
                           "type": "string",
-                          "description": "对象��仓库中的完整路径。"
+                          "description": "对象在仓库中的完整路径。"
                         },
                         "sha": {
                           "type": "string",
@@ -18870,7 +18870,7 @@
                         },
                         "path": {
                           "type": "string",
-                          "description": "对象��仓库中的完整路径。"
+                          "description": "对象在仓库中的完整路径。"
                         },
                         "sha": {
                           "type": "string",
@@ -23542,7 +23542,7 @@
         "category": "pulls",
         "filename": "get-pull-comment",
         "summary": "获取一个合并请求评论。Get a pull comment.",
-        "description": "访问令牌调用此接口需包含以下���限。Required permissions for access token. repo-notes:r",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -24867,7 +24867,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git��缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -25267,7 +25267,7 @@
               },
               "number": {
                 "type": "string",
-                "description": "Pull唯一��识编号。",
+                "description": "Pull唯一标识编号。",
                 "name": "number",
                 "required": true
               }
@@ -25508,7 +25508,7 @@
                         "properties": {
                           "content": {
                             "type": "string",
-                            "description": "实���内容文本。"
+                            "description": "实际内容文本。"
                           },
                           "left_line_number": {
                             "type": "number",
@@ -25604,7 +25604,7 @@
                     },
                     "review_id": {
                       "type": "string",
-                      "description": "所属Review的唯一标���符。"
+                      "description": "所属Review的唯一标识符。"
                     },
                     "review_state": {
                       "type": "string",
@@ -25781,7 +25781,7 @@
                       "properties": {
                         "content": {
                           "type": "string",
-                          "description": "实���内容文本。"
+                          "description": "实际内容文本。"
                         },
                         "left_line_number": {
                           "type": "number",
@@ -25877,7 +25877,7 @@
                   },
                   "review_id": {
                     "type": "string",
-                    "description": "所属Review的唯一标���符。"
+                    "description": "所属Review的唯一标识符。"
                   },
                   "review_state": {
                     "type": "string",
@@ -29192,7 +29192,7 @@
             "path": {
               "repo": {
                 "type": "string",
-                "description": "不带.git���缀的仓库名称。格式：`组织名称/仓库名称`",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "repo",
                 "required": true
               },
@@ -30306,7 +30306,7 @@
                         "properties": {
                           "labels": {
                             "type": "string",
-                            "description": "��号分隔的标签字符串，如 \"bug,feature\""
+                            "description": "逗号分隔的标签字符串，如 \"bug,feature\""
                           },
                           "state": {
                             "type": "string",
