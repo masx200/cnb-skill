@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "(?i)(CNB\\s*文档|CNB\\s*帮助|CNB\\s*知识库|CNB\\s*使用|CNB\\s*教程|CNB\\s*指南|怎么.*CNB|如何.*CNB|CNB.*怎么.*|CNB.*如何.*|查询.*CNB.*文档|CNB.*文档.*查询)",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "用户请求查询 CNB 平台相关文档。请使用 cnb-knowledge-base 技能来自动查询 CNB 云原生构建平台的官方文档并回答用户问题。"
+          }
+        ]
+      }
+    ]
+  }
+}
