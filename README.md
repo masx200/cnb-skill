@@ -13,6 +13,7 @@ CNB 平台技能集合，在一个仓库中维护多个 CodeBuddy Skill，可通
 - **diagnose-pr-pipeline** — 获取 PR 触发的 CI 报错详细信息
 - **tapd-saas-resource-fetcher-skills** — 获取 Tapd SaaS 资源（需求、缺陷、任务、迭代）
 - **text-path-converter** — 将 ISSUE/PR 内容中的相对路径转换为绝对路径
+- **cnb-knowledge-base** — 查询 CNB 云原生构建平台官方文档，提供使用指引和操作说明
 
 ## 运行环境要求
 
