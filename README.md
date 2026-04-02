@@ -2,28 +2,12 @@
 
 CNB 平台技能集合，在一个仓库中维护多个 CodeBuddy Skill，可通过 `npx skills` 便捷安装。
 
-## 包含的 Skills
-
-- **cnb-api** — 提供与 CNB OpenAPI 的完整交互能力，支持项目、组织、代码仓库、Issue、PR、流水线、制品库等操作
-- **code-review** — PR 代码评审，提供标准化评审流程和行级评论
-- **pr-diff** — 获取 PR 的 diff 变更信息
-- **pr-summary** — PR 变更总结，生成结构化的变更说明
-- **code-to-pr** — 自动编码并创建/更新 PR
-- **dialog-ci-log** — 查询 CI 流水线的错误日志
-- **diagnose-pr-pipeline** — 获取 PR 触发的 CI 报错详细信息
-- **tapd-saas-resource-fetcher-skills** — 获取 Tapd SaaS 资源（需求、缺陷、任务、迭代）
-- **text-path-converter** — 将 ISSUE/PR 内容中的相对路径转换为绝对路径
-- **cnb-knowledge-base** — 查询 CNB 云原生构建平台官方文档，提供使用指引和操作说明
-
-## 运行环境要求
-
-- Node.js 20.x 及以上版本
-
 ## 安装方式
 
-### 一键安装所有 Skill
+### 安装 skills
 
 ```bash
+# 一键安装所有 Skill
 npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y
 ```
 
@@ -40,9 +24,12 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --agent
 npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --skill code-review --skill pr-diff --agent codebuddy -y
 ```
 
-### 使用 cnb-api 还需安装 cnb-cli
+### 安装 cnb-cli
+
+使用 cnb-skills 还需安装 cnb-cli
 
 ```bash
+# 运行环境要求 Node.js 20.x 及以上版本
 npm install @cnbcool/cnb-cli -g
 ```
 

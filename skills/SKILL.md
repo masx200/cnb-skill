@@ -5,7 +5,7 @@
 ## 技能列表
 
 | 技能 | 说明 |
-|------|------|
+|:------|:------|
 | [cnb-api](cnb-api/) | CNB OpenAPI 交互，支持项目、仓库、Issue、PR、流水线、制品库等全量 API 操作 |
 | [cnb-knowledge-base](cnb-knowledge-base/) | 查询 CNB 平台官方文档，覆盖代码托管、制品库、AI 助手、CI/CD 等使用指南 |
 | [code-review](code-review/) | PR 代码评审，自动检测安全漏洞、Bug、代码质量问题，发送行级评论 |
