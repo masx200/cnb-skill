@@ -9,11 +9,11 @@ description: 指挥 NPC 干活。当用户在 Issue 或 PR 中 @npc 让其完成
 
 ## 核心要求：开启工作模式
 
-> **务必确保 NPC 已开启工作模式（`work_mode=true`）！** 否则 NPC 将**无法修改代码、提交或创建 PR**。
+> **务必确保 NPC 已开启工作模式（`work_model=true`）！** 否则 NPC 将**无法修改代码、提交或创建 PR**。
 
 ### 如何开启工作模式
 
-在创建 ISSUE 或评论 ISSUE 时，需设置 `work_mode=true`。
+在创建 NPC 时或 NPC 配置中，设置 `work_model=true`。
 
 未开启工作模式的 NPC 只能进行只读操作（查看、评论），无法执行代码变更任务。
 
