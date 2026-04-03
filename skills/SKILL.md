@@ -15,4 +15,5 @@
 | [pr-diff](pr-diff/) | 获取 PR 代码变更差异，支持文件列表、统计和完整 diff |
 | [pr-summary](pr-summary/) | 生成 PR 变更摘要，按模块和变更类型结构化输出 |
 | [tapd-resource-fetcher](tapd-resource-fetcher/) | 获取 TAPD SaaS 资源（需求、缺陷、任务、迭代） |
+| [npc-delegate](npc-delegate/) | 指挥 NPC 干活，提供工作模式开启指南，确保 NPC 具备代码变更权限 |
 | [text-path-converter](text-path-converter/) | 将 Issue/PR 内容中的相对路径转换为绝对 URL |
