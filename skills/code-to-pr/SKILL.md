@@ -59,6 +59,8 @@ curl -s -X POST "${CNB_API_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls" \
   -d "{\"base\":\"$target_branch\",\"head\":\"$branch_name\",\"title\":\"{类型}: {简短描述}\",\"body\":\"{变更目的与主要改动点}\"}"
 ```
 
+pr 页面地址："${CNB_API_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls/${iid}"
+
 ## 注意事项
 
 - 编码前先理解项目结构和代码风格
