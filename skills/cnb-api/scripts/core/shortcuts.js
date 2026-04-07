@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.detectEventContext = detectEventContext;
 exports.resolveShortcut = resolveShortcut;
 exports.showShort = showShort;
+exports.summarizeResponse = summarizeResponse;
 /**
  * 快捷命令模块
  *
@@ -160,6 +161,7 @@ function showShort() {
 ${list}
 
 提示: 以上命令自动使用环境变量 CNB_REPO_SLUG 和 CNB_ISSUE_IID，无需手动传 --path
+      添加 --summary 可只输出核心摘要字段
 `);
   } else if (ctx === 'pull_request') {
     const number = getPRNumber();
@@ -172,6 +174,7 @@ ${list}
 ${list}
 
 提示: 以上命令自动使用环境变量 CNB_REPO_SLUG 和 CNB_PULL_REQUEST_IID，无需手动传 --path
+      添加 --summary 可只输出核心摘要字段
 `);
   } else {
     // 未知上下文，两组都显示
@@ -191,6 +194,8 @@ ${prList}
   CNB_REPO_SLUG          - 仓库路径
   CNB_ISSUE_IID          - Issue 编号 (Issue 事件)
   CNB_PULL_REQUEST_IID   - PR 编号 (PR 事件)
+
+  添加 --summary 可只输出核心摘要字段
 `);
   }
 }
@@ -244,4 +249,69 @@ function resolveShortcut(moduleName, toolName) {
     autoPath: autoPath || {},
     autoData: matched.autoData || null
   };
+}
+
+// ============================================================
+// 摘要输出
+// 对返回数据量大的快捷命令，默认只输出核心字段，减少 token 消耗
+// ============================================================
+
+/**
+ * 摘要提取器配置
+ * key: "module/tool"，value: 摘要提取函数
+ * - 对象响应：直接对 data 应用提取函数
+ * - 数组响应：对 data 中每个元素应用提取函数
+ */
+const SUMMARY_EXTRACTORS = {
+  // Issue 详情摘要：只保留标题和正文
+  'issues/get-issue': item => ({
+    title: item.title,
+    body: item.body
+  }),
+  // Issue 更新摘要：只保留状态变更结果
+  'issues/update-issue': item => ({
+    number: item.number,
+    state: item.state,
+    state_reason: item.state_reason
+  }),
+  // Issue 添加处理人摘要：只保留处理人列表
+  'issues/post-issue-assignees': item => ({
+    number: item.number,
+    assignees: item.assignees?.map?.(a => a.username).filter(Boolean) || []
+  }),
+  // PR 详情摘要：只保留标题、状态、正文和分支信息
+  'pulls/get-pull': item => ({
+    title: item.title,
+    state: item.state,
+    base: item.base?.ref,
+    head: item.head?.ref,
+    body: item.body
+  }),
+  // PR 文件列表摘要：只保留文件名、变更状态和增删行数
+  'pulls/list-pull-files': item => ({
+    filename: item.filename,
+    status: item.status,
+    additions: item.additions,
+    deletions: item.deletions
+  }),
+  // PR 提交列表摘要：只保留 sha 前 8 位和 commit message
+  'pulls/list-pull-commits': item => ({
+    sha: typeof item.sha === 'string' ? item.sha.substring(0, 8) : item.sha,
+    message: item.commit?.message
+  })
+};
+
+/**
+ * 对响应数据应用摘要提取（如果当前 tool 配置了摘要提取器）
+ * @param data 原始 data（对象或数组）
+ * @param toolKey 当前 tool 标识，格式为 "module/tool"
+ * @returns 摘要后的 data，如果无匹配提取器则返回 null
+ */
+function summarizeResponse(data, toolKey) {
+  const extractor = SUMMARY_EXTRACTORS[toolKey];
+  if (!extractor) return null;
+  if (Array.isArray(data)) {
+    return data.map(extractor);
+  }
+  return extractor(data);
 }

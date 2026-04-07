@@ -10,17 +10,44 @@ var _os = _interopRequireDefault(require("os"));
 var _fetchResponseHandler = require("./fetch-response-handler");
 var _generateUniqueId = require("./utils/generate-unique-id");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+/**
+ * 格式化 API 响应
+ * 构建包含以下字段的响应对象：
+ * - status: HTTP 状态码
+ * - trace: traceparent（用于调试追踪）
+ * - header: 原始分页 header（x-cnb-page 等）
+ * - page/pageSize/total/totalPages: 从 header 计算的分页信息（仅列表 API）
+ * - data: 响应体（JSON/文本/图片路径/base64）
+ * 
+ * 注意：所有字段始终保留，由 index.ts 的输出层决定展示哪些
+ */
 async function formatResponse(data, response) {
+  const status = response.status;
+  const trace = response.headers.get('traceparent');
+  const page = response.headers.get('x-cnb-page');
+  const pageSize = response.headers.get('x-cnb-page-size');
+  const total = response.headers.get('x-cnb-total');
   const responseData = {
-    status: response.status,
-    trace: response.headers.get('traceparent'),
+    status,
+    trace,
     header: {
-      'x-cnb-page': response.headers.get('x-cnb-page'),
-      'x-cnb-page-size': response.headers.get('x-cnb-page-size'),
-      'x-cnb-total': response.headers.get('x-cnb-total')
+      'x-cnb-page': page,
+      'x-cnb-page-size': pageSize,
+      'x-cnb-total': total
     },
     data: null
   };
+
+  // 分页信息（始终计算，输出层决定是否展示）
+  if (total != null) {
+    const pageNum = parseInt(page, 10) || 1;
+    const pageSizeNum = parseInt(pageSize, 10) || 10;
+    const totalNum = parseInt(total, 10) || 0;
+    responseData.page = pageNum;
+    responseData.pageSize = pageSizeNum;
+    responseData.total = totalNum;
+    responseData.totalPages = Math.ceil(totalNum / pageSizeNum);
+  }
   const contentType = response.headers.get('content-type') || '';
   const isJson = ['application/vnd.cnb.api+json', 'application/json', 'text/json'].some(t => contentType.includes(t));
   const isText = contentType.startsWith('text/') || contentType.includes('xml');

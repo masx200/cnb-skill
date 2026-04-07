@@ -10,7 +10,6 @@ var _path = _interopRequireDefault(require("path"));
 var _modules = require("./modules.help");
 var _tools = require("./tools.help");
 var _shortcuts = require("./shortcuts");
-var _util = _interopRequireDefault(require("util"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const helpFileContent = _fs.default.readFileSync(_path.default.join(__dirname, 'help.json'), 'utf8');
 if (!helpFileContent) {
@@ -18,33 +17,12 @@ if (!helpFileContent) {
   process.exit(1);
 }
 const helpData = JSON.parse(helpFileContent);
+
 /**
  * 解析命令行参数
+ * 支持：--key value, --key=value, -k value (短参数), 位置参数 (module, tool)
  * @returns 解析后的参数对象
  */
-// function parseArguments(): Record<string, string | boolean | undefined> {
-//   const args = process.argv.slice(2);
-//   const result: Record<string, string | boolean | undefined> = {};
-
-//   for (let i = 0; i < args.length; i++) {
-//     const arg = args[i];
-
-//     // 检查是否是参数名（以--开头）
-//     if (arg.startsWith('--')) {
-//       const paramName = arg.slice(2);
-
-//       // 检查下一个参数是否是值（不是以--开头）
-//       if (i + 1 < args.length && !args[i + 1].startsWith('--')) {
-//         result[paramName] = args[i + 1];
-//         i++; // 跳过下一个参数（值）
-//       } else {
-//         result[paramName] = paramName === 'help' ? true : undefined;
-//       }
-//     }
-//   }
-//   return result;
-// }
-
 function parseArguments() {
   const args = process.argv.slice(2);
   const result = {};
@@ -65,29 +43,25 @@ function parseArguments() {
       }
       const key = fullKey;
 
-      // 检查下一个参数是否是值
+      // 检查下一个参数是否是值（不以 - 开头）
       const nextArg = args[i + 1];
-      const isNextArgValue = i + 1 < args.length && !nextArg.startsWith('--') && !nextArg.startsWith('-'); // 也防止捕获短参数作为值
-
+      const isNextArgValue = i + 1 < args.length && !nextArg.startsWith('--') && !nextArg.startsWith('-');
       if (isNextArgValue) {
         result[key] = nextArg;
-        i += 2; // 跳过 key 和 value
+        i += 2;
       } else {
-        // 没有值，视为布尔标志 (flag)
-        // 特殊处理：如果用户显式想要 undefined 行为，可以在这里调整，但通常 CLI 中 flag 存在即为 true
+        // 没有值，视为布尔标志
         result[key] = true;
         i++;
       }
     } else if (arg.startsWith('-') && arg.length > 1 && !/^-?\d+$/.test(arg)) {
-      // --- 处理短参数 (Short flags, e.g., -h, -v) ---
-      // 注意：排除负数数字的情况
+      // --- 处理短参数 (e.g., -h, -v)，排除负数 ---
       const key = arg.slice(1);
-
-      // 简单处理：短参数通常不带长值，或者支持 -f value
       const nextArg = args[i + 1];
       const isNextArgValue = i + 1 < args.length && !nextArg.startsWith('--') && !nextArg.startsWith('-');
+
+      // 只有单字符短参才吞并下一个值 (如 -o output.txt)
       if (isNextArgValue && key.length === 1) {
-        // 只有单字符短参才自动吞并下一个值 (如 -o output.txt)，多字符连写 (如 -abc) 通常视为多个布尔旗标
         result[key] = nextArg;
         i += 2;
       } else {
@@ -122,13 +96,12 @@ function validateRequiredParams(params) {
 
 /**
  * 尝试解析JSON字符串
+ * 先将真实控制字符转义为 JSON 合法形式，处理 shell/AI 传入的原始换行等情况
  * @param str 要解析的字符串
  * @returns 解析后的对象或原始字符串
  */
 function tryParseJSON(str) {
   if (typeof str !== 'string') return str;
-
-  // 先将真实控制字符转义为 JSON 合法形式，处理 shell/AI 传入的原始换行等情况
   const escaped = str.replace(/[\x00-\x1F\x7F]/g, ch => {
     const map = {
       '\n': '\\n',
@@ -147,14 +120,7 @@ function tryParseJSON(str) {
 }
 
 /**
- * 尝试从文件引用读取内容（支持 @filepath 语法，类似 curl -d @file）
- * @param str 要检查的字符串
- * @returns 文件内容或原始字符串
- */
-/**
- * 从文件引用或 stdin 读取内容（类似 curl 的 @file / @- 语法）
- * @param str 要检查的字符串
- * @returns 文件/stdin 内容或原始字符串
+ * 尝试从文件引用或 stdin 读取内容（类似 curl 的 @file / @- 语法）
  */
 function tryReadFileRef(str) {
   if (typeof str !== 'string' || !str.startsWith('@')) return str;
@@ -178,31 +144,79 @@ function tryReadFileRef(str) {
 }
 
 /**
- * 格式化参数对象
+ * 获取 tool 的参数定义（用于自动分发 --key value 到 path/query）
+ */
+function getToolParamDefs(moduleName, toolName) {
+  const toolHelp = helpData.modulesHelp?.[moduleName]?.[toolName];
+  if (!toolHelp) return null;
+  return toolHelp.help?.parameter || {};
+}
+
+/**
+ * 格式化参数
+ * 支持新的 --key value 扁平格式，同时向后兼容旧的 --path/--query JSON 格式。
+ * 根据 help.json 中的参数定义，自动将扁平参数分发到 path 或 query。
  * @param params 原始参数对象
- * @returns 格式化后的参数对象
+ * @returns 格式化后的参数对象，包含 module, tool, path, query, data 等
  */
 function formatParams(params) {
-  const formatted = {};
+  const formatted = {
+    module: params.module,
+    tool: params.tool
+  };
 
-  // 处理每个参数
-  for (const [key, value] of Object.entries(params)) {
-    if (typeof value === 'string') {
-      formatted[key] = tryParseJSON(tryReadFileRef(value));
-    } else if (typeof value === 'boolean') {
-      formatted[key] = value;
+  // 保留控制标志
+  if (params.help) formatted.help = true;
+  if (params.short) formatted.short = true;
+  if (params.verbose) formatted.verbose = true;
+  if (params.summary) formatted.summary = true;
+
+  // 旧格式兼容：--path / --query / --data 是 JSON 字符串
+  if (typeof params.path === 'string') {
+    formatted.path = tryParseJSON(tryReadFileRef(params.path));
+  }
+  if (typeof params.query === 'string') {
+    formatted.query = tryParseJSON(tryReadFileRef(params.query));
+  }
+  if (typeof params.data === 'string') {
+    formatted.data = tryParseJSON(tryReadFileRef(params.data));
+  }
+
+  // 新格式：将其他 --key value 根据 help.json 自动分发到 path/query
+  const paramDefs = getToolParamDefs(params.module, params.tool);
+  if (paramDefs) {
+    const pathDef = paramDefs.path || {};
+    const queryDef = paramDefs.query || {};
+    const reservedKeys = new Set(['module', 'tool', 'help', 'short', 'verbose', 'summary', 'path', 'query', 'data', 'h', 'v']);
+    for (const [key, value] of Object.entries(params)) {
+      if (reservedKeys.has(key)) continue;
+      if (typeof value === 'boolean') continue;
+      if (pathDef[key]) {
+        // 归入 path
+        if (!formatted.path) formatted.path = {};
+        formatted.path[key] = value;
+      } else if (queryDef[key]) {
+        // 归入 query
+        if (!formatted.query) formatted.query = {};
+        // 自动转数字
+        const paramType = queryDef[key].type;
+        if (paramType === 'number' && typeof value === 'string' && !isNaN(Number(value))) {
+          formatted.query[key] = Number(value);
+        } else {
+          formatted.query[key] = value;
+        }
+      } else {
+        // 未知参数，尝试放入 query（兼容）
+        if (!formatted.query) formatted.query = {};
+        formatted.query[key] = typeof value === 'string' && !isNaN(Number(value)) ? Number(value) : value;
+      }
     }
   }
 
-  // 当没有传递query时，要判断当前tool是否支持query
+  // 当没有传递 query 时，要判断当前 tool 是否支持 query
   if (formatted.query === undefined) {
-    const {
-      module,
-      tool
-    } = formatted;
-    const toolsHelp = helpData.modulesHelp?.[module]?.[tool];
-    const toolsParam = toolsHelp?.help?.parameter || {};
-    if (toolsParam.query) {
+    const paramDefs2 = getToolParamDefs(formatted.module, formatted.tool);
+    if (paramDefs2?.query) {
       formatted.query = {};
     }
   }
@@ -210,8 +224,86 @@ function formatParams(params) {
 }
 
 /**
+ * 精简响应对象（非 verbose 模式使用）
+ * - 去掉 trace（仅错误时保留）
+ * - 去掉 header（原始 x-cnb-* 头）
+ * - 仅列表 API 时保留分页信息
+ */
+function compactResponse(response) {
+  if (!response || typeof response !== 'object') return response;
+  const compact = {
+    status: response.status
+  };
+
+  // 仅错误时保留 trace
+  if (response.status >= 300 && response.trace) {
+    compact.trace = response.trace;
+  }
+
+  // 仅列表 API 时保留分页信息
+  if (response.total != null) {
+    compact.page = response.page;
+    compact.pageSize = response.pageSize;
+    compact.total = response.total;
+    compact.totalPages = response.totalPages;
+  }
+  compact.data = response.data;
+  return compact;
+}
+
+/**
+ * 判断是否是标准响应结构（有 status + data 字段）
+ * cag.config.js 中的 responseConverter 可能返回裸 data（不含 status），需要区分处理
+ */
+function isStandardResponse(response) {
+  return response && typeof response === 'object' && typeof response.status === 'number' && 'data' in response;
+}
+
+/**
+ * 格式化 CLI 输出
+ * - verbose 模式：完整 JSON（含 trace、header 等全部字段）
+ * - summary 模式：只输出核心摘要字段（需要 --summary 显式指定）
+ * - 默认：精简 JSON（去掉 trace、header，保留完整 data）
+ * @param response 原始响应
+ * @param verbose 是否 verbose 模式
+ * @param summary 是否 summary 模式
+ * @param toolKey 当前 tool 标识，格式为 "module/tool"，用于匹配摘要配置
+ */
+function formatOutput(response, verbose, summary, toolKey) {
+  // --verbose 模式：输出完整原始信息
+  if (verbose) {
+    return JSON.stringify(response, null, 2);
+  }
+
+  // converter 可能返回裸 data（没有标准 {status, data} 结构），直接输出
+  if (!isStandardResponse(response)) {
+    if (summary) {
+      const summarized = (0, _shortcuts.summarizeResponse)(response, toolKey);
+      if (summarized !== null) {
+        return JSON.stringify(summarized, null, 2);
+      }
+    }
+    return JSON.stringify(response, null, 2);
+  }
+
+  // 精简响应
+  const compact = compactResponse(response);
+
+  // --summary 模式：对特定 tool 应用摘要提取（仅成功响应）
+  if (summary && compact.status >= 200 && compact.status < 300) {
+    const summarized = (0, _shortcuts.summarizeResponse)(compact.data, toolKey);
+    if (summarized !== null) {
+      compact.data = summarized;
+    }
+  }
+  return JSON.stringify(compact, null, 2);
+}
+
+/**
  * 显示帮助文档
- * @param moduleName 模块名称，如果指定则显示模块帮助
+ * - 无参数：显示顶层帮助（模块列表 + 参数说明 + 用法示例）
+ * - 指定 module：显示模块帮助（工具列表）
+ * - 指定 module + tool：显示工具帮助（参数详情 + 示例）
  */
 function showHelp(moduleName, tool) {
   if (moduleName && tool) {
@@ -219,31 +311,48 @@ function showHelp(moduleName, tool) {
   } else if (moduleName) {
     (0, _modules.showModuleHelp)(helpData, moduleName);
   } else {
-    let moduleListMsg = ``;
-    for (const [module, count] of Object.entries(helpData.mainHelp)) {
-      moduleListMsg += `- ${module}, tool数量(${count})\n  `;
-    }
-    const helpMeg = `
-CNB OpenAPI CLI 工具\n
-可用模块：
-  ${moduleListMsg}
-参数说明：
-  <module> (必须) 模块名称 (例如: issues)，可直接配合 --help 查看该模块帮助
-  <tool>   (必须) 工具/动作名称 (例如: list-issues)
-  --path   (可选) 路径参数，JSON字符串
-  --query  (可选) 查询参数，JSON字符串
-  --data   (可选) 数据参数，JSON字符串
-  --help   (可选) 显示此帮助文档
-  --short  (可选) 显示操作当前仓库（Issue/PR）的快捷命令
+    const cliCmd = "cnb" || 'cnb';
 
-使用示例：
-  ${"cnb"} --help
-  ${"cnb"} --short
-  ${"cnb"} issues --help
-  ${"cnb"} issues list-issues --help
-  ${"cnb"} issues list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+    // 紧凑的模块列表
+    const moduleParts = [];
+    for (const [mod, count] of Object.entries(helpData.mainHelp)) {
+      moduleParts.push(`${mod}(${count})`);
+    }
+
+    // 每行放几个模块
+    const lines = [];
+    let currentLine = '  ';
+    for (const part of moduleParts) {
+      if (currentLine.length + part.length > 78) {
+        lines.push(currentLine);
+        currentLine = '  ' + part + ' ';
+      } else {
+        currentLine += part + ' ';
+      }
+    }
+    if (currentLine.trim()) lines.push(currentLine);
+    const helpMsg = `
+CNB OpenAPI CLI
+
+模块(tool数量):
+${lines.join('\n')}
+
+参数:
+  <module>          模块名称 (如: issues, pulls, git)
+  <tool>            工具名称 (如: list-issues, get-issue)
+  --key value       路径或查询参数，CLI 自动识别归类
+  --data 'JSON'     请求体参数，JSON 字符串
+  --verbose         输出完整响应（含 trace、header）
+  --help            显示帮助文档
+  --short           显示当前仓库的快捷命令
+
+用法: ${cliCmd} issues list-issues --repo my-org/my-repo --page 1 --pageSize 10
+      ${cliCmd} issues create-issue --repo my-org/my-repo --data '{"title":"Bug"}'
+帮助: ${cliCmd} <module> --help
+      ${cliCmd} <module> <tool> --help
+快捷: ${cliCmd} --short
 `;
-    console.log(helpMeg);
+    console.log(helpMsg);
   }
 }
 
@@ -251,40 +360,45 @@ CNB OpenAPI CLI 工具\n
  * 主函数
  */
 async function main() {
-  // 解析命令行参数
   const params = parseArguments();
 
-  // 处理 --short：显示当前场景的快捷命令
+  // 处理 --short
   if (params.short) {
     (0, _shortcuts.showShort)();
     process.exit(0);
   }
 
-  // 尝试解析快捷命令（如 cnb issues get → get-issue）
+  // 尝试解析快捷命令
   const shortcut = (0, _shortcuts.resolveShortcut)(params.module, params.tool);
   if (shortcut) {
-    // 快捷命令：替换为实际 tool 名
     params.tool = shortcut.tool;
 
-    // 自动注入 path 参数（如果用户没有手动传 --path）
-    if (!params.path) {
-      if (Object.keys(shortcut.autoPath).length > 0) {
-        params.path = JSON.stringify(shortcut.autoPath);
+    // 自动注入 path 参数（兼容新旧格式）
+    // 新格式：用户可能直接传了 --repo xxx，检查扁平参数是否已存在
+    const autoPathKeys = Object.keys(shortcut.autoPath);
+    const hasPathAlready = params.path || autoPathKeys.some(k => params[k]);
+    if (!hasPathAlready) {
+      if (autoPathKeys.length > 0) {
+        // 新格式：直接注入为扁平参数
+        for (const [key, value] of Object.entries(shortcut.autoPath)) {
+          if (!params[key]) {
+            params[key] = value;
+          }
+        }
       } else {
-        // 环境变量未设置，提示用户
         const envHint = params.module === 'issues' ? 'CNB_REPO_SLUG 和 CNB_ISSUE_IID' : 'CNB_REPO_SLUG 和 CNB_PULL_REQUEST_IID';
-        console.error(`快捷命令需要环境变量 ${envHint}，或手动传 --path 参数。\n` + `提示：运行 ${"cnb" || 'cnb'} --short 查看快捷命令详情。`);
+        console.error(`快捷命令需要环境变量 ${envHint}，或手动传参数。\n` + `提示：运行 ${"cnb" || 'cnb'} --short 查看快捷命令详情。`);
         process.exit(1);
       }
     }
 
-    // 自动注入 data 参数（如 close → {"state":"closed"}）
+    // 自动注入 data 参数
     if (shortcut.autoData && !params.data) {
       params.data = JSON.stringify(shortcut.autoData);
     }
   }
 
-  // 验证必须参数（当没有请求帮助时）
+  // 验证必须参数
   if (!validateRequiredParams(params)) {
     showHelp(params.module, params.tool);
     process.exit(0);
@@ -292,6 +406,20 @@ async function main() {
 
   // 格式化参数
   const formattedParams = formatParams(params);
+
+  // 参数预检：缺少必填 path 参数时自动输出 tool help
+  const toolHelpData = helpData.modulesHelp?.[formattedParams.module]?.[formattedParams.tool];
+  if (toolHelpData) {
+    const pathDef = toolHelpData.help?.parameter?.path;
+    if (pathDef) {
+      const missingRequired = Object.entries(pathDef).filter(([, p]) => p.required && !formattedParams.path?.[p.name]).map(([k]) => `--${k}`);
+      if (missingRequired.length > 0) {
+        console.error(`缺少必填参数: ${missingRequired.join(', ')}\n`);
+        (0, _tools.showToolHelp)(helpData, formattedParams.module, formattedParams.tool);
+        process.exit(1);
+      }
+    }
+  }
 
   // 动态引入模块
   const toolPath = _path.default.join(__dirname, '../modules', `${formattedParams.module}/${formattedParams.tool}.js`);
@@ -329,9 +457,7 @@ async function main() {
     toolsParam.push(formattedParams.data);
   }
   const data = await toolFunction(...toolsParam);
-  console.log(_util.default.inspect(data, {
-    showHidden: false,
-    depth: null
-  }));
+  const toolKey = `${formattedParams.module}/${formattedParams.tool}`;
+  console.log(formatOutput(data, !!formattedParams.verbose, !!formattedParams.summary, toolKey));
 }
 main();

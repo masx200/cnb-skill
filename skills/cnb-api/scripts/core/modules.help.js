@@ -4,6 +4,19 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.showModuleHelp = showModuleHelp;
+exports.trimSummary = trimSummary;
+/**
+ * 去除 summary 中的英文部分（保留中文句号前的内容）
+ */
+function trimSummary(summary) {
+  if (!summary) return '';
+  // 匹配中文句号"。"后面跟英文的模式，只保留中文部分
+  const match = summary.match(/^(.*?[\u4e00-\u9fff].*?)[。.]\s*[A-Z]/);
+  if (match) return match[1];
+  // 没有匹配到则返回原文
+  return summary;
+}
+
 /**
  * 显示模块帮助文档
  * @param helpData 帮助数据
@@ -15,26 +28,19 @@ function showModuleHelp(helpData, moduleName) {
     console.error(`模块 ${moduleName} 不存在`);
     process.exit(1);
   }
-  let toolListMsg = ``;
-  for (const [tool, info] of Object.entries(moduleHelpData)) {
-    toolListMsg += `- ${info.filename}, ${info.summary}\n  `;
+  const cliCmd = "cnb" || 'cnb';
+  let toolListMsg = '';
+  for (const [, info] of Object.entries(moduleHelpData)) {
+    const name = info.filename;
+    const summary = info.summary;
+    toolListMsg += `  ${name.padEnd(30)} ${summary}\n`;
   }
-  const helpMeg = `
-模块${moduleName}帮助文档\n
-可用工具：
-  ${toolListMsg}
-参数说明：
-  <module> (必须) 模块名称 (例如: issues)，可直接配合 --help 查看该模块帮助
-  <tool>   (必须) 工具/动作名称 (例如: list-issues)
-  --path   (可选) 路径参数，JSON字符串
-  --query  (可选) 查询参数，JSON字符串
-  --data   (可选) 数据参数，JSON字符串
-  --help   (可选) 显示此帮助文档
+  const helpMsg = `
+${moduleName} 模块
 
-使用示例：
-  ${"cnb"} issues --help
-  ${"cnb"} issues list-issues --help
-  ${"cnb"} issues list-issues --path '{"repo": "my-project"}' --query '{"page": 1, "pageSize": 10}'
+工具:
+${toolListMsg}
+用法: ${cliCmd} ${moduleName} <tool> --help
 `;
-  console.log(helpMeg);
+  console.log(helpMsg);
 }
