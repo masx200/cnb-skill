@@ -35,8 +35,9 @@
         "method": "get",
         "category": "event",
         "filename": "get-events",
-        "summary": "获取仓库动态预签名地址，并返回内容。Get events pre-signed URL and return content.",
+        "summary": "获取仓库动态预签名地址，并返回内容",
         "description": "",
+        "permission": "",
         "help": {
           "parameter": {
             "path": {
@@ -71,8 +72,9 @@
         "method": "post",
         "category": "organizations",
         "filename": "create-organization",
-        "summary": "创建新组织。Create new organization.",
+        "summary": "创建新组织",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "body": {
@@ -114,8 +116,9 @@
         "method": "get",
         "category": "organizations",
         "filename": "list-top-groups",
-        "summary": "获取当前用户拥有权限的顶层组织列表。Get top-level organizations list that the current user has access to.",
+        "summary": "获取当前用户拥有权限的顶层组织列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -265,8 +268,9 @@
         "method": "get",
         "category": "organizations",
         "filename": "list-groups",
-        "summary": "查询当前用户在指定组织下拥有指定权限的子组织列表。Get the list of sub-organizations that the current user has access to in the specified organization.",
+        "summary": "查询当前用户在指定组织下拥有指定权限的子组织列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -410,8 +414,9 @@
         "method": "get",
         "category": "organizations",
         "filename": "get-groups-by-user-id",
-        "summary": "获取指定用户拥有权限的顶层组织列表。 Get a list of top-level organizations that the specified user has permissions to access.",
+        "summary": "获取指定用户拥有权限的顶层组织列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -549,8 +554,9 @@
         "method": "get",
         "category": "organizations",
         "filename": "get-group",
-        "summary": "获取指定组织信息。Get information for the specified organization.",
+        "summary": "获取指定组织信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "permission": "group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -669,8 +675,9 @@
         "method": "put",
         "category": "organizations",
         "filename": "update-organization",
-        "summary": "更新组织信息, 可更新的内容为: 组织描述, 组织展示名称, 组织网站, 组织联系邮箱。Updates organization information including: description, display name, website URL and contact email.",
+        "summary": "更新组织信息, 可更新的内容为: 组织描述, 组织展示名称, 组织网站, 组织联系邮箱",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -731,8 +738,9 @@
         "method": "delete",
         "category": "organizations",
         "filename": "delete-organization",
-        "summary": "删除指定组织。Delete the specified organization.",
+        "summary": "删除指定组织",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-delete:rw",
+        "permission": "group-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -760,8 +768,9 @@
         "method": "post",
         "category": "organizations",
         "filename": "transfer-group",
-        "summary": "转移组织。Transfer an organization.",
+        "summary": "转移组织",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -804,8 +813,9 @@
         "method": "post",
         "category": "organizations",
         "filename": "upload-logos",
-        "summary": "发起一个上传 logo 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload logo,returns upload URL.Use PUT to initiate a stream upload.",
+        "summary": "发起一个上传 logo 的请求，返回上传文件的url，请使用 put 发起流式上传",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -913,8 +923,9 @@
         "method": "get",
         "category": "organizations",
         "filename": "get-group-setting",
-        "summary": "获取指定组织的配置详情。Get the configuration details for the specified organization.",
+        "summary": "获取指定组织的配置详情",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
+        "permission": "group-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -1097,8 +1108,9 @@
         "method": "put",
         "category": "organizations",
         "filename": "update-group-setting",
-        "summary": "更新指定组织的配置。Updates the configuration for the specified organization.",
+        "summary": "更新指定组织的配置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -1162,8 +1174,9 @@
         "method": "get",
         "category": "organizations",
         "filename": "list-subgroups",
-        "summary": "获取指定组织下的子组织列表。Get the list of sub-organizations under the specified organization.",
+        "summary": "获取指定组织下的子组织列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "permission": "group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -1308,6 +1321,7 @@
         "filename": "list-public-repos",
         "summary": "Search resource with the key",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-base-info:r",
+        "permission": "repo-base-info:r",
         "help": {
           "parameter": {
             "query": {
@@ -1319,7 +1333,7 @@
               },
               "flags": {
                 "type": "string",
-                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "description": "仓库类型标记，逗号分隔",
                 "name": "flags",
                 "required": false,
                 "enum": [
@@ -1331,7 +1345,7 @@
               "flags_match": {
                 "type": "string",
                 "default": "intersection",
-                "description": "flags 多值匹配模式。Flags match mode when multiple flags provided",
+                "description": "flags 多值匹配模式",
                 "name": "flags_match",
                 "required": false,
                 "enum": [
@@ -1596,8 +1610,9 @@
         "method": "get",
         "category": "users",
         "filename": "get-user-info",
-        "summary": "获取指定用户的详情信息。Get detailed information for a specified user.",
+        "summary": "获取指定用户的详情信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-profile:r",
+        "permission": "account-profile:r",
         "help": {
           "parameter": {},
           "response": {
@@ -1743,8 +1758,9 @@
         "method": "post",
         "category": "users",
         "filename": "update-user-info",
-        "summary": "更新指定用户的详情信息。Updates the specified user's profile information.",
+        "summary": "更新指定用户的详情信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-profile:rw",
+        "permission": "account-profile:rw",
         "help": {
           "parameter": {
             "body": {
@@ -1806,8 +1822,9 @@
         "method": "get",
         "category": "users",
         "filename": "auto-complete-source",
-        "summary": "查询当前用户用户拥有指定权限的所有资源列表。List resources that the current user has specified permissions for.",
+        "summary": "查询当前用户用户拥有指定权限的所有资源列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -1846,7 +1863,7 @@
               "access": {
                 "type": "string",
                 "default": "Owner",
-                "description": "最小仓库权限，默认owner。Minima repository permissions",
+                "description": "最小仓库权限，默认owner",
                 "name": "access",
                 "required": false,
                 "enum": [
@@ -1871,7 +1888,7 @@
               "desc": {
                 "type": "boolean",
                 "default": false,
-                "description": "排序顺序。Ordering.",
+                "description": "排序顺序",
                 "name": "desc",
                 "required": false
               }
@@ -1898,6 +1915,7 @@
         "filename": "list-email",
         "summary": "获取用户邮箱列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-email:r",
+        "permission": "account-email:r",
         "help": {
           "parameter": {},
           "response": {
@@ -1940,8 +1958,9 @@
         "method": "get",
         "category": "users",
         "filename": "list-gpg-keys",
-        "summary": "获取用户 GPG keys 列表。List GPG Keys.",
+        "summary": "获取用户 GPG keys 列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-profile:r",
+        "permission": "account-profile:r",
         "help": {
           "parameter": {
             "query": {
@@ -2098,8 +2117,9 @@
         "method": "get",
         "category": "users",
         "filename": "get-user-info-by-name",
-        "summary": "获取指定用户的详情信息。Get detailed information for a specified user.",
+        "summary": "获取指定用户的详情信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-profile:r",
+        "permission": "account-profile:r",
         "help": {
           "parameter": {
             "path": {
@@ -2256,8 +2276,9 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-repos",
-        "summary": "获取当前用户拥有指定权限及其以上权限的仓库。List repositories owned by the current user with the specified permissions or higher.",
+        "summary": "获取当前用户拥有指定权限及其以上权限的仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -2296,7 +2317,7 @@
               "role": {
                 "type": "string",
                 "default": "Owner",
-                "description": "最小仓库权限，默认owner。Minima repository permissions",
+                "description": "最小仓库权限，默认owner",
                 "name": "role",
                 "required": false,
                 "enum": [
@@ -2309,7 +2330,7 @@
               },
               "flags": {
                 "type": "string",
-                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "description": "仓库类型标记，逗号分隔",
                 "name": "flags",
                 "required": false,
                 "enum": [
@@ -2321,7 +2342,7 @@
               "flags_match": {
                 "type": "string",
                 "default": "intersection",
-                "description": "flags 多值匹配模式。Flags match mode when multiple flags provided",
+                "description": "flags 多值匹配模式",
                 "name": "flags_match",
                 "required": false,
                 "enum": [
@@ -2331,7 +2352,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "仓库状态。Repository status",
+                "description": "仓库状态",
                 "name": "status",
                 "required": false,
                 "enum": [
@@ -2356,7 +2377,7 @@
               "desc": {
                 "type": "boolean",
                 "default": false,
-                "description": "排序顺序。Ordering.",
+                "description": "排序顺序",
                 "name": "desc",
                 "required": false
               }
@@ -2597,8 +2618,9 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-pinned-repo-by-id",
-        "summary": "获取指定用户的用户仓库墙。 Get a list of repositories that the specified user has pinned.",
+        "summary": "获取指定用户的用户仓库墙",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -2845,8 +2867,9 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-repos-by-user-name",
-        "summary": "获取指定用户有指定以上权限并且客人态可见的仓库。List repositories where the specified user has the specified permission level or higher and are visible to guests.",
+        "summary": "获取指定用户有指定以上权限并且客人态可见的仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -2878,7 +2901,7 @@
               },
               "flags": {
                 "type": "string",
-                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "description": "仓库类型标记，逗号分隔",
                 "name": "flags",
                 "required": false,
                 "enum": [
@@ -2890,7 +2913,7 @@
               "flags_match": {
                 "type": "string",
                 "default": "intersection",
-                "description": "flags 多值匹配模式。Flags match mode when multiple flags provided",
+                "description": "flags 多值匹配模式",
                 "name": "flags_match",
                 "required": false,
                 "enum": [
@@ -2900,7 +2923,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "仓库状态。Repository status",
+                "description": "仓库状态",
                 "name": "status",
                 "required": false,
                 "enum": [
@@ -2911,7 +2934,7 @@
               "role": {
                 "type": "string",
                 "default": "Owner",
-                "description": "最小仓库权限，默认owner。Minima repository permissions.",
+                "description": "最小仓库权限，默认owner",
                 "name": "role",
                 "required": false,
                 "enum": [
@@ -2939,7 +2962,7 @@
               "desc": {
                 "type": "boolean",
                 "default": false,
-                "description": "排序顺序。Ordering.",
+                "description": "排序顺序",
                 "name": "desc",
                 "required": false
               },
@@ -3194,8 +3217,9 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-by-id",
-        "summary": "获取指定仓库信息。Get information for the specified repository.",
+        "summary": "获取指定仓库信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "permission": "repo-basic-info:r",
         "help": {
           "parameter": {
             "path": {
@@ -3439,8 +3463,9 @@
         "method": "delete",
         "category": "repositories",
         "filename": "delete-repo",
-        "summary": "删除指定仓库。Delete the specified repository.",
+        "summary": "删除指定仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-delete:rw",
+        "permission": "repo-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -3470,6 +3495,7 @@
         "filename": "update-repo",
         "summary": "更新仓库信息, 可更新的内容为: 仓库简介, 仓库站点, 仓库主题, 开源许可证。updates repository details including description, website URL,topics and license type.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -3521,14 +3547,15 @@
         "method": "get",
         "category": "repositories",
         "filename": "list-forks-repos",
-        "summary": "获取指定仓库的 fork 列表。Get fork list for specified repository.",
+        "summary": "获取指定仓库的 fork 列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-base-info:r",
+        "permission": "repo-base-info:r",
         "help": {
           "parameter": {
             "path": {
               "repo": {
                 "type": "string",
-                "description": "仓库路径。Repository path.",
+                "description": "仓库路径",
                 "name": "repo",
                 "required": true
               }
@@ -3537,21 +3564,21 @@
               "start_from_root": {
                 "type": "boolean",
                 "default": false,
-                "description": "是否从fork根节点开始展示。Whether to start from the root node of the fork.",
+                "description": "是否从fork根节点开始展示",
                 "name": "start_from_root",
                 "required": false
               },
               "page": {
                 "type": "number",
                 "default": 1,
-                "description": "页码。Pagination page number.",
+                "description": "页码",
                 "name": "page",
                 "required": false
               },
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "每页大小。Pagination page size.",
+                "description": "每页大小",
                 "name": "page_size",
                 "required": false
               }
@@ -3608,8 +3635,9 @@
         "method": "post",
         "category": "repositories",
         "filename": "set-repo-visibility",
-        "summary": "改变仓库可见性。Update visibility of repository.",
+        "summary": "改变仓库可见性",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -3649,8 +3677,9 @@
         "method": "post",
         "category": "repositories",
         "filename": "transfer-repo",
-        "summary": "转移仓库。Transfer a repository.",
+        "summary": "转移仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw,repo-code:rw",
+        "permission": "repo-manage:rw,repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -3693,8 +3722,9 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-pinned-repo-by-group",
-        "summary": "获取指定组织的仓库墙列表。List the pinned repositories of a group.",
+        "summary": "获取指定组织的仓库墙列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
+        "permission": "group-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -3926,8 +3956,9 @@
         "method": "put",
         "category": "repositories",
         "filename": "set-pinned-repo-by-group",
-        "summary": "更新指定组织仓库墙。Update the pinned repositories of a group.",
+        "summary": "更新指定组织仓库墙",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -4170,8 +4201,9 @@
         "method": "get",
         "category": "repositories",
         "filename": "get-group-sub-repos",
-        "summary": "查询组织下访问用户有权限查看到仓库。List the repositories that the user has access to.",
+        "summary": "查询组织下访问用户有权限查看到仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "permission": "group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -4210,7 +4242,7 @@
               },
               "flags": {
                 "type": "string",
-                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "description": "仓库类型标记，逗号分隔",
                 "name": "flags",
                 "required": false,
                 "enum": [
@@ -4222,7 +4254,7 @@
               "flags_match": {
                 "type": "string",
                 "default": "intersection",
-                "description": "flags 多值匹配模式。Flags match mode when multiple flags provided",
+                "description": "flags 多值匹配模式",
                 "name": "flags_match",
                 "required": false,
                 "enum": [
@@ -4232,7 +4264,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "仓库状态。Repository status",
+                "description": "仓库状态",
                 "name": "status",
                 "required": false,
                 "enum": [
@@ -4263,7 +4295,7 @@
               },
               "descendant": {
                 "type": "string",
-                "description": "查全部/查询直接属于当前组织的仓库/查询子组织的仓库。Get all/Get repos belong to current org or sub-organization",
+                "description": "查全部/查询直接属于当前组织的仓库/查询子组织的仓库",
                 "name": "descendant",
                 "required": false,
                 "enum": [
@@ -4515,8 +4547,9 @@
         "method": "post",
         "category": "repositories",
         "filename": "create-repo",
-        "summary": "创建仓库。Create repositories.",
+        "summary": "创建仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:rw",
+        "permission": "group-resource:rw",
         "help": {
           "parameter": {
             "path": {
@@ -4571,8 +4604,9 @@
         "method": "post",
         "category": "repositories",
         "filename": "archive-repo",
-        "summary": "仓库归档。Archive a repository.",
+        "summary": "仓库归档",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw,repo-code:rw",
+        "permission": "repo-manage:rw,repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -4599,8 +4633,9 @@
         "method": "post",
         "category": "repositories",
         "filename": "un-archive-repo",
-        "summary": "解除仓库归档。Unarchive a repository.",
+        "summary": "解除仓库归档",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw,repo-code:rw",
+        "permission": "repo-manage:rw,repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -4629,8 +4664,9 @@
         "method": "get",
         "category": "starring",
         "filename": "get-user-all-stared-repos",
-        "summary": "获取当前用户 star 的仓库列表。List all stared repositories.",
+        "summary": "获取当前用户 star 的仓库列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -4658,7 +4694,7 @@
               "flags": {
                 "type": "string",
                 "default": "",
-                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "description": "仓库类型标记，逗号分隔",
                 "name": "flags",
                 "required": false,
                 "enum": [
@@ -4670,7 +4706,7 @@
               "flags_match": {
                 "type": "string",
                 "default": "intersection",
-                "description": "flags 多值匹配模式。Flags match mode when multiple flags provided",
+                "description": "flags 多值匹配模式",
                 "name": "flags_match",
                 "required": false,
                 "enum": [
@@ -4680,7 +4716,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "仓库状态。Repository status",
+                "description": "仓库状态",
                 "name": "status",
                 "required": false,
                 "enum": [
@@ -4691,7 +4727,7 @@
               "desc": {
                 "type": "boolean",
                 "default": false,
-                "description": "排序顺序。Ordering.",
+                "description": "排序顺序",
                 "name": "desc",
                 "required": false
               },
@@ -4946,8 +4982,9 @@
         "method": "get",
         "category": "starring",
         "filename": "get-user-stared-repos",
-        "summary": "获取指定用户的 star 仓库列表。Get the list of repositories starred by the specified user.",
+        "summary": "获取指定用户的 star 仓库列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -4962,14 +4999,14 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤仓库。Filter by repositories",
+                "description": "过滤仓库",
                 "name": "search",
                 "required": false
               },
               "flags": {
                 "type": "string",
                 "default": "",
-                "description": "仓库类型标记，逗号分隔。Repository type flags, comma separated",
+                "description": "仓库类型标记，逗号分隔",
                 "name": "flags",
                 "required": false,
                 "enum": [
@@ -4981,7 +5018,7 @@
               "flags_match": {
                 "type": "string",
                 "default": "intersection",
-                "description": "flags 多值匹配模式。Flags match mode when multiple flags provided",
+                "description": "flags 多值匹配模式",
                 "name": "flags_match",
                 "required": false,
                 "enum": [
@@ -4991,7 +5028,7 @@
               },
               "status": {
                 "type": "string",
-                "description": "仓库状态。Repository status",
+                "description": "仓库状态",
                 "name": "status",
                 "required": false,
                 "enum": [
@@ -5270,8 +5307,9 @@
         "method": "get",
         "category": "starring",
         "filename": "list-star-users",
-        "summary": "获取指定仓库的star用户列表。Get the list of users who starred the specified repository.",
+        "summary": "获取指定仓库的star用户列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r",
+        "permission": "repo-basic-info:r",
         "help": {
           "parameter": {
             "path": {
@@ -5396,8 +5434,9 @@
         "method": "get",
         "category": "activities",
         "filename": "get-user-activities-by-date",
-        "summary": "获取个人动态活跃详情汇总。Get user activities by date.",
+        "summary": "获取个人动态活跃详情汇总",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -5937,8 +5976,9 @@
         "method": "get",
         "category": "activities",
         "filename": "get-user-repo-activity-details",
-        "summary": "个人仓库动态详情列表。List of personal repository activity details.",
+        "summary": "个人仓库动态详情列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -5994,8 +6034,9 @@
         "method": "get",
         "category": "activities",
         "filename": "top-contributors",
-        "summary": "获取仓库 top 活跃用户。List the top active users",
+        "summary": "获取仓库 top 活跃用户",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-base-info:r",
+        "permission": "repo-base-info:r",
         "help": {
           "parameter": {
             "path": {
@@ -6164,8 +6205,9 @@
         "method": "get",
         "category": "followers",
         "filename": "get-followers-by-user-id",
-        "summary": "获取指定用户的粉丝列表。Get the followers list of specified user.",
+        "summary": "获取指定用户的粉丝列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -6229,8 +6271,9 @@
         "method": "get",
         "category": "followers",
         "filename": "get-following-by-user-id",
-        "summary": "获取指定用户的关注人列表。Get the list of users that the specified user is following.",
+        "summary": "获取指定用户的关注人列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "path": {
@@ -6296,8 +6339,9 @@
         "method": "post",
         "category": "workspace",
         "filename": "delete-workspace",
-        "summary": "删除我的云原生开发环境。Delete my workspace.",
+        "summary": "删除我的云原生开发环境",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:rw",
+        "permission": "account-engage:rw",
         "help": {
           "parameter": {
             "body": {
@@ -6344,8 +6388,9 @@
         "method": "get",
         "category": "workspace",
         "filename": "list-workspaces",
-        "summary": "获取我的云原生开发环境列表。List my workspaces.",
+        "summary": "获取我的云原生开发环境列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:r",
+        "permission": "account-engage:r",
         "help": {
           "parameter": {
             "query": {
@@ -6357,7 +6402,7 @@
               },
               "end": {
                 "type": "string",
-                "description": "查询结束时间。Query end time. format YYYY-MM-DD HH:mm:ssZZ, e.g. 2024-12-01 00:00:00+0800",
+                "description": "查询结束时间",
                 "name": "end",
                 "required": false
               },
@@ -6381,13 +6426,13 @@
               },
               "start": {
                 "type": "string",
-                "description": "查询开始时间。Query start time. format YYYY-MM-DD HH:mm:ssZZ, e.g. 2024-12-01 00:00:00+0800",
+                "description": "查询开始时间",
                 "name": "start",
                 "required": false
               },
               "status": {
                 "type": "string",
-                "description": "开发环境状态，running: 开发环境已启动，closed：开发环境已关闭。Workspace status: \"running\" for started, \"closed\" for stopped.",
+                "description": "开发环境状态，running: 开发环境已启动，closed：开发环境已关闭",
                 "name": "status",
                 "required": false
               }
@@ -6502,8 +6547,9 @@
         "method": "post",
         "category": "workspace",
         "filename": "workspace-stop",
-        "summary": "停止/关闭我的云原生开发环境。Stop/close my workspace.",
+        "summary": "停止/关闭我的云原生开发环境",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. account-engage:rw",
+        "permission": "account-engage:rw",
         "help": {
           "parameter": {
             "body": {
@@ -6554,8 +6600,9 @@
         "method": "get",
         "category": "workspace",
         "filename": "get-workspace-detail",
-        "summary": "根据流水线sn查询云原生开发访问地址。Query cloud-native development access address by pipeline SN.",
+        "summary": "根据流水线sn查询云原生开发访问地址",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-detail:r",
+        "permission": "repo-cnb-detail:r",
         "help": {
           "parameter": {
             "path": {
@@ -6636,8 +6683,9 @@
         "method": "post",
         "category": "workspace",
         "filename": "start-workspace",
-        "summary": "启动云原生开发环境，已存在环境则直接打开，否则重新创建开发环境。Start cloud-native dev. Opens existing env or creates a new one.",
+        "summary": "启动云原生开发环境，已存在环境则直接打开，否则重新创建开发环境",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:rw",
+        "permission": "repo-cnb-trigger:rw",
         "help": {
           "parameter": {
             "path": {
@@ -6702,8 +6750,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-inherit-members-of-group",
-        "summary": "获取指定组织的继承成员。List inherited members within specified organization",
+        "summary": "获取指定组织的继承成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
+        "permission": "group-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -6718,7 +6767,7 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤成员。Filter by member",
+                "description": "过滤成员",
                 "name": "search",
                 "required": false
               },
@@ -6915,8 +6964,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-members-of-group",
-        "summary": "获取指定组织内的所有直接成员。List all direct members within specified organization.",
+        "summary": "获取指定组织内的所有直接成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
+        "permission": "group-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -6958,7 +7008,7 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤成员。Filter by member.",
+                "description": "过滤成员",
                 "name": "search",
                 "required": false
               }
@@ -7112,8 +7162,9 @@
         "method": "get",
         "category": "members",
         "filename": "get-member-access-level-of-group",
-        "summary": "获取指定组织内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.",
+        "summary": "获取指定组织内, 访问成员在当前层级内的权限信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
+        "permission": "group-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -7128,7 +7179,7 @@
               "include_inherit": {
                 "type": "boolean",
                 "default": true,
-                "description": "是否包含继承的权限。If inherited permissions are included.",
+                "description": "是否包含继承的权限",
                 "name": "include_inherit",
                 "required": false
               }
@@ -7179,8 +7230,9 @@
         "method": "put",
         "category": "members",
         "filename": "update-members-of-group",
-        "summary": "更新指定组织的直接成员权限信息。Update permission information for direct members in specified organization.",
+        "summary": "更新指定组织的直接成员权限信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7229,8 +7281,9 @@
         "method": "post",
         "category": "members",
         "filename": "add-members-of-group",
-        "summary": "添加成员。Add members.",
+        "summary": "添加成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7279,8 +7332,9 @@
         "method": "delete",
         "category": "members",
         "filename": "delete-members-of-group",
-        "summary": "删除指定组织的直接成员。Remove direct members from specified organization.",
+        "summary": "删除指定组织的直接成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:rw",
+        "permission": "group-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7313,8 +7367,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-member-access-level-of-group",
-        "summary": "获取指定组织内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.",
+        "summary": "获取指定组织内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-manage:r",
+        "permission": "group-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -7374,8 +7429,9 @@
         "method": "post",
         "category": "members",
         "filename": "add-members-of-mission",
-        "summary": "添加成员。Add members.",
+        "summary": "添加成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "permission": "mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7424,8 +7480,9 @@
         "method": "post",
         "category": "members",
         "filename": "add-members-of-registry",
-        "summary": "添加成员。Add members.",
+        "summary": "添加成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-manage:rw",
+        "permission": "registry-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -7474,8 +7531,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-inherit-members-of-repo",
-        "summary": "获取指定仓库内的继承成员。List inherited members within specified repository。",
+        "summary": "获取指定仓库内的继承成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -7490,7 +7548,7 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤成员。Filter by member",
+                "description": "过滤成员",
                 "name": "search",
                 "required": false
               },
@@ -7687,8 +7745,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-members-of-repo",
-        "summary": "获取指定仓库内的所有直接成员。List all direct members within specified repository.",
+        "summary": "获取指定仓库内的所有直接成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -7730,7 +7789,7 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤成员。Filter by member.",
+                "description": "过滤成员",
                 "name": "search",
                 "required": false
               }
@@ -7884,8 +7943,9 @@
         "method": "get",
         "category": "members",
         "filename": "get-member-access-level-of-repo",
-        "summary": "获取指定仓库内, 访问成员在当前层级内的权限信息。Get permission information for accessing members at current level.",
+        "summary": "获取指定仓库内, 访问成员在当前层级内的权限信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -7900,7 +7960,7 @@
               "include_inherit": {
                 "type": "boolean",
                 "default": true,
-                "description": "是否包含继承的权限。If inherited permissions are included.",
+                "description": "是否包含继承的权限",
                 "name": "include_inherit",
                 "required": false
               }
@@ -7951,8 +8011,9 @@
         "method": "put",
         "category": "members",
         "filename": "update-members-of-repo",
-        "summary": "更新指定仓库内的直接成员权限信息。Update permission information for direct members in specified repository.",
+        "summary": "更新指定仓库内的直接成员权限信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8001,8 +8062,9 @@
         "method": "post",
         "category": "members",
         "filename": "add-members-of-repo",
-        "summary": "添加成员。Add members.",
+        "summary": "添加成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8051,8 +8113,9 @@
         "method": "delete",
         "category": "members",
         "filename": "delete-members-of-repo",
-        "summary": "删除指定仓库的直接成员。Remove direct members from specified repository.",
+        "summary": "删除指定仓库的直接成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8085,8 +8148,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-member-access-level-of-repo",
-        "summary": "获取指定仓库内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息。Get specified member's permissions with organizational hierarchy.",
+        "summary": "获取指定仓库内指定成员的权限信息, 结果按组织层级来展示, 包含上层组织的权限继承信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -8146,8 +8210,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-all-members",
-        "summary": "获取指定仓库内的有效成员列表，包含继承成员。List active members in specified repository including inherited members.",
+        "summary": "获取指定仓库内的有效成员列表，包含继承成员",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -8189,14 +8254,14 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤成员。Filter by member",
+                "description": "过滤成员",
                 "name": "search",
                 "required": false
               },
               "names": {
                 "type": "string",
                 "default": "",
-                "description": "精准匹配用户名,多个用户名用逗号间隔。Exact username matching, multiple usernames separated by commas.",
+                "description": "精准匹配用户名,多个用户名用逗号间隔",
                 "name": "names",
                 "required": false
               },
@@ -8369,8 +8434,9 @@
         "method": "get",
         "category": "members",
         "filename": "list-outside-collaborators",
-        "summary": "获取指定仓库内的外部贡献者。List external contributors in specified repository.",
+        "summary": "获取指定仓库内的外部贡献者",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -8411,7 +8477,7 @@
               "search": {
                 "type": "string",
                 "default": "",
-                "description": "过滤成员。Filter by member.",
+                "description": "过滤成员",
                 "name": "search",
                 "required": false
               }
@@ -8508,8 +8574,9 @@
         "method": "put",
         "category": "members",
         "filename": "update-outside-collaborators",
-        "summary": "更新指定仓库的外部贡献者权限信息。 Update permission information for external contributors in specified repository.",
+        "summary": "更新指定仓库的外部贡献者权限信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8555,8 +8622,9 @@
         "method": "delete",
         "category": "members",
         "filename": "delete-outside-collaborators",
-        "summary": "删除指定仓库的外部贡献者。Removes external contributors from specified repository.",
+        "summary": "删除指定仓库的外部贡献者",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8591,8 +8659,9 @@
         "method": "delete",
         "category": "missions",
         "filename": "delete-mission",
-        "summary": "删除指定任务集。Delete the specified mission.",
+        "summary": "删除指定任务集",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-delete:rw",
+        "permission": "mission-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8620,8 +8689,9 @@
         "method": "get",
         "category": "missions",
         "filename": "get-mission-view-config",
-        "summary": "查询任务集视图配置信息。Get mission view config.",
+        "summary": "查询任务集视图配置信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:r",
+        "permission": "mission-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -8794,8 +8864,9 @@
         "method": "post",
         "category": "missions",
         "filename": "post-mission-view-config",
-        "summary": "设置任务集视图配置信息。Set mission view config.",
+        "summary": "设置任务集视图配置信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "permission": "mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -8968,8 +9039,9 @@
         "method": "get",
         "category": "missions",
         "filename": "get-mission-view-list",
-        "summary": "获取任务集视图列表。Get view list of a mission.",
+        "summary": "获取任务集视图列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:r",
+        "permission": "mission-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -9015,8 +9087,9 @@
         "method": "put",
         "category": "missions",
         "filename": "put-mission-view-list",
-        "summary": "添加、修改任务集视图。Update a mission view or add a new one.",
+        "summary": "添加、修改任务集视图",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "permission": "mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -9067,8 +9140,9 @@
         "method": "post",
         "category": "missions",
         "filename": "post-mission-view-list",
-        "summary": "排序任务集视图。Sort mission view list.",
+        "summary": "排序任务集视图",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "permission": "mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -9112,8 +9186,9 @@
         "method": "post",
         "category": "missions",
         "filename": "set-mission-visibility",
-        "summary": "改变任务集可见性。Update the visibility of a mission.",
+        "summary": "改变任务集可见性",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
+        "permission": "mission-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -9152,8 +9227,9 @@
         "method": "get",
         "category": "missions",
         "filename": "get-group-sub-missions",
-        "summary": "查询组织下面用户有权限查看到的任务集。Query all missions that the user has permission to see under the specific organization.",
+        "summary": "查询组织下面用户有权限查看到的任务集",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "permission": "group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -9294,8 +9370,9 @@
         "method": "post",
         "category": "missions",
         "filename": "create-mission",
-        "summary": "创建任务集。Create a mission.",
+        "summary": "创建任务集",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:rw",
+        "permission": "group-resource:rw",
         "help": {
           "parameter": {
             "path": {
@@ -9354,14 +9431,15 @@
         "method": "delete",
         "category": "registries",
         "filename": "delete-registry",
-        "summary": "删除制品库。Delete the registry.",
+        "summary": "删除制品库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-delete:rw",
+        "permission": "registry-delete:rw",
         "help": {
           "parameter": {
             "path": {
               "registry": {
                 "type": "string",
-                "description": "制品库路径。Registry path.",
+                "description": "制品库路径",
                 "name": "registry",
                 "required": true
               }
@@ -9383,14 +9461,15 @@
         "method": "post",
         "category": "registries",
         "filename": "set-registry-visibility",
-        "summary": "改变制品仓库可见性。Update visibility of registry.",
+        "summary": "改变制品仓库可见性",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-manage:rw",
+        "permission": "registry-manage:rw",
         "help": {
           "parameter": {
             "path": {
               "registry": {
                 "type": "string",
-                "description": "制品库路径。Registry path.",
+                "description": "制品库路径",
                 "name": "registry",
                 "required": true
               }
@@ -9398,7 +9477,7 @@
             "query": {
               "visibility": {
                 "type": "string",
-                "description": "可见性。Visibility",
+                "description": "可见性",
                 "name": "visibility",
                 "required": true,
                 "enum": [
@@ -9423,14 +9502,15 @@
         "method": "get",
         "category": "registries",
         "filename": "list-packages",
-        "summary": "查询制品列表。 List all packages.",
+        "summary": "查询制品列表",
         "description": "制品首页* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "permission": "registry-package:r",
         "help": {
           "parameter": {
             "path": {
               "slug": {
                 "type": "string",
-                "description": "资源路径。Slug.",
+                "description": "资源路径",
                 "name": "slug",
                 "required": true
               }
@@ -9438,7 +9518,7 @@
             "query": {
               "type": {
                 "type": "string",
-                "description": "制品类型。Type.",
+                "description": "制品类型",
                 "name": "type",
                 "required": true,
                 "enum": [
@@ -9459,20 +9539,20 @@
               "page": {
                 "type": "number",
                 "default": 1,
-                "description": "页码。Pagination page number.",
+                "description": "页码",
                 "name": "page",
                 "required": false
               },
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "页数。Pagination page size.",
+                "description": "页数",
                 "name": "page_size",
                 "required": false
               },
               "ordering": {
                 "type": "string",
-                "description": "顺序类型。Ordering type.",
+                "description": "顺序类型",
                 "name": "ordering",
                 "required": false,
                 "enum": [
@@ -9484,7 +9564,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "关键字。Key word to search package name.",
+                "description": "关键字",
                 "name": "name",
                 "required": false
               }
@@ -9618,20 +9698,21 @@
         "method": "get",
         "category": "registries",
         "filename": "get-package",
-        "summary": "获取指定制品的详细信息。 Get the package detail.",
+        "summary": "获取指定制品的详细信息",
         "description": "制品详情页* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "permission": "registry-package:r",
         "help": {
           "parameter": {
             "path": {
               "slug": {
                 "type": "string",
-                "description": "资源路径。Slug.",
+                "description": "资源路径",
                 "name": "slug",
                 "required": true
               },
               "type": {
                 "type": "string",
-                "description": "制品类型。Type",
+                "description": "制品类型",
                 "name": "type",
                 "required": true,
                 "enum": [
@@ -9650,7 +9731,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "制品名称。Name",
+                "description": "制品名称",
                 "name": "name",
                 "required": true
               }
@@ -11065,20 +11146,21 @@
         "method": "delete",
         "category": "registries",
         "filename": "delete-package",
-        "summary": "删除制品。 Delete the specific package.",
+        "summary": "删除制品",
         "description": "制品详情页-删除制品* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package-delete:rw",
+        "permission": "registry-package-delete:rw",
         "help": {
           "parameter": {
             "path": {
               "slug": {
                 "type": "string",
-                "description": "资源路径。 Slug.",
+                "description": "资源路径",
                 "name": "slug",
                 "required": true
               },
               "type": {
                 "type": "string",
-                "description": "制品类型。Type.",
+                "description": "制品类型",
                 "name": "type",
                 "required": true,
                 "enum": [
@@ -11097,7 +11179,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "制品名称。Package name.",
+                "description": "制品名称",
                 "name": "name",
                 "required": true
               }
@@ -11118,8 +11200,9 @@
         "method": "get",
         "category": "registries",
         "filename": "get-package-tag-detail",
-        "summary": "获取制品标签详情。 Get the specific tag under specific package.",
+        "summary": "获取制品标签详情",
         "description": "制品详情页-版本详情* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "permission": "registry-package:r",
         "help": {
           "parameter": {
             "path": {
@@ -12706,8 +12789,9 @@
         "method": "delete",
         "category": "registries",
         "filename": "delete-package-tag",
-        "summary": "删除制品标签。 Delete the specific tag under specific package",
+        "summary": "删除制品标签",
         "description": "制品详情页-版本详情-删除标签* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package-delete:rw",
+        "permission": "registry-package-delete:rw",
         "help": {
           "parameter": {
             "path": {
@@ -12765,20 +12849,21 @@
         "method": "get",
         "category": "registries",
         "filename": "list-package-tags",
-        "summary": "查询制品标签列表。 List all tags under specific package.",
+        "summary": "查询制品标签列表",
         "description": "制品详情页-版本列表* 访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-package:r",
+        "permission": "registry-package:r",
         "help": {
           "parameter": {
             "path": {
               "slug": {
                 "type": "string",
-                "description": "资源路径。Slug.",
+                "description": "资源路径",
                 "name": "slug",
                 "required": true
               },
               "type": {
                 "type": "string",
-                "description": "制品类型。Type.",
+                "description": "制品类型",
                 "name": "type",
                 "required": true,
                 "enum": [
@@ -12797,7 +12882,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "制品名称。Package name.",
+                "description": "制品名称",
                 "name": "name",
                 "required": true
               }
@@ -12806,20 +12891,20 @@
               "page": {
                 "type": "number",
                 "default": 1,
-                "description": "页码。Pagination page number.",
+                "description": "页码",
                 "name": "page",
                 "required": false
               },
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "页数。Pagination page size.",
+                "description": "页数",
                 "name": "page_size",
                 "required": false
               },
               "ordering": {
                 "type": "string",
-                "description": "顺序。Ordering type.",
+                "description": "顺序",
                 "name": "ordering",
                 "required": false,
                 "enum": [
@@ -12829,7 +12914,7 @@
               },
               "tag_name": {
                 "type": "string",
-                "description": "关键字。Key word to search tag name.",
+                "description": "关键字",
                 "name": "tag_name",
                 "required": false
               }
@@ -13695,8 +13780,9 @@
         "method": "get",
         "category": "registries",
         "filename": "get-group-sub-registries",
-        "summary": "查询组织下面用户有权限查看到的制品仓库。Query all registries that the user has permission to see under specific organization.",
+        "summary": "查询组织下面用户有权限查看到的制品仓库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "permission": "group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -13933,8 +14019,9 @@
         "method": "post",
         "category": "ai",
         "filename": "ai-chat-completions",
-        "summary": "AI 对话。调用者需有代码写权限（CNB_TOKEN 仅需读权限，部署令牌不检查读写权限）。AI chat completions. Requires caller to have repo write permission.",
+        "summary": "AI 对话。调用者需有代码写权限（CNB_TOKEN 仅需读权限，部署令牌不检查读写权限）",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -14043,8 +14130,9 @@
         "method": "post",
         "category": "ai",
         "filename": "ai-auto-pr",
-        "summary": "根据传入的需求内容和需求标题借助 AI 自动编码并提 PR。Automatically code and create a PR with AI based on the input requirement content and title.",
+        "summary": "根据传入的需求内容和需求标题借助 AI 自动编码并提 PR",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -14119,6 +14207,7 @@
         "filename": "delete-asset",
         "summary": "通过 asset 记录 id 删除一个 asset",
         "description": "通过 asset 记录 id 删除一个 asset，release和commit附件不能通过该接口删除* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -14174,8 +14263,9 @@
         "method": "get",
         "category": "assets",
         "filename": "get-files",
-        "summary": "获取 issue 文件或合并请求文件的请求，返回文件二进制内容。Request to retrieve file of issues and pull requests, returns binary content.",
+        "summary": "获取 issue 文件或合并请求文件的请求，返回文件二进制内容",
         "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -14208,8 +14298,9 @@
         "method": "get",
         "category": "assets",
         "filename": "get-imgs",
-        "summary": "获取 issue 图片或合并请求图片的请求，返回图片二进制内容。Request to retrieve image of issues and pull requests, returns binary content.",
+        "summary": "获取 issue 图片或合并请求图片的请求，返回图片二进制内容",
         "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -14244,6 +14335,7 @@
         "filename": "list-assets",
         "summary": "仓库的 asset 记录列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -14316,8 +14408,9 @@
         "method": "get",
         "category": "badge",
         "filename": "get-badge",
-        "summary": "获取徽章 svg 或 JSON 数据。Get badge svg or JSON data.",
+        "summary": "获取徽章 svg 或 JSON 数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-commit-status:r",
+        "permission": "repo-commit-status:r",
         "help": {
           "parameter": {
             "path": {
@@ -14395,8 +14488,9 @@
         "method": "get",
         "category": "badge",
         "filename": "list-badge",
-        "summary": "获取徽章列表数据。List badge data",
+        "summary": "获取徽章列表数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-commit-status:r",
+        "permission": "repo-commit-status:r",
         "help": {
           "parameter": {
             "path": {
@@ -14480,8 +14574,9 @@
         "method": "post",
         "category": "badge",
         "filename": "upload-badge",
-        "summary": "上传徽章数据。Upload badge data",
+        "summary": "上传徽章数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-commit-status:rw",
+        "permission": "repo-commit-status:rw",
         "help": {
           "parameter": {
             "path": {
@@ -14554,8 +14649,9 @@
         "method": "post",
         "category": "build",
         "filename": "build-crontab-sync",
-        "summary": "同步仓库分支下的定时任务。 Synchronize the content under the repository branch.",
+        "summary": "同步仓库分支下的定时任务",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:rw",
+        "permission": "repo-cnb-trigger:rw",
         "help": {
           "parameter": {
             "path": {
@@ -14598,8 +14694,9 @@
         "method": "get",
         "category": "build",
         "filename": "get-build-logs",
-        "summary": "查询流水线构建列表。List pipeline builds.",
+        "summary": "查询流水线构建列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:r",
+        "permission": "repo-cnb-trigger:r",
         "help": {
           "parameter": {
             "path": {
@@ -14810,8 +14907,9 @@
         "method": "get",
         "category": "build",
         "filename": "get-build-stage",
-        "summary": "查询流水线Stage详情。Get pipeline build stage detail.",
+        "summary": "查询流水线Stage详情",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:r",
+        "permission": "repo-cnb-trigger:r",
         "help": {
           "parameter": {
             "path": {
@@ -14893,8 +14991,9 @@
         "method": "delete",
         "category": "build",
         "filename": "build-logs-delete",
-        "summary": "删除流水线日志内容。Delete pipeline logs content.",
+        "summary": "删除流水线日志内容",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:rw",
+        "permission": "repo-cnb-trigger:rw",
         "help": {
           "parameter": {
             "path": {
@@ -14937,8 +15036,9 @@
         "method": "get",
         "category": "build",
         "filename": "build-runner-download-log",
-        "summary": "流水线runner日志下载。Pipeline runner log download.",
+        "summary": "流水线runner日志下载",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:r",
+        "permission": "repo-cnb-trigger:r",
         "help": {
           "parameter": {
             "path": {
@@ -15011,8 +15111,9 @@
         "method": "post",
         "category": "build",
         "filename": "start-build",
-        "summary": "开始一个构建。Start a build.",
+        "summary": "开始一个构建",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:rw",
+        "permission": "repo-cnb-trigger:rw",
         "help": {
           "parameter": {
             "path": {
@@ -15101,8 +15202,9 @@
         "method": "get",
         "category": "build",
         "filename": "get-build-status",
-        "summary": "查询流水线构建状态。Get pipeline build status.",
+        "summary": "查询流水线构建状态",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:r",
+        "permission": "repo-cnb-trigger:r",
         "help": {
           "parameter": {
             "path": {
@@ -15207,8 +15309,9 @@
         "method": "post",
         "category": "build",
         "filename": "stop-build",
-        "summary": "停止一个构建。 Stop a build.",
+        "summary": "停止一个构建",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-cnb-trigger:rw",
+        "permission": "repo-cnb-trigger:rw",
         "help": {
           "parameter": {
             "path": {
@@ -15261,8 +15364,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-commit-assets",
-        "summary": "发起一个获取 commits 附件的请求， 302到有一定效期的下载地址。Get a request to fetch a commit assets and returns 302 redirect to the assets URL with specific valid time.",
+        "summary": "发起一个获取 commits 附件的请求， 302到有一定效期的下载地址",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -15310,8 +15414,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-archive-commit-changed-files",
-        "summary": "打包下载 commit 变更文件。Download archive of changed files for a commit.",
+        "summary": "打包下载 commit 变更文件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -15384,8 +15489,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-archive-compare-changed-files",
-        "summary": "打包下载两次 ref 之间的变更文件。Download archive of changed files for a compare.",
+        "summary": "打包下载两次 ref 之间的变更文件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -15460,6 +15566,7 @@
         "filename": "get-archive",
         "summary": "下载仓库内容",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -15532,8 +15639,9 @@
         "method": "post",
         "category": "git",
         "filename": "create-blob",
-        "summary": "创建一个 blob。Create a blob.",
+        "summary": "创建一个 blob",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -15633,6 +15741,7 @@
         "filename": "create-branch-lock",
         "summary": "锁定分支",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -15713,6 +15822,7 @@
         "filename": "delete-branch-lock",
         "summary": "解除锁定分支",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -15791,8 +15901,9 @@
         "method": "get",
         "category": "git",
         "filename": "list-branches",
-        "summary": "查询分支列表。List branches.",
+        "summary": "查询分支列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -15908,8 +16019,9 @@
         "method": "post",
         "category": "git",
         "filename": "create-branch",
-        "summary": "创建新分支。Create a new branch based on a start point.",
+        "summary": "创建新分支",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16000,8 +16112,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-branch",
-        "summary": "查询指定分支。Get a branch.",
+        "summary": "查询指定分支",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -16262,8 +16375,9 @@
         "method": "delete",
         "category": "git",
         "filename": "delete-branch",
-        "summary": "删除指定分支。Delete the specified branch.",
+        "summary": "删除指定分支",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16342,8 +16456,9 @@
         "method": "post",
         "category": "git",
         "filename": "get-commit-annotations-in-batch",
-        "summary": "查询指定 commit 的元数据。Get commit annotations in batch.",
+        "summary": "查询指定 commit 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -16475,8 +16590,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-commit-annotations",
-        "summary": "查询指定 commit 的元数据。Get commit annotations.",
+        "summary": "查询指定 commit 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -16578,8 +16694,9 @@
         "method": "put",
         "category": "git",
         "filename": "put-commit-annotations",
-        "summary": "设定指定 commit 的元数据。Put commit annotations.",
+        "summary": "设定指定 commit 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16684,8 +16801,9 @@
         "method": "delete",
         "category": "git",
         "filename": "delete-commit-annotation",
-        "summary": "删除指定 commit 的元数据。Delete commit annotation.",
+        "summary": "删除指定 commit 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -16770,8 +16888,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-commit-assets-by-sha",
-        "summary": "查询指定 commit 的附件。List commit assets.",
+        "summary": "查询指定 commit 的附件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -16925,8 +17044,9 @@
         "method": "post",
         "category": "git",
         "filename": "post-commit-asset-upload-confirmation",
-        "summary": "确认 commit 附件上传完成。Confirm commit asset upload.",
+        "summary": "确认 commit 附件上传完成",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -17025,8 +17145,9 @@
         "method": "post",
         "category": "git",
         "filename": "post-commit-asset-upload-url",
-        "summary": "新增一个 commit 附件。Create a commit asset.",
+        "summary": "新增一个 commit 附件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -17141,8 +17262,9 @@
         "method": "delete",
         "category": "git",
         "filename": "delete-commit-asset",
-        "summary": "删除指定 commit 的附件。Delete commit asset.",
+        "summary": "删除指定 commit 的附件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -17227,8 +17349,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-commit-statuses",
-        "summary": "查询指定 commit 的提交状态。List commit check statuses.",
+        "summary": "查询指定 commit 的提交状态",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -17336,8 +17459,9 @@
         "method": "get",
         "category": "git",
         "filename": "list-commits",
-        "summary": "查询 commit 列表。List commits.",
+        "summary": "查询 commit 列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -17623,8 +17747,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-commit",
-        "summary": "查询指定 commit。Get a commit.",
+        "summary": "查询指定 commit",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -17867,8 +17992,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-compare-commits",
-        "summary": "比较两个提交、分支或标签之间差异的接口。Compare two commits, branches, or tags.",
+        "summary": "比较两个提交、分支或标签之间差异的接口",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -18671,8 +18797,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-content-without-path",
-        "summary": "查询仓库文件和目录内容。List repository files and directories.",
+        "summary": "查询仓库文件和目录内容",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -18819,8 +18946,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-content",
-        "summary": "查询仓库文件列表或文件。List repository files or file.",
+        "summary": "查询仓库文件列表或文件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -18973,8 +19101,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-head",
-        "summary": "获取仓库默认分支。Get the default branch of the repository.",
+        "summary": "获取仓库默认分支",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -19059,6 +19188,7 @@
         "filename": "get-raw",
         "summary": "获得仓库指定文件内容",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -19079,7 +19209,7 @@
               "max_in_byte": {
                 "type": "number",
                 "default": 0,
-                "description": "获得文件内容大小限制（字节），0表示使用gitConfig.RawFileLimitInByte配置值。",
+                "description": "获得文件内容大小限制（字节），0表示使用gitConfig",
                 "name": "max_in_byte",
                 "required": false
               }
@@ -19147,8 +19277,9 @@
         "method": "delete",
         "category": "git",
         "filename": "delete-tag-annotation",
-        "summary": "删除指定 tag 的元数据。Delete the metadata of the specified tag.",
+        "summary": "删除指定 tag 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "permission": "repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -19227,8 +19358,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-tag-annotations",
-        "summary": "查询指定 tag 的元数据。Query the metadata of the specified tag.",
+        "summary": "查询指定 tag 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -19330,8 +19462,9 @@
         "method": "put",
         "category": "git",
         "filename": "put-tag-annotations",
-        "summary": "设定指定 tag 的元数据。Set the metadata of the specified tag.",
+        "summary": "设定指定 tag 的元数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "permission": "repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -19436,8 +19569,9 @@
         "method": "get",
         "category": "git",
         "filename": "list-tags",
-        "summary": "查询 tag 列表。List tags.",
+        "summary": "查询 tag 列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -19737,8 +19871,9 @@
         "method": "post",
         "category": "git",
         "filename": "create-tag",
-        "summary": "创建一个 tag。Create a tag.",
+        "summary": "创建一个 tag",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -20041,8 +20176,9 @@
         "method": "get",
         "category": "git",
         "filename": "get-tag",
-        "summary": "查询指定 tag。Get a tag.",
+        "summary": "查询指定 tag",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -20329,8 +20465,9 @@
         "method": "delete",
         "category": "git",
         "filename": "delete-tag",
-        "summary": "删除指定 tag。Delete the specified tag.",
+        "summary": "删除指定 tag",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "permission": "repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -20411,6 +20548,7 @@
         "filename": "get-presigned-lfs-download-link",
         "summary": "获取 git lfs 文件下载链接",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -20495,6 +20633,7 @@
         "filename": "delete-repo-files",
         "summary": "删除 UploadFiles 上传的附件",
         "description": "删除 UploadFiles 上传的附件* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -20529,6 +20668,7 @@
         "filename": "delete-repo-imgs",
         "summary": "删除 UploadImgs 上传的图片",
         "description": "删除 UploadImgs 上传的图片* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -20561,8 +20701,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls-by-numbers",
-        "summary": "根据 number 列表查询合并请求列表。List pull requests by numbers.",
+        "summary": "根据 number 列表查询合并请求列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -20922,8 +21063,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pulls",
-        "summary": "查询合并请求列表。List pull requests.",
+        "summary": "查询合并请求列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -21333,8 +21475,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "post-pull",
-        "summary": "新增一个合并请求。Create a pull request.",
+        "summary": "新增一个合并请求",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -21665,8 +21808,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "get-pull",
-        "summary": "查询指定合并请求。Get a pull request.",
+        "summary": "查询指定合并请求",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -21973,8 +22117,9 @@
         "method": "patch",
         "category": "pulls",
         "filename": "patch-pull",
-        "summary": "更新一个合并请求。Update a pull request.",
+        "summary": "更新一个合并请求",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -22303,8 +22448,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-assignees",
-        "summary": "查询指定合并请求的处理人。List repository pull request assignees.",
+        "summary": "查询指定合并请求的处理人",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -22412,8 +22558,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "post-pull-assignees",
-        "summary": "添加处理人到指定的合并请求。 Adds up to assignees to a pull request. Users already assigned to an issue are not replaced.",
+        "summary": "添加处理人到指定的合并请求",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -22739,6 +22886,7 @@
         "filename": "delete-pull-assignees",
         "summary": "删除合并请求中的处理人 Removes one or more assignees from a pull request.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -23062,8 +23210,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "can-user-be-assigned-to-pull",
-        "summary": "检查用户是否可以被添加到合并请求的处理人中。 Checks if a user can be assigned to a pull request.",
+        "summary": "检查用户是否可以被添加到合并请求的处理人中",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -23148,8 +23297,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-comments",
-        "summary": "查询合并请求评论列表。List pull comments requests.",
+        "summary": "查询合并请求评论列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -23347,8 +23497,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "post-pull-comment",
-        "summary": "新增一个合并请求评论。Create a pull comment.",
+        "summary": "新增一个合并请求评论",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -23541,8 +23692,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "get-pull-comment",
-        "summary": "获取一个合并请求评论。Get a pull comment.",
+        "summary": "获取一个合并请求评论",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -23727,8 +23879,9 @@
         "method": "patch",
         "category": "pulls",
         "filename": "patch-pull-comment",
-        "summary": "更新一个合并请求评论。Update a pull comment.",
+        "summary": "更新一个合并请求评论",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -23929,6 +24082,7 @@
         "filename": "list-pull-commit-statuses",
         "summary": "查询 Pull Request 的状态检查",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -24049,8 +24203,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-commits",
-        "summary": "查询指定合并请求的提交列表。Lists the commits in a specified pull request.",
+        "summary": "查询指定合并请求的提交列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -24312,8 +24467,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-files",
-        "summary": "查询指定合并请求的文件列表。Lists the files in a specified pull request.",
+        "summary": "查询指定合并请求的文件列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -24433,8 +24589,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-labels",
-        "summary": "查询指定合并请求的标签列表。List labels for a pull.",
+        "summary": "查询指定合并请求的标签列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
         "help": {
           "parameter": {
             "path": {
@@ -24550,8 +24707,9 @@
         "method": "put",
         "category": "pulls",
         "filename": "put-pull-labels",
-        "summary": "设置合并请求标签。Set the new labels for a pull.",
+        "summary": "设置合并请求标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -24665,8 +24823,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "post-pull-labels",
-        "summary": "新增合并请求标签。Add labels to a pull.",
+        "summary": "新增合并请求标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -24780,8 +24939,9 @@
         "method": "delete",
         "category": "pulls",
         "filename": "delete-pull-labels",
-        "summary": "清空合并请求标签。Remove all labels from a pull.",
+        "summary": "清空合并请求标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -24860,8 +25020,9 @@
         "method": "delete",
         "category": "pulls",
         "filename": "delete-pull-label",
-        "summary": "删除合并请求标签。Remove a label from a pull.",
+        "summary": "删除合并请求标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -24964,8 +25125,9 @@
         "method": "put",
         "category": "pulls",
         "filename": "merge-pull",
-        "summary": "合并一个合并请求。Merge a pull request.",
+        "summary": "合并一个合并请求",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25080,8 +25242,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-reviews",
-        "summary": "查询特定合并请求的评审列表。List pull reviews.",
+        "summary": "查询特定合并请求的评审列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -25254,8 +25417,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "post-pull-review",
-        "summary": "新增一次合并请求评审。Create a pull review.",
+        "summary": "新增一次合并请求评审",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25411,8 +25575,9 @@
         "method": "get",
         "category": "pulls",
         "filename": "list-pull-review-comments",
-        "summary": "查询指定合并请求评审评论列表。List pull review comments.",
+        "summary": "查询指定合并请求评审评论列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -25686,6 +25851,7 @@
         "filename": "post-pull-request-review-reply",
         "summary": "回复一个 review 评审",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -25956,8 +26122,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "upload-files",
-        "summary": "发起一个上传 files 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload files,returns upload URL.Use PUT to initiate a stream upload.",
+        "summary": "发起一个上传 files 的请求，返回上传文件的url，请使用 put 发起流式上传",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "permission": "repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -26065,8 +26232,9 @@
         "method": "post",
         "category": "pulls",
         "filename": "upload-imgs",
-        "summary": "发起一个上传 imgs 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload images,returns upload URL.Use PUT to initiate a stream upload.",
+        "summary": "发起一个上传 imgs 的请求，返回上传文件的url，请使用 put 发起流式上传",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:rw",
+        "permission": "repo-contents:rw",
         "help": {
           "parameter": {
             "path": {
@@ -26176,8 +26344,9 @@
         "method": "get",
         "category": "issues",
         "filename": "list-issues",
-        "summary": "查询仓库的 Issues。List issues.",
+        "summary": "查询仓库的 Issues",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -26478,8 +26647,9 @@
         "method": "post",
         "category": "issues",
         "filename": "create-issue",
-        "summary": "创建一个 Issue。Create an issue.",
+        "summary": "创建一个 Issue",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -26800,8 +26970,9 @@
         "method": "get",
         "category": "issues",
         "filename": "get-issue",
-        "summary": "查询指定的 Issues。Get an issue.",
+        "summary": "查询指定的 Issues",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -27080,8 +27251,9 @@
         "method": "patch",
         "category": "issues",
         "filename": "update-issue",
-        "summary": "更新一个 Issue。Update an issue.",
+        "summary": "更新一个 Issue",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -27400,6 +27572,7 @@
         "filename": "list-issue-activities",
         "summary": "查询指定 Issue 的 Timeline Activity",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -27554,6 +27727,7 @@
         "filename": "list-issue-activities-latest",
         "summary": "查询某一动态之后的 Issue Activity",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -27696,8 +27870,9 @@
         "method": "get",
         "category": "issues",
         "filename": "list-issue-assignees",
-        "summary": "查询指定 issue 的处理人。 List repository issue assignees.",
+        "summary": "查询指定 issue 的处理人",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -27805,8 +27980,9 @@
         "method": "post",
         "category": "issues",
         "filename": "post-issue-assignees",
-        "summary": "添加处理人到指定的 issue。  Adds up to assignees to a issue, Users already assigned to an issue are not replaced.",
+        "summary": "添加处理人到指定的 issue",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -28102,8 +28278,9 @@
         "method": "delete",
         "category": "issues",
         "filename": "delete-issue-assignees",
-        "summary": "删除 issue 中的处理人。 Removes one or more assignees from an issue.",
+        "summary": "删除 issue 中的处理人",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -28399,8 +28576,9 @@
         "method": "patch",
         "category": "issues",
         "filename": "patch-issue-assignees",
-        "summary": "更新 issue 中的处理人。 Updates the assignees of an issue.",
+        "summary": "更新 issue 中的处理人",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -28696,8 +28874,9 @@
         "method": "get",
         "category": "issues",
         "filename": "can-user-be-assigned-to-issue",
-        "summary": "检查用户是否可以被添加到 issue 的处理人中。 Checks if a user can be assigned to an issue.",
+        "summary": "检查用户是否可以被添加到 issue 的处理人中",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -28782,8 +28961,9 @@
         "method": "get",
         "category": "issues",
         "filename": "list-issue-comments",
-        "summary": "查询仓库的 issue 评论列表。List repository issue comments.",
+        "summary": "查询仓库的 issue 评论列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -28988,8 +29168,9 @@
         "method": "post",
         "category": "issues",
         "filename": "post-issue-comment",
-        "summary": "创建一个 issue 评论。Create an issue comment.",
+        "summary": "创建一个 issue 评论",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -29185,8 +29366,9 @@
         "method": "get",
         "category": "issues",
         "filename": "get-issue-comment",
-        "summary": "获取指定 issue 评论。Get an issue comment.",
+        "summary": "获取指定 issue 评论",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -29371,8 +29553,9 @@
         "method": "patch",
         "category": "issues",
         "filename": "patch-issue-comment",
-        "summary": "修改一个 issue 评论。Update an issue comment.",
+        "summary": "修改一个 issue 评论",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -29571,8 +29754,9 @@
         "method": "get",
         "category": "issues",
         "filename": "list-issue-labels",
-        "summary": "查询 issue 的标签列表。List labels for an issue.",
+        "summary": "查询 issue 的标签列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
         "help": {
           "parameter": {
             "path": {
@@ -29688,8 +29872,9 @@
         "method": "put",
         "category": "issues",
         "filename": "put-issue-labels",
-        "summary": "设置 issue 标签。 Set the new labels for an issue.",
+        "summary": "设置 issue 标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -29803,8 +29988,9 @@
         "method": "post",
         "category": "issues",
         "filename": "post-issue-labels",
-        "summary": "新增 issue 标签。Add labels to an issue.",
+        "summary": "新增 issue 标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -29918,8 +30104,9 @@
         "method": "delete",
         "category": "issues",
         "filename": "delete-issue-labels",
-        "summary": "清空 issue 标签。Remove all labels from an issue.",
+        "summary": "清空 issue 标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -29998,8 +30185,9 @@
         "method": "delete",
         "category": "issues",
         "filename": "delete-issue-label",
-        "summary": "删除 issue 标签。Remove a label from an issue.",
+        "summary": "删除 issue 标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -30104,6 +30292,7 @@
         "filename": "update-issue-properties",
         "summary": "批量更新Issue自定义属性值",
         "description": "为指定Issue批量更新多个自定义属性的值，要求属性 key 必须已存在，允许部分失败* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
         "help": {
           "parameter": {
             "path": {
@@ -30252,6 +30441,7 @@
         "filename": "get-knowledge-base-info",
         "summary": "获取知识库信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -30369,6 +30559,7 @@
         "filename": "delete-knowledge-base",
         "summary": "删除知识库",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -30409,6 +30600,7 @@
         "filename": "query-knowledge-base",
         "summary": "查询知识库，使用文档：https://docs.cnb.cool/zh/ai/knowledge-base.html",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -30520,6 +30712,7 @@
         "filename": "get-models",
         "summary": "获取当前支持的 Embedding 模型列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -30571,8 +30764,9 @@
         "method": "get",
         "category": "repo-labels",
         "filename": "list-labels",
-        "summary": "查询仓库的标签列表。List repository labels.",
+        "summary": "查询仓库的标签列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:r",
+        "permission": "repo-notes:r",
         "help": {
           "parameter": {
             "path": {
@@ -30688,8 +30882,9 @@
         "method": "post",
         "category": "repo-labels",
         "filename": "post-label",
-        "summary": "创建一个 标签。Create a label.",
+        "summary": "创建一个 标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -30800,8 +30995,9 @@
         "method": "delete",
         "category": "repo-labels",
         "filename": "delete-label",
-        "summary": "删除指定的仓库标签。Delete the specified repository label.",
+        "summary": "删除指定的仓库标签",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -30880,8 +31076,9 @@
         "method": "patch",
         "category": "repo-labels",
         "filename": "patch-label",
-        "summary": "更新标签信息。Update label information.",
+        "summary": "更新标签信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
         "help": {
           "parameter": {
             "path": {
@@ -31000,8 +31197,9 @@
         "method": "get",
         "category": "releases",
         "filename": "list-releases",
-        "summary": "查询 release 列表。List releases.",
+        "summary": "查询 release 列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -31255,8 +31453,9 @@
         "method": "post",
         "category": "releases",
         "filename": "post-release",
-        "summary": "新增一个 release。Create a release.",
+        "summary": "新增一个 release",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -31529,8 +31728,9 @@
         "method": "get",
         "category": "releases",
         "filename": "get-releases-asset",
-        "summary": "发起一个获取 release 附件的请求， 302到有一定效期的下载地址。Get a request to fetch a release assets and returns 302 redirect to the assets URL with specific valid time.",
+        "summary": "发起一个获取 release 附件的请求， 302到有一定效期的下载地址",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "permission": "repo-contents:r",
         "help": {
           "parameter": {
             "path": {
@@ -31578,8 +31778,9 @@
         "method": "get",
         "category": "releases",
         "filename": "get-latest-release",
-        "summary": "查询最新的 release。Query the latest release.",
+        "summary": "查询最新的 release",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -31814,8 +32015,9 @@
         "method": "get",
         "category": "releases",
         "filename": "get-release-by-tag",
-        "summary": "通过 tag 查询指定 release,包含附件信息。Get a release by tag, include assets information.",
+        "summary": "通过 tag 查询指定 release,包含附件信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -32056,8 +32258,9 @@
         "method": "get",
         "category": "releases",
         "filename": "get-release-by-id",
-        "summary": "根据 id\t查询指定 release, 包含附件信息。Get a release by id, include assets information.",
+        "summary": "根据 id\t查询指定 release, 包含附件信息",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -32298,8 +32501,9 @@
         "method": "delete",
         "category": "releases",
         "filename": "delete-release",
-        "summary": "删除指定的 release。Delete a release.",
+        "summary": "删除指定的 release",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -32378,8 +32582,9 @@
         "method": "patch",
         "category": "releases",
         "filename": "patch-release",
-        "summary": "更新 release。Update a release.",
+        "summary": "更新 release",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -32488,8 +32693,9 @@
         "method": "post",
         "category": "releases",
         "filename": "post-release-asset-upload-confirmation",
-        "summary": "确认  release 附件上传完成。Confirm release asset upload.",
+        "summary": "确认  release 附件上传完成",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -32588,8 +32794,9 @@
         "method": "post",
         "category": "releases",
         "filename": "post-release-asset-upload-url",
-        "summary": "新增一个 release 附件。Create a release asset.",
+        "summary": "新增一个 release 附件",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -32710,6 +32917,7 @@
         "filename": "get-release-asset",
         "summary": "查询指定的 release 附件 the specified release asset.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -32876,6 +33084,7 @@
         "filename": "delete-release-asset",
         "summary": "删除指定的 release 附件 the specified release asset.",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
         "help": {
           "parameter": {
             "path": {
@@ -32962,8 +33171,9 @@
         "method": "get",
         "category": "security",
         "filename": "get-repo-security-overview",
-        "summary": "查询仓库安全模块概览数据。Query the security overview data of a repository",
+        "summary": "查询仓库安全模块概览数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-security:r",
+        "permission": "repo-security:r",
         "help": {
           "parameter": {
             "path": {
@@ -33263,8 +33473,9 @@
         "method": "get",
         "category": "git-settings",
         "filename": "list-branch-protections",
-        "summary": "查询仓库保护分支规则列表。List branch protection rules.",
+        "summary": "查询仓库保护分支规则列表",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -33418,8 +33629,9 @@
         "method": "post",
         "category": "git-settings",
         "filename": "post-branch-protection",
-        "summary": "新增仓库保护分支规则。Create branch protection rule.",
+        "summary": "新增仓库保护分支规则",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -33578,8 +33790,9 @@
         "method": "get",
         "category": "git-settings",
         "filename": "get-branch-protection",
-        "summary": "查询仓库保护分支规则。Get branch protection rule.",
+        "summary": "查询仓库保护分支规则",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -33736,8 +33949,9 @@
         "method": "delete",
         "category": "git-settings",
         "filename": "delete-branch-protection",
-        "summary": "删除仓库保护分支规则。 Delete branch protection rule.",
+        "summary": "删除仓库保护分支规则",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -33816,8 +34030,9 @@
         "method": "patch",
         "category": "git-settings",
         "filename": "patch-branch-protection",
-        "summary": "更新仓库保护分支规则。Update branch protection rule.",
+        "summary": "更新仓库保护分支规则",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -33982,8 +34197,9 @@
         "method": "get",
         "category": "git-settings",
         "filename": "get-pipeline-settings",
-        "summary": "查询仓库云原生构建设置。List pipeline settings.",
+        "summary": "查询仓库云原生构建设置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -34066,8 +34282,9 @@
         "method": "put",
         "category": "git-settings",
         "filename": "put-pipeline-settings",
-        "summary": "更新仓库云原生构建设置。Update pipeline settings.",
+        "summary": "更新仓库云原生构建设置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -34158,8 +34375,9 @@
         "method": "get",
         "category": "git-settings",
         "filename": "get-pull-request-settings",
-        "summary": "查询仓库合并请求设置。List pull request settings.",
+        "summary": "查询仓库合并请求设置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -34258,8 +34476,9 @@
         "method": "put",
         "category": "git-settings",
         "filename": "put-pull-request-settings",
-        "summary": "更新仓库合并请求设置。Set pull request settings.",
+        "summary": "更新仓库合并请求设置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -34366,8 +34585,9 @@
         "method": "get",
         "category": "git-settings",
         "filename": "get-push-limit-settings",
-        "summary": "查询仓库推送设置。List push limit settings.",
+        "summary": "查询仓库推送设置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:r",
+        "permission": "repo-manage:r",
         "help": {
           "parameter": {
             "path": {
@@ -34458,8 +34678,9 @@
         "method": "put",
         "category": "git-settings",
         "filename": "put-push-limit-settings",
-        "summary": "设置仓库推送设置。Set push limit settings.",
+        "summary": "设置仓库推送设置",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
+        "permission": "repo-manage:rw",
         "help": {
           "parameter": {
             "path": {
@@ -34562,6 +34783,7 @@
         "filename": "get-special-amount",
         "summary": "查看特权额度",
         "description": "查看根组织的特权额度，需要根组织的 master 以上权限才可以查看* 访问令牌调用此接口需包含以下权限。Required permissions for access token. group-resource:r",
+        "permission": "group-resource:r",
         "help": {
           "parameter": {
             "path": {
@@ -34660,6 +34882,7 @@
         "filename": "list-code-issue-open-api",
         "summary": "获取源码扫描问题列表",
         "description": "获取指定仓库的源码扫描问题列表，支持按问题规则和严重程度筛选* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -34828,6 +35051,7 @@
         "filename": "get-code-issue-detail-open-api",
         "summary": "获取源码扫描问题详情",
         "description": "根据问题记录ID获取源码扫描问题的详细信息，包括问题位置、责任人、规则描述等* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {
@@ -35013,8 +35237,9 @@
         "method": "get",
         "category": "repo-contributor",
         "filename": "get-repo-contributor-trend",
-        "summary": "查询仓库贡献者前 100 名的详细趋势数据。Query detailed trend data for top 100 contributors of the repository.",
+        "summary": "查询仓库贡献者前 100 名的详细趋势数据",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
         "help": {
           "parameter": {
             "path": {

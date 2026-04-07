@@ -14,9 +14,9 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## THIS FILE WAS GENERATED VIA CNB-API-GENERATE                        ##
  * ##                                                                     ##
  * ## AUTHOR: bapelin                                                     ##
- * ## SOURCE: https://cnb.woa.com/cnb/frontend-science/cnb-api-generate   ##
+ * ## SOURCE: https://cnb.cool/cnb/frontend-science/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Version 1.0.2
+ * @Version 1.2.0
  * @Source /{repo}/-/pulls/{number}/reviews/{review_id}/replies
  */
 

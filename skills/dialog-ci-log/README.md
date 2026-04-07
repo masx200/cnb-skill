@@ -7,7 +7,7 @@
 当你提供以下任一信息时，Skill 会自动查询并分析流水线的报错日志：
 
 - **构建编号（sn）**，如 `cnb-lf3-1jk2v2sl2`
-- **构建日志链接**，如 `https://cnb.woa.com/{repo}/-/build/logs/{sn}`
+- **构建日志链接**，如 `https://cnb.cool/{repo}/-/build/logs/{sn}`
 
 Skill 会自动完成以下工作：
 
