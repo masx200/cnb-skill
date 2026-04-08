@@ -13,6 +13,11 @@ Issue 模块: get, list-comments, comment, close, open, list-labels, add-labels,
 PR 模块: get, list-files, list-commits, list-comments, comment, list-labels, add-labels, check-status, list-reviews, list-assignees
 
 用法: `cnb issues get` — 参数均从环境变量自动获取，无需手动传入
+不确定快捷命令名称时执行 `cnb --short` 查看
+
+--summary: 只输出核心摘要字段，不需要完整详情时应优先添加。支持的命令:
+- Issue: get, close, open, add-assignees
+- PR: get, list-files, list-commits
 
 仅以下命令需要 --data，其余快捷命令无需任何参数:
 - comment: --data '{"body":"评论内容"}'
