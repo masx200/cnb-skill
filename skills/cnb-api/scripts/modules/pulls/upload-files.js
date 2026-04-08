@@ -34,7 +34,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 
 /**
 * @description 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
-* repo-contents:rw
+* repo-notes:rw
 * @tags Pulls,Issues
 * @name uploadFiles
 * @summary 发起一个上传 files 的请求，返回上传文件的url，请使用 put 发起流式上传。Initiate a request to upload files,returns upload URL.Use PUT to initiate a stream upload.
