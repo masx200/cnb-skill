@@ -58,6 +58,48 @@ try {
   process.exit(1);
 }
 
+// ─── Step 1.5: Semantic validation ────────────────────────────────────────────
+
+// 仓库级事件只能放在 "$" 兜底分支下，不能放在具体分支名下。
+// 参考 SKILL.md 中 "$" 的说明：兜底（未被 glob 匹配的分支 + tag_push/issue 等）
+const REPO_LEVEL_EVENT_PREFIXES = ['issue.', 'crontab:', 'crontab ', 'tag_deploy.', 'web_trigger', 'api_trigger'];
+const REPO_LEVEL_EVENT_EXACT = new Set(['tag_push', 'auto_tag', 'vscode']);
+
+function isRepoLevelEvent(eventKey) {
+  // 去掉 @npc 等修饰符，取基础事件名
+  const baseEvent = eventKey.split('@')[0];
+  if (REPO_LEVEL_EVENT_EXACT.has(baseEvent)) return true;
+  return REPO_LEVEL_EVENT_PREFIXES.some(prefix => baseEvent.startsWith(prefix));
+}
+
+const semanticErrors = [];
+
+if (doc && typeof doc === 'object' && !Array.isArray(doc)) {
+  for (const [branchKey, branchValue] of Object.entries(doc)) {
+    // 跳过非分支 key：include 声明、以 . 开头的 YAML 锚点定义
+    if (branchKey === 'include' || branchKey.startsWith('.')) continue;
+    // $ 是兜底分支，允许任何事件
+    if (branchKey === '$') continue;
+    // 检查该分支下是否有仓库级事件
+    if (branchValue && typeof branchValue === 'object' && !Array.isArray(branchValue)) {
+      for (const eventKey of Object.keys(branchValue)) {
+        if (isRepoLevelEvent(eventKey)) {
+          semanticErrors.push(
+            `分支 "${branchKey}" 下不允许使用仓库级事件 "${eventKey}"，请将其移至 "$" 兜底分支下`
+          );
+        }
+      }
+    }
+  }
+}
+
+if (semanticErrors.length > 0) {
+  console.error('\n❌ 语义校验失败:');
+  semanticErrors.forEach(e => console.error(' ', e));
+  process.exit(1);
+}
+console.log('✅ 语义校验通过');
+
 // ─── Step 2: load schema (cache-first) ────────────────────────────────────────
 
 function loadCachedSchema() {
