@@ -6,7 +6,7 @@
     "rank": 5,
     "search": 1,
     "users": 6,
-    "issues": 22,
+    "issues": 24,
     "repositories": 15,
     "starring": 3,
     "activities": 3,
@@ -6742,6 +6742,240 @@
               "description": "No Content",
               "schema": {
                 "type": "object"
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post-issue-file-asset-upload-url": {
+        "path": "/{repo}/-/issues/{number}/comment-file-asset-upload-url",
+        "method": "post",
+        "category": "issues",
+        "filename": "post-issue-file-asset-upload-url",
+        "summary": "创建一个 Issue 评论的文件上传 url。请使用 put 发起流式上传到 upload_url 地址。上传完成后将 asset_link 添加到创建评论请求的 body 中",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "number": {
+                "type": "number",
+                "description": "仓库内 Issue 唯一编号",
+                "name": "number",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Post Issue Comment Upload URL Form",
+              "name": "post_issue_upload_url_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content_type": {
+                    "type": "string",
+                    "description": "文件类型。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "文件名。必填。"
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "文件大小，单位：字节。必须大于 0。"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "201": {
+              "description": "Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "asset_link": {
+                    "type": "string",
+                    "description": "资源链接。添加到 body 中提交。"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "资源路径。"
+                  },
+                  "upload_url": {
+                    "type": "string",
+                    "description": "上传地址。使用 HTTP Put 请求流试发送数据。"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post-issue-image-asset-upload-url": {
+        "path": "/{repo}/-/issues/{number}/comment-image-asset-upload-url",
+        "method": "post",
+        "category": "issues",
+        "filename": "post-issue-image-asset-upload-url",
+        "summary": "创建一个 Issue 评论的图片上传 url。请使用 put 发起流式上传到 upload_url 地址。上传完成后将 asset_link 添加到创建评论请求的 body 中",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-notes:rw",
+        "permission": "repo-notes:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "number": {
+                "type": "number",
+                "description": "仓库内 Issue 唯一编号",
+                "name": "number",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Post Issue Comment Upload URL Form",
+              "name": "post_issue_upload_url_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content_type": {
+                    "type": "string",
+                    "description": "文件类型。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "文件名。必填。"
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "文件大小，单位：字节。必须大于 0。"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "201": {
+              "description": "Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "asset_link": {
+                    "type": "string",
+                    "description": "资源链接。添加到 body 中提交。"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "资源路径。"
+                  },
+                  "upload_url": {
+                    "type": "string",
+                    "description": "上传地址。使用 HTTP Put 请求流试发送数据。"
+                  }
+                }
               }
             },
             "404": {
@@ -37678,7 +37912,7 @@
             "path": {
               "slug": {
                 "type": "string",
-                "description": "repo",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "slug",
                 "required": true
               }
@@ -37686,27 +37920,27 @@
             "query": {
               "issue_rule": {
                 "type": "string",
-                "description": "问题规则，用于筛选特定类型的问题",
+                "description": "问题规则，用于筛选特定类型的问题。示例值：`critical-risk`, `LIC_CRITICAL`, `VUL_CRITICAL`",
                 "name": "issue_rule",
                 "required": false
               },
               "risk_level": {
                 "type": "string",
-                "description": "严重程度，用于筛选特定风险等级的问题",
+                "description": "严重程度，用于筛选特定风险等级的问题。枚举值：`info`, `warning`, `error`, `fatal`, `all`",
                 "name": "risk_level",
                 "required": false
               },
               "page": {
                 "type": "number",
                 "default": 1,
-                "description": "分页页码",
+                "description": "分页页码。",
                 "name": "page",
                 "required": false
               },
               "page_size": {
                 "type": "number",
                 "default": 10,
-                "description": "每页条数",
+                "description": "分页页大小。",
                 "name": "page_size",
                 "required": false
               }
@@ -37724,69 +37958,69 @@
                       "properties": {
                         "author_email": {
                           "type": "string",
-                          "description": "责任人邮箱（git 原始信息）"
+                          "description": "责任人邮箱（git 原始信息）。"
                         },
                         "author_name": {
                           "type": "string",
-                          "description": "责任人姓名（git 原始信息）"
+                          "description": "责任人姓名（git 原始信息）。"
                         },
                         "created_at": {
                           "type": "string",
-                          "description": "问题创建时间"
+                          "description": "问题创建时间。"
                         },
                         "display_name": {
                           "type": "string",
-                          "description": "规则展示名称"
+                          "description": "规则展示名称。"
                         },
                         "file_path": {
                           "type": "string",
-                          "description": "包含问题的文件路径"
+                          "description": "包含问题的文件路径。"
                         },
                         "id": {
                           "type": "string",
-                          "description": "问题ID"
+                          "description": "问题ID。"
                         },
                         "line_no": {
                           "type": "number",
-                          "description": "行号"
+                          "description": "行号。"
                         },
                         "occur_version": {
                           "type": "string",
-                          "description": "引入问题的 commit"
+                          "description": "引入问题的commit。"
                         },
                         "repo_id": {
                           "type": "string",
-                          "description": "仓库ID"
+                          "description": "仓库ID。"
                         },
                         "revision": {
                           "type": "string",
-                          "description": "问题所在的 commit"
+                          "description": "问题所在的commit。"
                         },
                         "risk_level": {
                           "type": "string",
-                          "description": "严重级别"
+                          "description": "严重级别。"
                         },
                         "rule": {
                           "type": "string",
-                          "description": "问题规则"
+                          "description": "问题规则。"
                         },
                         "rule_title": {
                           "type": "string",
-                          "description": "规则名称"
+                          "description": "规则名称。"
                         },
                         "tool": {
                           "type": "string",
-                          "description": "扫描工具"
+                          "description": "扫描工具。"
                         }
                       }
                     },
-                    "description": "问题列表"
+                    "description": "问题列表。"
                   }
                 }
               }
             },
             "400": {
-              "description": "请求参数错误",
+              "description": "请求参数错误。",
               "schema": {
                 "type": "object",
                 "properties": {
@@ -37809,7 +38043,7 @@
               }
             },
             "500": {
-              "description": "服务器内部错误",
+              "description": "服务器内部错误。",
               "schema": {
                 "type": "object",
                 "properties": {
@@ -37847,13 +38081,13 @@
             "path": {
               "slug": {
                 "type": "string",
-                "description": "repo",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
                 "name": "slug",
                 "required": true
               },
               "record_id": {
                 "type": "number",
-                "description": "源码扫描问题记录ID",
+                "description": "源码扫描问题记录ID。",
                 "name": "record_id",
                 "required": true
               }
@@ -37867,89 +38101,89 @@
                 "properties": {
                   "author_email": {
                     "type": "string",
-                    "description": "责任人邮箱（git 原始信息）"
+                    "description": "责任人邮箱（git 原始信息）。"
                   },
                   "author_name": {
                     "type": "string",
-                    "description": "责任人姓名（git 原始信息）"
+                    "description": "责任人姓名（git 原始信息）。"
                   },
                   "created_at": {
                     "type": "string",
-                    "description": "问题创建时间"
+                    "description": "问题创建时间。"
                   },
                   "description": {
                     "type": "string",
-                    "description": "问题描述"
+                    "description": "问题描述。"
                   },
                   "display_name": {
                     "type": "string",
-                    "description": "规则展示名称"
+                    "description": "规则展示名称。"
                   },
                   "extra_msg": {
                     "type": "string",
-                    "description": "额外信息"
+                    "description": "额外信息。"
                   },
                   "file_path": {
                     "type": "string",
-                    "description": "包含问题的文件路径"
+                    "description": "包含问题的文件路径。"
                   },
                   "id": {
                     "type": "string",
-                    "description": "问题ID"
+                    "description": "问题ID。"
                   },
                   "ignored_at": {
                     "type": "string",
-                    "description": "忽略时间"
+                    "description": "忽略时间。"
                   },
                   "introduce": {
                     "type": "string",
-                    "description": "问题介绍"
+                    "description": "问题介绍。"
                   },
                   "line_no": {
                     "type": "number",
-                    "description": "行号"
+                    "description": "行号。"
                   },
                   "occur_version": {
                     "type": "string",
-                    "description": "引入问题的 commit"
+                    "description": "引入问题的commit。"
                   },
                   "reopen_at": {
                     "type": "string",
-                    "description": "重新开启时间"
+                    "description": "重新开启时间。"
                   },
                   "repo_id": {
                     "type": "string",
-                    "description": "仓库ID"
+                    "description": "仓库ID。"
                   },
                   "revision": {
                     "type": "string",
-                    "description": "问题所在的 commit"
+                    "description": "问题所在的commit。"
                   },
                   "risk_level": {
                     "type": "string",
-                    "description": "严重级别"
+                    "description": "严重级别。"
                   },
                   "rule": {
                     "type": "string",
-                    "description": "问题规则"
+                    "description": "问题规则。"
                   },
                   "rule_title": {
                     "type": "string",
-                    "description": "规则名称"
+                    "description": "规则名称。"
                   },
                   "state": {
                     "type": "string",
-                    "description": "问题状态（open/ignored）"
+                    "description": "问题状态（open/ignored）。"
                   },
                   "tool": {
                     "type": "string",
-                    "description": "扫描工具"
+                    "description": "扫描工具。"
                   }
                 }
               }
             },
             "400": {
-              "description": "请求参数错误",
+              "description": "请求参数错误。",
               "schema": {
                 "type": "object",
                 "properties": {
@@ -37995,7 +38229,7 @@
               }
             },
             "500": {
-              "description": "服务器内部错误",
+              "description": "服务器内部错误。",
               "schema": {
                 "type": "object",
                 "properties": {
