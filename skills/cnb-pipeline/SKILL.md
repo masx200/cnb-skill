@@ -367,8 +367,9 @@ branch:
 3. **并发模型**：同事件多 Pipeline 并发；Pipeline 内 Stage 顺序；Stage 内 jobs 数组串行、对象并行
 4. **PR 安全限制**：PR 类事件为不可信事件，`CNB_TOKEN` 权限受限。敏感操作放 `push` / `pull_request.target` / `tag_push`
 5. **YAML 锚点仅限单文件**：`&`/`*` 不支持跨文件。跨文件用 `!reference`（只能引用值，不能合并展开）
-6. **CNB include 自动合并**：多个文件可各自声明同名分支的不同事件/job，CNB 自动合并
-7. **变量值上限 100KiB**，变量名只能含字母/数字/下划线且不能数字开头
+6. **`!reference` 引用键名必须全局唯一**：`!reference [.key]` 按键名在所有 include 文件中查找，若多个文件定义了同名顶级键（如 `.docker-config`），实际引用哪个取决于加载顺序，结果不可预期。跨文件共享配置时，**务必为每个文件的可复用片段加上文件/模块前缀**（如 `.e2e-docker-config`、`.build-docker-config`），避免命名冲突
+7. **CNB include 自动合并**：多个文件可各自声明同名分支的不同事件/job，CNB 自动合并
+8. **变量值上限 100KiB**，变量名只能含字母/数字/下划线且不能数字开头
 
 ---
 
