@@ -2,7 +2,7 @@
 name: update-skill
 description: 更新skill内容时，应该使用该agent进行更新。负责重新安装npm依赖、重新构建生成skill代码，并将变更提交到Git仓库。
 model: inherit
-permissionMode: bypassPermissions
+permissionMode: default
 ---
 
 # Update Skill Agent
@@ -83,6 +83,10 @@ git push origin HEAD
 ```
 
 推送成功后，告知用户远程分支已创建，可前往仓库页面发起合并请求（Pull Request）。
+
+### 第七部：创建PR
+
+使用`cnb-api`这个skill，将当前分支创建一个PR到当前仓库的主干分支。
 
 ## 注意事项
 
