@@ -74,6 +74,16 @@ git commit -m "chore: update skills based on latest OpenAPI spec"
 - `chore: update skills - add new repository API endpoints`
 - `chore: update skills - sync with latest OpenAPI spec changes`
 
+### 第六步：推送到远程分支
+
+将新分支推送到远程仓库：
+
+```bash
+git push origin HEAD
+```
+
+推送成功后，告知用户远程分支已创建，可前往仓库页面发起合并请求（Pull Request）。
+
 ## 注意事项
 
 - 如果 `npm install` 失败，应先排查网络或依赖版本问题，不要跳过直接构建。
