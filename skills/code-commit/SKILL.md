@@ -1,12 +1,12 @@
 ---
-name: code-to-pr
-description: 编写代码并提交，更新或创建 PR（即合并请求）。当用户请求实现功能、修复 Bug、修改代码、重构、优化时使用。
+name: code-commit
+description: 编写代码并提交推送。支持在当前分支或 PR 源分支上修改代码、实现功能、修复 Bug、重构优化，提交并推送变更，必要时创建新 PR。
 allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 ---
 
-# 自动编码并更新或创建 PR
+# 自动编码并提交推送
 
-根据用户需求自动编写代码，提交变更并创建或更新 PR。
+根据用户需求自动编写代码，提交变更并推送到远程分支。若需要可创建新 PR。
 
 ## 步骤
 
@@ -19,8 +19,9 @@ allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 
 根据触发场景决定工作分支：
 
-- PR 评论触发（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_HEAD`
-- Issue 评论触发，用户意图是修改已有 PR 或已有分支，则切换 PR 源分支或指定分支。否则可以基于当前分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`
+- PR 评论触发（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_HEAD`，在此分支上继续修改
+- 用户指定了分支或 PR：切换到对应分支继续开发
+- 需要新建分支时：基于当前分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`
 
 ### 3. 编写代码
 
@@ -46,7 +47,7 @@ git commit -m "{类型}: {简短描述}"
 git push origin "$branch_name"
 ```
 
-### 6. 创建 PR（可选，仅前面有创建新分支的情况下需要）
+### 6. 创建 PR（可选，仅新建分支时需要）
 
 如果是新建的分支，可创建 PR：
 

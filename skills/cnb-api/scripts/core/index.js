@@ -10,6 +10,7 @@ var _path = _interopRequireDefault(require("path"));
 var _modules = require("./modules.help");
 var _tools = require("./tools.help");
 var _shortcuts = require("./shortcuts");
+var _upload = require("./utils/upload");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const helpFileContent = _fs.default.readFileSync(_path.default.join(__dirname, 'help.json'), 'utf8');
 if (!helpFileContent) {
@@ -370,24 +371,13 @@ async function main() {
   // 尝试解析快捷命令
   const shortcut = (0, _shortcuts.resolveShortcut)(params.module, params.tool);
   if (shortcut) {
+    params.module = shortcut.module;
     params.tool = shortcut.tool;
 
-    // 自动注入 path 参数（兼容新旧格式）
-    // 新格式：用户可能直接传了 --repo xxx，检查扁平参数是否已存在
-    const autoPathKeys = Object.keys(shortcut.autoPath);
-    const hasPathAlready = params.path || autoPathKeys.some(k => params[k]);
-    if (!hasPathAlready) {
-      if (autoPathKeys.length > 0) {
-        // 新格式：直接注入为扁平参数
-        for (const [key, value] of Object.entries(shortcut.autoPath)) {
-          if (!params[key]) {
-            params[key] = value;
-          }
-        }
-      } else {
-        const envHint = params.module === 'issues' ? 'CNB_REPO_SLUG 和 CNB_ISSUE_IID' : 'CNB_REPO_SLUG 和 CNB_PULL_REQUEST_IID';
-        console.error(`快捷命令需要环境变量 ${envHint}，或手动传参数。\n` + `提示：运行 ${"cnb" || 'cnb'} --short 查看快捷命令详情。`);
-        process.exit(1);
+    // 自动注入 path 参数
+    for (const [key, value] of Object.entries(shortcut.autoPath)) {
+      if (!params[key]) {
+        params[key] = value;
       }
     }
 
@@ -452,10 +442,17 @@ async function main() {
   if (pathAndQueryParams) {
     toolsParam.push(pathAndQueryParams);
   }
-  if (formattedParams.data) {
-    toolsParam.push(formattedParams.data);
+
+  // 上传快捷命令：走完整上传流程（获取 URL → PUT 文件 → 返回结果）
+  let data;
+  if (shortcut?.upload) {
+    data = await (0, _upload.handleUpload)(shortcut, formattedParams.data?.file, toolFunction, pathAndQueryParams);
+  } else {
+    if (formattedParams.data) {
+      toolsParam.push(formattedParams.data);
+    }
+    data = await toolFunction(...toolsParam);
   }
-  const data = await toolFunction(...toolsParam);
   const toolKey = `${formattedParams.module}/${formattedParams.tool}`;
   // 快捷命令默认输出摘要，--verbose 时输出全部信息
   const isVerbose = !!formattedParams.verbose;
