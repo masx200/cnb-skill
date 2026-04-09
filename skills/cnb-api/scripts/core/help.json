@@ -2,8 +2,8 @@
   "mainHelp": {
     "event": 1,
     "organizations": 12,
-    "knowledge-base": 5,
     "rank": 5,
+    "knowledge-base": 5,
     "search": 1,
     "users": 6,
     "issues": 24,
@@ -1318,402 +1318,6 @@
         }
       }
     },
-    "knowledge-base": {
-      "search-npc": {
-        "path": "/npc/search",
-        "method": "get",
-        "category": "knowledge-base",
-        "filename": "search-npc",
-        "summary": "全局语义搜索 NPC 角色",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r,repo-code:r",
-        "permission": "repo-basic-info:r,repo-code:r",
-        "help": {
-          "parameter": {
-            "query": {
-              "key": {
-                "type": "string",
-                "description": "搜索关键词",
-                "name": "key",
-                "required": true
-              },
-              "top_n": {
-                "type": "number",
-                "description": "返回结果数量，最大20",
-                "name": "top_n",
-                "required": false
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "avatar": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "repo_id": {
-                      "type": "number"
-                    },
-                    "score": {
-                      "type": "number"
-                    },
-                    "slogan": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            },
-            "400": {
-              "description": "Bad Request",
-              "schema": {
-                "type": "object"
-              }
-            },
-            "500": {
-              "description": "Internal Server Error",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "get-knowledge-base-info": {
-        "path": "/{repo}/-/knowledge/base",
-        "method": "get",
-        "category": "knowledge-base",
-        "filename": "get-knowledge-base-info",
-        "summary": "获取知识库信息",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
-        "permission": "repo-code:r",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "repo",
-                "name": "repo",
-                "required": true
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "embedding_model": {
-                    "type": "object",
-                    "properties": {
-                      "dimension": {
-                        "type": "number"
-                      },
-                      "name": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "exclude": {
-                    "type": "string"
-                  },
-                  "id": {
-                    "type": "string"
-                  },
-                  "include": {
-                    "type": "string"
-                  },
-                  "issue_last_sync_time": {
-                    "type": "string"
-                  },
-                  "issue_sync_enabled": {
-                    "type": "boolean"
-                  },
-                  "last_commit_sha": {
-                    "type": "string"
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "properties": {
-                      "issue": {
-                        "type": "object",
-                        "properties": {
-                          "exclude_labels": {
-                            "type": "string",
-                            "description": "逗号分隔的排除标签字符串"
-                          },
-                          "labels": {
-                            "type": "string",
-                            "description": "逗号分隔的标签字符串，如 \"bug,feature\""
-                          },
-                          "state": {
-                            "type": "string",
-                            "description": "\"open\", \"closed\""
-                          }
-                        }
-                      },
-                      "processing": {
-                        "type": "object",
-                        "properties": {
-                          "chunk_overlap": {
-                            "type": "number"
-                          },
-                          "chunk_size": {
-                            "type": "number"
-                          },
-                          "text_separator": {
-                            "type": "string"
-                          }
-                        }
-                      },
-                      "version": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "statistics": {
-                    "type": "object",
-                    "properties": {
-                      "count": {
-                        "type": "number"
-                      },
-                      "size": {
-                        "type": "number"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "404": {
-              "description": "Not Found",
-              "schema": {
-                "type": "object"
-              }
-            },
-            "500": {
-              "description": "Internal Server Error",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "delete-knowledge-base": {
-        "path": "/{repo}/-/knowledge/base",
-        "method": "delete",
-        "category": "knowledge-base",
-        "filename": "delete-knowledge-base",
-        "summary": "删除知识库",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
-        "permission": "repo-code:rw",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "repo",
-                "name": "repo",
-                "required": true
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object"
-              }
-            },
-            "404": {
-              "description": "Not Found",
-              "schema": {
-                "type": "object"
-              }
-            },
-            "500": {
-              "description": "Internal Server Error",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "query-knowledge-base": {
-        "path": "/{repo}/-/knowledge/base/query",
-        "method": "post",
-        "category": "knowledge-base",
-        "filename": "query-knowledge-base",
-        "summary": "查询知识库，使用文档：https://docs.cnb.cool/zh/ai/knowledge-base.html",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
-        "permission": "repo-code:r",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "repo",
-                "name": "repo",
-                "required": true
-              }
-            },
-            "body": {
-              "description": "查询内容",
-              "name": "query",
-              "required": true,
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "metadata_filtering_conditions": {
-                    "type": "object",
-                    "properties": {
-                      "conditions": {
-                        "type": "array",
-                        "items": {
-                          "properties": {
-                            "comparison_operator": {
-                              "type": "string",
-                              "description": "运算符: \"is\", \"is not\", \"contains\", \"not contains\", \"starts with\", \"ends with\", \"is empty\", \"is not empty\""
-                            },
-                            "name": {
-                              "type": "string",
-                              "description": "字段名称: \"position\", \"path\", \"type\""
-                            },
-                            "value": {
-                              "type": "string",
-                              "description": "比较值（\"is empty\" 和 \"is not empty\" 时忽略此字段）"
-                            }
-                          }
-                        }
-                      },
-                      "logical_operator": {
-                        "type": "string",
-                        "description": "\"and\" 或 \"or\"，默认 \"and\""
-                      }
-                    },
-                    "description": "元数据过滤条件"
-                  },
-                  "query": {
-                    "type": "string",
-                    "description": "查询语句"
-                  },
-                  "score_threshold": {
-                    "type": "number",
-                    "description": "分数阈值"
-                  },
-                  "top_k": {
-                    "type": "number",
-                    "description": "返回结果的数量"
-                  }
-                }
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "chunk": {
-                      "type": "string"
-                    },
-                    "metadata": {
-                      "type": "object",
-                      "properties": {
-                        "type": "object",
-                        "additionalProperties": {
-                          "type": "any"
-                        }
-                      }
-                    },
-                    "score": {
-                      "type": "number"
-                    }
-                  }
-                }
-              }
-            },
-            "400": {
-              "description": "Bad Request",
-              "schema": {
-                "type": "object"
-              }
-            },
-            "500": {
-              "description": "Internal Server Error",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "get-models": {
-        "path": "/{repo}/-/knowledge/embedding/models",
-        "method": "get",
-        "category": "knowledge-base",
-        "filename": "get-models",
-        "summary": "获取当前支持的 Embedding 模型列表",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
-        "permission": "repo-code:r",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "repo",
-                "name": "repo",
-                "required": true
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "dimension": {
-                      "type": "number"
-                    },
-                    "name": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            },
-            "400": {
-              "description": "Bad Request",
-              "schema": {
-                "type": "object"
-              }
-            },
-            "500": {
-              "description": "Internal Server Error",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      }
-    },
     "rank": {
       "get-repo-annual-rank": {
         "path": "/ranks/repo/annual",
@@ -2896,6 +2500,402 @@
                     }
                   }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "knowledge-base": {
+      "search-npc": {
+        "path": "/search/npc",
+        "method": "get",
+        "category": "knowledge-base",
+        "filename": "search-npc",
+        "summary": "全局语义搜索 NPC 角色",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-basic-info:r,repo-code:r",
+        "permission": "repo-basic-info:r,repo-code:r",
+        "help": {
+          "parameter": {
+            "query": {
+              "key": {
+                "type": "string",
+                "description": "搜索关键词",
+                "name": "key",
+                "required": true
+              },
+              "top_n": {
+                "type": "number",
+                "description": "返回结果数量，最大20",
+                "name": "top_n",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "avatar": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "number"
+                    },
+                    "slogan": {
+                      "type": "string"
+                    },
+                    "slug": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get-knowledge-base-info": {
+        "path": "/{repo}/-/knowledge/base",
+        "method": "get",
+        "category": "knowledge-base",
+        "filename": "get-knowledge-base-info",
+        "summary": "获取知识库信息",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "embedding_model": {
+                    "type": "object",
+                    "properties": {
+                      "dimension": {
+                        "type": "number"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "exclude": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "include": {
+                    "type": "string"
+                  },
+                  "issue_last_sync_time": {
+                    "type": "string"
+                  },
+                  "issue_sync_enabled": {
+                    "type": "boolean"
+                  },
+                  "last_commit_sha": {
+                    "type": "string"
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "properties": {
+                      "issue": {
+                        "type": "object",
+                        "properties": {
+                          "exclude_labels": {
+                            "type": "string",
+                            "description": "逗号分隔的排除标签字符串"
+                          },
+                          "labels": {
+                            "type": "string",
+                            "description": "逗号分隔的标签字符串，如 \"bug,feature\""
+                          },
+                          "state": {
+                            "type": "string",
+                            "description": "\"open\", \"closed\""
+                          }
+                        }
+                      },
+                      "processing": {
+                        "type": "object",
+                        "properties": {
+                          "chunk_overlap": {
+                            "type": "number"
+                          },
+                          "chunk_size": {
+                            "type": "number"
+                          },
+                          "text_separator": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "version": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "statistics": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "number"
+                      },
+                      "size": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "delete-knowledge-base": {
+        "path": "/{repo}/-/knowledge/base",
+        "method": "delete",
+        "category": "knowledge-base",
+        "filename": "delete-knowledge-base",
+        "summary": "删除知识库",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:rw",
+        "permission": "repo-code:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "query-knowledge-base": {
+        "path": "/{repo}/-/knowledge/base/query",
+        "method": "post",
+        "category": "knowledge-base",
+        "filename": "query-knowledge-base",
+        "summary": "查询知识库，使用文档：https://docs.cnb.cool/zh/ai/knowledge-base.html",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "查询内容",
+              "name": "query",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metadata_filtering_conditions": {
+                    "type": "object",
+                    "properties": {
+                      "conditions": {
+                        "type": "array",
+                        "items": {
+                          "properties": {
+                            "comparison_operator": {
+                              "type": "string",
+                              "description": "运算符: \"is\", \"is not\", \"contains\", \"not contains\", \"starts with\", \"ends with\", \"is empty\", \"is not empty\""
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "字段名称: \"position\", \"path\", \"type\""
+                            },
+                            "value": {
+                              "type": "string",
+                              "description": "比较值（\"is empty\" 和 \"is not empty\" 时忽略此字段）"
+                            }
+                          }
+                        }
+                      },
+                      "logical_operator": {
+                        "type": "string",
+                        "description": "\"and\" 或 \"or\"，默认 \"and\""
+                      }
+                    },
+                    "description": "元数据过滤条件"
+                  },
+                  "query": {
+                    "type": "string",
+                    "description": "查询语句"
+                  },
+                  "score_threshold": {
+                    "type": "number",
+                    "description": "分数阈值"
+                  },
+                  "top_k": {
+                    "type": "number",
+                    "description": "返回结果的数量"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "chunk": {
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "properties": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "any"
+                        }
+                      }
+                    },
+                    "score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get-models": {
+        "path": "/{repo}/-/knowledge/embedding/models",
+        "method": "get",
+        "category": "knowledge-base",
+        "filename": "get-models",
+        "summary": "获取当前支持的 Embedding 模型列表",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "dimension": {
+                      "type": "number"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object"
               }
             }
           }
