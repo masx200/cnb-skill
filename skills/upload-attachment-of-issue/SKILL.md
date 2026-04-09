@@ -17,9 +17,6 @@ allowed-tools: Bash,Read,Glob,Grep
 
 ### 2. 上传文件到 cnb issue 中
 
-**文件限制**：
-- 办公类型文件：word，ppt，excel，pdf 等
-
 **上传使用的命令**：
 - 使用命令 `cnb issues post-issue-file-asset-upload-url --repo $CNB_REPO_SLUG --number $CNB_ISSUE_IID --data '{"name":"<string>","size":<number>}' `
 - 使用 `cnb issues post-issue-file-asset-upload-url --help` 查看命令文档并填写好请求参数
