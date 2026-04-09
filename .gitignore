@@ -4,5 +4,5 @@
 node_modules
 generated
 skills-lock.json
-.codebuddy
+.codebuddy/skills
 .agents
