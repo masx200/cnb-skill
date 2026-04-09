@@ -16,3 +16,5 @@
 | [tapd-resource-fetcher](tapd-resource-fetcher/) | 获取 TAPD SaaS 资源（需求、缺陷、任务、迭代） |
 | [npc-delegate](npc-delegate/) | 指挥 NPC 干活，提供工作模式开启指南，确保 NPC 具备代码变更权限 |
 | [text-path-converter](text-path-converter/) | 将 Issue/PR 内容中的相对路径转换为绝对 URL |
+| [upload-attachment-of-issue](upload-attachment-of-issue/) | 上传附件到 Issue 并评论 |
+| [upload-attachment-of-pr](upload-attachment-of-pr/) | 上传附件到 PR 并评论 |
