@@ -84,9 +84,45 @@ git push origin HEAD
 
 推送成功后，告知用户远程分支已创建，可前往仓库页面发起合并请求（Pull Request）。
 
-### 第七部：创建PR
+### 第七步：创建 PR
 
-使用`cnb-api`这个skill，将当前分支创建一个PR到当前仓库的主干分支。
+使用 `cnb-api` skill获取当前仓库在cnb中的信息（slug 和默认分支），然后将当前分支在cnb上创建一个 PR 到主干分支。
+
+PR 的标题和描述 **必须** 遵守以下格式：
+
+**标题（title）**：
+
+```
+feat: <本次更新的标题>
+```
+
+**描述（body）**：
+
+```
+<修改的内容>
+
+close <CNB_ISSUE_IID>
+```
+
+其中：
+- `<本次更新的标题>`：简要概括本次变更的内容，例如 `update skills based on latest OpenAPI spec`
+- `<修改的内容>`：详细描述本次修改涉及的具体内容，如新增了哪些模块、更新了哪些 API 等
+- `<CNB_ISSUE_IID>`：关联的 Issue 编号（如 `#123`），用于在 PR 合并后自动关闭对应的 Issue。如果没有关联的 Issue 则省略该行
+
+示例：
+
+```
+标题：feat: update skills based on latest OpenAPI spec
+
+描述：
+根据最新的 OpenAPI Swagger 规范重新生成 cnb-api skill 代码，主要变更：
+- 新增 repository fork 相关 API
+- 更新 pull request API 参数定义
+
+close #42
+```
+
+创建 PR 成功后，应将 PR 的 Web 地址更新到关联的 Issue 上。使用 `cnb_create_issue_comment` 在对应 Issue 下添加评论，告知 PR 已创建及其链接地址。
 
 ## 注意事项
 
