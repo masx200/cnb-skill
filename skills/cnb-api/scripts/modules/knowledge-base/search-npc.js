@@ -16,7 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  * ## AUTHOR: bapelin                                                     ##
  * ## SOURCE: https://cnb.cool/cnb/skills/cnb-api-generate   ##
  * -------------------------------------------------------------------------
- * @Source /npc/search
+ * @Source /search/npc
  */
 
 /**
@@ -41,7 +41,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * @tags KnowledgeBase
 * @name searchNpc
 * @summary 全局语义搜索 NPC 角色
-* @request get:/npc/search
+* @request get:/search/npc
 
 ----------------------------------
 * @param {SearchNpcParams} arg0 - searchNpc request params
@@ -58,13 +58,13 @@ async function _default({
     ...axiosConfig,
     _next_req: req,
     options: options,
-    url: "/npc/search",
-    _apiTag: "/npc/search",
+    url: "/search/npc",
+    _apiTag: "/search/npc",
     method: "get",
     params: query,
     _originParams: {
       method: "get",
-      _apiTag: "/npc/search",
+      _apiTag: "/search/npc",
       query: query
     }
   });
