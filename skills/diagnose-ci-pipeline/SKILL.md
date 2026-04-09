@@ -1,6 +1,6 @@
 ---
 name: diagnose-ci-pipeline
-description: CI 流水线失败诊断专家。通过下载全量日志并深度分析，自动判断失败原因类型（代码问题、流水线配置问题、外部服务问题），给出精准诊断和修复建议。触发关键词：流水线失败、CI 报错、构建失败、诊断流水线、分析构建日志、pipeline 失败、build failed。
+description: CI 流水线失败诊断专家。支持通过 PR 编号、构建编号 sn、构建链接或描述触发，自动获取失败日志并深度分析，判断失败原因类型（代码问题、流水线配置问题、外部服务问题），给出精准诊断和修复建议。触发关键词：流水线失败、CI 报错、构建失败、诊断流水线、分析构建日志、pipeline 失败、build failed、PR 报错、合并请求失败。
 supports: cnb
 ---
 
@@ -8,7 +8,7 @@ supports: cnb
 
 ## 描述
 
-当 CNB 平台 CI 流水线构建失败时，本 Skill 通过 `cnb-api` CLI 下载全量构建日志进行深度分析，自动识别失败根因并归类为以下三类之一，给出针对性的诊断报告和修复建议。
+当 CNB 平台 CI 流水线构建失败时，本 Skill 支持多种入口（PR 编号、构建链接、sn 编号、或仅描述"流水线失败了"），通过 `cnb-api` CLI 或内置脚本获取失败日志进行深度分析，自动识别失败根因并归类，给出针对性的诊断报告和修复建议。
 
 ### 失败类型分类
 
@@ -28,10 +28,10 @@ supports: cnb
 ## 使用场景
 
 用户提供以下任一信息时触发：
+- PR 编号（自动获取关联的构建 sn）
 - 流水线构建编号（sn），如 `cnb-lf3-1jk2v2sl2`
 - 构建日志链接，如 `https://cnb.cool/{repo}/-/build/logs/{sn}`
-- PR 编号（需先获取关联的构建 sn）
-- 仅描述"流水线失败了"（使用最近一次构建）
+- 仅描述"流水线失败了"（使用最近一次失败的构建）
 
 ---
 
@@ -48,6 +48,7 @@ supports: cnb
 ```
 URL 格式: ${CNB_WEB_ENDPOINT}/{CNB_REPO_SLUG}/-/build/logs/{sn}
 ```
+同时从 URL 中解析 `CNB_REPO_SLUG`（例：`https://cnb.cool/group/repo/-/build/logs/cnb-lf3-1jk2v2sl2` → `CNB_REPO_SLUG=group/repo`, `sn=cnb-lf3-1jk2v2sl2`）。`CNB_WEB_ENDPOINT` 从环境变量获取，默认为 `https://cnb.cool`。
 
 **情况 B — 用户提供了 sn：**
 直接使用。
@@ -83,7 +84,19 @@ cnb build get-build-status --repo {CNB_REPO_SLUG} --sn {sn}
 
 ---
 
-### Step 3：下载全量日志
+### Step 3：获取失败日志
+
+有两种方式获取日志，优先使用内置脚本（方式 A），全量日志下载（方式 B）作为补充。
+
+#### 方式 A：使用内置脚本（推荐）
+
+```bash
+node ~/.codebuddy/skills/diagnose-ci-pipeline/scripts/get-failed-stage-logs.js {sn}
+```
+
+脚本会自动查询所有失败 Stage 的详细日志并输出。
+
+#### 方式 B：下载全量 Runner 日志
 
 对每个失败的 Pipeline，下载全量 Runner 日志：
 
@@ -91,7 +104,7 @@ cnb build get-build-status --repo {CNB_REPO_SLUG} --sn {sn}
 cnb build build-runner-download-log --repo {CNB_REPO_SLUG} --pipelineId {pipelineId}
 ```
 
-#### 日志返回格式兼容处理
+##### 日志返回格式兼容处理
 
 API 返回的日志格式可能不同，需按以下逻辑处理：
 
@@ -110,18 +123,9 @@ cnb build build-runner-download-log --repo {CNB_REPO_SLUG} --pipelineId {pipelin
 返回 JSON 中 `data` 直接为日志文本字符串，无需解码。
 
 **格式 C — 下载失败（500 等错误）：**
-返回类似 `{ "status": 500, "data": "download log fail：..." }`，说明日志可能已过期或被清理。此时**必须降级**到逐个获取失败 Stage 详情来获取报错信息。
+返回类似 `{ "status": 500, "data": "download log fail：..." }`，说明日志可能已过期或被清理。此时**必须降级**到逐个获取失败 Stage 详情。
 
-#### 处理流程
-
-1. 先尝试下载全量日志
-2. 判断返回结果的格式：
-   - 若 `status` 为 200 且 `data.data` 存在 → 按格式 A 解码
-   - 若 `status` 为 200 且 `data` 为字符串 → 按格式 B 直接使用
-   - 若 `status` 非 200（如 500）→ 降级到 Stage 详情（见下方）
-3. 若全量日志获取失败或信息不够充分，**必须**降级获取失败 Stage 的详情日志
-
-#### 降级方案：获取失败 Stage 详情日志
+##### 降级方案：获取失败 Stage 详情日志
 
 逐个获取 Step 2 中识别的每个失败 Stage 的详情：
 
@@ -135,7 +139,7 @@ cnb build get-build-stage --repo {CNB_REPO_SLUG} --sn {sn} --pipelineId {pipelin
 
 ### Step 4：深度分析日志，判定失败类型
 
-仔细阅读全量日志输出，根据以下规则判定失败根因类型：
+仔细阅读日志输出，根据以下规则判定失败根因类型：
 
 #### 🔴 判定为「代码问题」的特征
 
@@ -215,22 +219,26 @@ cnb build get-build-stage --repo {CNB_REPO_SLUG} --sn {sn} --pipelineId {pipelin
 ## 执行流程图
 
 ```
-用户输入（链接/sn/PR编号/描述）
+用户输入（PR编号/链接/sn/描述）
       │
       ▼
 Step 1: 解析并获取构建 sn
+      ├── PR 编号 → cnb pulls list-pull-commit-statuses → 提取 sn
+      ├── 链接 → 从 URL 解析 sn
+      ├── sn → 直接使用
+      └── 描述 → cnb build get-build-logs → 取最近失败的 sn
       │
       ▼
 Step 2: cnb build get-build-status → 获取失败概览
       │
       ▼
-Step 3: cnb build build-runner-download-log → 下载全量日志
-      │  判断返回格式（base64/纯文本/失败）
-      │  若失败 → 降级: cnb build get-build-stage → 获取失败 Stage 详情
+Step 3: 获取失败日志
+      ├── 方式 A: 内置脚本 get-failed-stage-logs.js（推荐）
+      └── 方式 B: cnb build build-runner-download-log → 全量日志
+            └── 若失败 → 降级: cnb build get-build-stage → Stage 详情
       │
       ▼
 Step 4: 深度分析日志
-      │
       ├── 🔴 代码问题 ──→ 指出错误 + 分析最近改动关联
       ├── 🟡 配置问题 ──→ 读取 .cnb.yml + 调用 cnb-pipeline 分析
       └── 🔵 外部服务 ──→ 给出原因和建议
@@ -243,11 +251,7 @@ Step 5: 输出诊断报告
 
 ## 注意事项
 
-1. **全量日志优先**：始终先通过 `cnb build build-runner-download-log` 下载全量 Runner 日志；若下载失败（返回 500 等），自动降级到 `cnb build get-build-stage` 逐个获取失败 Stage 详情日志
-2. **使用 cnb CLI**：所有 API 调用均通过 `cnb` CLI 完成，参数已在各 Step 中标注，禁止猜测参数
-3. **不可跳步**：必须按顺序执行，每步依赖上一步的结果
-4. **多 Pipeline 场景**：若构建包含多条 Pipeline，需逐一分析每条失败的 Pipeline
-5. **多 Stage 失败**：若一条 Pipeline 中有多个 Stage 失败，优先分析最先失败的 Stage（通常是根因）
-6. **混合类型**：如果同时存在多种类型的问题，按优先级报告：代码问题 > 配置问题 > 外部服务
-7. **日志过长时**：关注日志末尾的错误信息，通常最关键的报错在最后
-8. **敏感信息**：不要在诊断报告中暴露 Token、密码等敏感环境变量的值
+- 多 Stage 失败时，优先分析最先失败的（通常是根因）
+- 多类型问题并存时，按优先级报告：代码 > 配置 > 外部服务
+- 日志过长时关注末尾的错误信息
+- 诊断报告中不暴露 Token、密码等敏感信息
