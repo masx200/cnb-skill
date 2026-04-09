@@ -29,11 +29,18 @@ function showModuleHelp(helpData, moduleName) {
     process.exit(1);
   }
   const cliCmd = "cnb" || 'cnb';
+  const entries = Object.values(moduleHelpData).map(info => ({
+    name: info.filename,
+    summary: trimSummary(info.summary || '')
+  }));
+  const maxNameLen = Math.max(...entries.map(e => e.name.length));
+  const pad = maxNameLen + 2;
   let toolListMsg = '';
-  for (const [, info] of Object.entries(moduleHelpData)) {
-    const name = info.filename;
-    const summary = info.summary;
-    toolListMsg += `  ${name.padEnd(30)} ${summary}\n`;
+  for (const {
+    name,
+    summary
+  } of entries) {
+    toolListMsg += `  ${name.padEnd(pad)} ${summary}\n`;
   }
   const helpMsg = `
 ${moduleName} 模块
