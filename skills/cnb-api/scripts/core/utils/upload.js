@@ -19,16 +19,34 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 // 上传文件大小上限：100MB
 const MAX_FILE_SIZE = 100 * 1024 * 1024;
 
+/** 上传 API 的 path 参数 */
+
+/** Issue 上传请求体 */
+
+/** Pull 上传请求体 */
+
+/** 上传 API 函数签名 */
+
+/** 上传 API 响应 */
+
+/** 上传失败时的 data */
+
+/** Issue 上传成功时的 data */
+
+/** Pull 上传成功时的 data */
+
+/** handleUpload 的返回值 */
+
 /**
  * 处理完整上传流程
  * @param shortcut 解析后的快捷命令
  * @param filePath 本地文件路径
  * @param toolFunction 原始上传 API 函数（获取 upload_url）
- * @param toolsParam API 调用的 path 参数（repo 或 {repo, number}）
+ * @param pathParams API 调用的 path 参数（repo 或 {repo, number}）
  */
-async function handleUpload(shortcut, filePath, toolFunction, toolsParam) {
+async function handleUpload(shortcut, filePath, toolFunction, pathParams) {
   // 校验 file 参数
-  if (!filePath || typeof filePath !== 'string') {
+  if (!filePath) {
     return {
       status: 400,
       data: {
@@ -73,7 +91,8 @@ async function handleUpload(shortcut, filePath, toolFunction, toolsParam) {
       }
     };
   }
-  const contentType = (0, _mimeTypes.lookup)(filePath) || 'application/octet-stream';
+  const mimeResult = (0, _mimeTypes.lookup)(filePath);
+  const contentType = typeof mimeResult === 'string' ? mimeResult : 'application/octet-stream';
 
   // 2. 调用上传 API 获取 upload_url
   const isIssueUpload = shortcut.module === 'issues';
@@ -85,10 +104,10 @@ async function handleUpload(shortcut, filePath, toolFunction, toolsParam) {
     name: fileName,
     size: fileSize
   };
-  const uploadResponse = await toolFunction(toolsParam, requestBody);
+  const uploadResponse = await toolFunction(pathParams, requestBody);
 
-  // 提取 upload_url（兼容标准响应和裸响应）
-  const responseData = uploadResponse?.data ?? uploadResponse;
+  // 提取 upload_url
+  const responseData = uploadResponse?.data;
   const uploadUrl = responseData?.upload_url;
   if (!uploadUrl) {
     return uploadResponse; // 获取 URL 失败，直接返回原始错误
@@ -100,14 +119,21 @@ async function handleUpload(shortcut, filePath, toolFunction, toolsParam) {
     'Content-Type': contentType,
     'Content-Length': String(fileSize)
   };
-  const putResponse = await fetch(uploadUrl, {
-    method: 'PUT',
-    headers: putHeaders,
-    body: fileStream,
-    // @ts-ignore duplex required for streaming body in Node.js fetch
-    duplex: 'half'
-  });
+  let putResponse;
+  try {
+    putResponse = await fetch(uploadUrl, {
+      method: 'PUT',
+      headers: putHeaders,
+      body: fileStream,
+      // @ts-ignore duplex required for streaming body in Node.js fetch
+      duplex: 'half'
+    });
+  } catch (e) {
+    fileStream.destroy();
+    throw e;
+  }
   if (!putResponse.ok) {
+    fileStream.destroy();
     const errText = await putResponse.text().catch(() => '');
     return {
       status: putResponse.status,
