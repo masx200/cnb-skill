@@ -169,7 +169,6 @@ function formatParams(params) {
   if (params.help) formatted.help = true;
   if (params.short) formatted.short = true;
   if (params.verbose) formatted.verbose = true;
-  if (params.summary) formatted.summary = true;
 
   // 旧格式兼容：--path / --query / --data 是 JSON 字符串
   if (typeof params.path === 'string') {
@@ -187,7 +186,7 @@ function formatParams(params) {
   if (paramDefs) {
     const pathDef = paramDefs.path || {};
     const queryDef = paramDefs.query || {};
-    const reservedKeys = new Set(['module', 'tool', 'help', 'short', 'verbose', 'summary', 'path', 'query', 'data', 'h', 'v']);
+    const reservedKeys = new Set(['module', 'tool', 'help', 'short', 'verbose', 'path', 'query', 'data', 'h', 'v']);
     for (const [key, value] of Object.entries(params)) {
       if (reservedKeys.has(key)) continue;
       if (typeof value === 'boolean') continue;
@@ -262,8 +261,8 @@ function isStandardResponse(response) {
 /**
  * 格式化 CLI 输出
  * - verbose 模式：完整 JSON（含 trace、header 等全部字段）
- * - summary 模式：只输出核心摘要字段（需要 --summary 显式指定）
- * - 默认：精简 JSON（去掉 trace、header，保留完整 data）
+ * - 快捷命令默认：只输出核心摘要字段
+ * - 非快捷命令默认：精简 JSON（去掉 trace、header，保留完整 data）
  * @param response 原始响应
  * @param verbose 是否 verbose 模式
  * @param summary 是否 summary 模式
@@ -289,7 +288,7 @@ function formatOutput(response, verbose, summary, toolKey) {
   // 精简响应
   const compact = compactResponse(response);
 
-  // --summary 模式：对特定 tool 应用摘要提取（仅成功响应）
+  // summary 模式：对特定 tool 应用摘要提取（仅成功响应）
   if (summary && compact.status >= 200 && compact.status < 300) {
     const summarized = (0, _shortcuts.summarizeResponse)(compact.data, toolKey);
     if (summarized !== null) {
@@ -342,7 +341,7 @@ ${lines.join('\n')}
   <tool>            工具名称 (如: list-issues, get-issue)
   --key value       路径或查询参数，CLI 自动识别归类
   --data 'JSON'     请求体参数，JSON 字符串
-  --verbose         输出完整响应（含 trace、header）
+  --verbose         输出完整原始响应（含 trace、header 等全部字段）
   --help            显示帮助文档
   --short           显示当前仓库的快捷命令
 
@@ -458,6 +457,9 @@ async function main() {
   }
   const data = await toolFunction(...toolsParam);
   const toolKey = `${formattedParams.module}/${formattedParams.tool}`;
-  console.log(formatOutput(data, !!formattedParams.verbose, !!formattedParams.summary, toolKey));
+  // 快捷命令默认输出摘要，--verbose 时输出全部信息
+  const isVerbose = !!formattedParams.verbose;
+  const isSummary = shortcut ? !isVerbose : false;
+  console.log(formatOutput(data, isVerbose, isSummary, toolKey));
 }
 main();

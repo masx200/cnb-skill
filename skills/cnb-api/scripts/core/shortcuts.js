@@ -161,7 +161,7 @@ function showShort() {
 ${list}
 
 提示: 以上命令自动使用环境变量 CNB_REPO_SLUG 和 CNB_ISSUE_IID，无需手动传 --path
-      添加 --summary 可只输出核心摘要字段
+      默认只输出摘要信息，添加 --verbose 可输出全部信息
 `);
   } else if (ctx === 'pull_request') {
     const number = getPRNumber();
@@ -174,7 +174,7 @@ ${list}
 ${list}
 
 提示: 以上命令自动使用环境变量 CNB_REPO_SLUG 和 CNB_PULL_REQUEST_IID，无需手动传 --path
-      添加 --summary 可只输出核心摘要字段
+      默认只输出摘要信息，添加 --verbose 可输出全部信息
 `);
   } else {
     // 未知上下文，两组都显示
@@ -195,7 +195,7 @@ ${prList}
   CNB_ISSUE_IID          - Issue 编号 (Issue 事件)
   CNB_PULL_REQUEST_IID   - PR 编号 (PR 事件)
 
-  添加 --summary 可只输出核心摘要字段
+  默认只输出摘要信息，添加 --verbose 可输出全部信息
 `);
   }
 }
