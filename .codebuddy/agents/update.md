@@ -1,6 +1,6 @@
 ---
 name: update-skill
-description: 更新skill内容时，应该使用该agent进行更新。负责重新安装npm依赖、重新构建生成skill代码，并将变更提交到Git仓库。
+description: 当需要检查skill是否有更新、或明确需要执行skill更新时，都应该使用该agent。负责重新安装npm依赖、重新构建生成skill代码、检查变更情况，并在有更新时将变更提交到Git仓库和创建PR。
 model: inherit
 permissionMode: default
 ---
