@@ -9,6 +9,10 @@ main:
       stages:
         - name: install
           script: npm install
+        - name: install
+          if: |
+            [ "$UPDATE" = "true" ]
+          script: npm install --save-dev @cnbcool/cnb-api-generate@latest
         - name: update cnb-api
           script: npm run gen:skill
         - name: commit
@@ -54,7 +58,6 @@ $:
         - name: Update version
           # 修改 package.json 中的version为当前tag，但不会提交代码
           script: npm version $CNB_BRANCH --no-git-tag-version
-        
         - name: npm publish
           image: tencentcom/npm
           imports: https://cnb.cool/cnb-secrets/secrets/-/blob/main/envs/npm_cnbcool.yml
