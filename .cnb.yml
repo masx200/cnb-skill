@@ -2,7 +2,34 @@ include:
   # pr 评审后自动合并
   - https://cnb.cool/cnb/cool/pipeline-templates/-/blob/main/.pipeline-for-pr.yml
 
+main:
+  web_trigger_update_cnb_api:
+    - docker:
+        image: node:22
+      stages:
+        - name: install
+          script: npm install
+        - name: update cnb-api
+          script: npm run gen:skill
+        - name: commit
+          image: tencentcom/git-commit:latest
+          settings:
+            add:
+              - skills/cnb-api
+              - package.json
+              - package-lock.json
+            commitMessage: "chore: update cnb-api by ci"
+          exports:
+            branch: BRANCH
+        - name: push 事件创建 mr
+          image: cnbcool/create-pr:latest
+          settings:
+            title: "chore: update cnb-api by ci"
+            target_branch: main
+            head_branch: $BRANCH
+
 $:
+
   vscode:
     - docker:
         # 指定开发环境镜像，可以是任意可访问的镜像。
@@ -24,14 +51,14 @@ $:
     - docker:
         image: node:22
       stages:
-      - name: Update version
-        # 修改 package.json 中的version为当前tag，但不会提交代码
-        script: npm version $CNB_BRANCH --no-git-tag-version
-      
-      - name: npm publish
-        image: tencentcom/npm
-        imports: https://cnb.cool/cnb-secrets/secrets/-/blob/main/envs/npm_cnbcool.yml
-        settings:
-          token: $NPM_TOKEN
-          folder: ./
-          fail_on_version_conflict: true
+        - name: Update version
+          # 修改 package.json 中的version为当前tag，但不会提交代码
+          script: npm version $CNB_BRANCH --no-git-tag-version
+        
+        - name: npm publish
+          image: tencentcom/npm
+          imports: https://cnb.cool/cnb-secrets/secrets/-/blob/main/envs/npm_cnbcool.yml
+          settings:
+            token: $NPM_TOKEN
+            folder: ./
+            fail_on_version_conflict: true
