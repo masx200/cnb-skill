@@ -9,25 +9,38 @@ description: CNB OpenAPI 交互能力，支持仓库、Issue、PR、流水线、
 
 ## 快捷命令（优先使用）
 
-可用快捷命令：
-- `issues`: `get`, `list-comments`, `comment`, `close`, `open`, `list-labels`, `add-labels`, `list-assignees`, `add-assignees`, `upload-file`, `upload-image`
-- `pulls`: `get`, `list-files`, `list-commits`, `list-comments`, `comment`, `list-labels`, `add-labels`, `check-status`, `list-reviews`, `list-assignees`, `upload-file`, `upload-image`
+issues 快捷命令：
+- `cnb issues get` — 获取 Issue 详情
+- `cnb issues list-comments` — 列出 Issue 评论
+- `cnb issues comment --data '{"body":"内容"}'` — 发表 Issue 评论
+- `cnb issues close` — 关闭 Issue
+- `cnb issues open` — 打开 Issue
+- `cnb issues list-labels` — 列出 Issue 标签
+- `cnb issues add-labels --data '{"labels":["标签"]}'` — 添加 Issue 标签
+- `cnb issues list-assignees` — 查看 Issue 处理人
+- `cnb issues add-assignees --data '{"assignees":["用户名"]}'` — 添加 Issue 处理人
+- `cnb issues upload-file --data '{"file":"本地文件路径"}'` — 上传文件到 Issue
+- `cnb issues upload-image --data '{"file":"本地图片路径"}'` — 上传图片到 Issue
+
+pulls 快捷命令：
+- `cnb pulls get` — 获取 PR 详情
+- `cnb pulls list-files` — 列出 PR 变更文件
+- `cnb pulls list-commits` — 列出 PR 提交记录
+- `cnb pulls list-comments` — 列出 PR 评论
+- `cnb pulls comment --data '{"body":"内容"}'` — 发表 PR 评论
+- `cnb pulls list-labels` — 列出 PR 标签
+- `cnb pulls add-labels --data '{"labels":["标签"]}'` — 添加 PR 标签
+- `cnb pulls check-status` — 查看 CI 状态
+- `cnb pulls list-reviews` — 查看评审列表
+- `cnb pulls list-assignees` — 查看 PR 处理人
+- `cnb pulls add-assignees --data '{"assignees":["用户名"]}'` — 添加 PR 处理人
+- `cnb pulls upload-file --data '{"file":"本地文件路径"}'` — 上传文件到 PR
+- `cnb pulls upload-image --data '{"file":"本地图片路径"}'` — 上传图片到 PR
 
 注意：
-- **路径参数自动注入**：仓库 slug、Issue/PR 编号优先从环境变量自动获取，无需额外传入
+- **路径参数自动注入**：仓库 slug、Issue/PR 编号优先从环境变量自动获取，无需额外传入任何其他参数
 - **默认只输出摘要**：会精简响应输出结果，只返回核心字段。加 `--verbose` 输出完整数据。
 - 快捷命令只能操作当前仓库的当前Issue或PR。跨仓库或跨编号操作请使用其他 API 命令。
-
-用法: `cnb <module> <command>`
-- ✅ `cnb issues get`
-- ✅ `cnb pulls comment --data '{"body":"内容"}'`
-
-需要 `--data` 的快捷命令: 
-- `comment`: `--data '{"body":"内容"}'`
-- `add-labels`: `--data '{"labels":["标签"]}'`
-- `add-assignees`: `--data '{"assignees":["用户名"]}'`
-- `upload-file`: `--data '{"file":"本地文件路径"}'`（自动完成上传全流程）
-- `upload-image`: `--data '{"file":"本地图片路径"}'`（自动完成上传全流程）
 
 ## 其他 API（快捷命令不满足时使用）
 
