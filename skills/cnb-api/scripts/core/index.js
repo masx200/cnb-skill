@@ -272,7 +272,7 @@ function isStandardResponse(response) {
 function formatOutput(response, verbose, summary, toolKey) {
   // --verbose 模式：输出完整原始信息
   if (verbose) {
-    return JSON.stringify(response, null, 2);
+    return JSON.stringify(response);
   }
 
   // converter 可能返回裸 data（没有标准 {status, data} 结构），直接输出
@@ -280,10 +280,10 @@ function formatOutput(response, verbose, summary, toolKey) {
     if (summary) {
       const summarized = (0, _shortcuts.summarizeResponse)(response, toolKey);
       if (summarized !== null) {
-        return JSON.stringify(summarized, null, 2);
+        return JSON.stringify(summarized);
       }
     }
-    return JSON.stringify(response, null, 2);
+    return JSON.stringify(response);
   }
 
   // 精简响应
@@ -296,7 +296,7 @@ function formatOutput(response, verbose, summary, toolKey) {
       compact.data = summarized;
     }
   }
-  return JSON.stringify(compact, null, 2);
+  return JSON.stringify(compact);
 }
 
 /**
