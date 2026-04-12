@@ -5,10 +5,13 @@
  *
  * 用法: node scripts/get-failed-stage-logs.js <sn>
  *
+ * 自动获取所有失败 Stage 的详细日志和错误信息，同时输出耗时数据辅助分析。
+ * 内置降级逻辑：Stage 详情失败时自动尝试全量日志下载（含 base64 解码）。
+ *
  * 环境变量:
- *   CNB_API_ENDPOINT - API 地址，默认 https://api.cnb.cool
+ *   CNB_API_ENDPOINT - API 地址（必填）
  *   CNB_REPO_SLUG    - 仓库标识，如 owner/repo（必填）
- *   PLUGIN_CNB_ACCESS_TOKEN        - 访问令牌（必填）
+ *   PLUGIN_CNB_ACCESS_TOKEN - 访问令牌（必填）
  */
 
 const sn = process.argv[2];
@@ -44,12 +47,52 @@ async function request(path) {
   return res.json();
 }
 
+async function requestText(path) {
+  const url = `${API_ENDPOINT}/${REPO_SLUG}${path}`;
+  const res = await fetch(url, { headers: HEADERS });
+  if (!res.ok) {
+    throw new Error(`请求失败: ${res.status} ${res.statusText} — ${url}`);
+  }
+  return res.text();
+}
+
 async function getBuildStatus(sn) {
   return request(`/-/build/status/${sn}`);
 }
 
 async function getStageDetail(sn, pipelineId, stageId) {
   return request(`/-/build/logs/stage/${sn}/${pipelineId}/${stageId}`);
+}
+
+/**
+ * 降级方案：下载全量日志
+ * API 返回可能是 JSON（含 base64 编码的 data.data 字段）或纯文本
+ */
+async function downloadFullLog(pipelineId) {
+  const url = `${API_ENDPOINT}/${REPO_SLUG}/-/build/logs/${pipelineId}`;
+  const res = await fetch(url, { headers: HEADERS });
+  if (!res.ok) {
+    throw new Error(`全量日志下载失败: ${res.status} ${res.statusText}`);
+  }
+
+  const body = await res.text();
+
+  // 尝试 JSON 解析（可能含 base64 编码）
+  try {
+    const json = JSON.parse(body);
+    if (json.data && typeof json.data === 'string') {
+      // base64 编码的日志
+      return Buffer.from(json.data, 'base64').toString('utf-8');
+    }
+    if (json.data && json.data.data && typeof json.data.data === 'string') {
+      return Buffer.from(json.data.data, 'base64').toString('utf-8');
+    }
+    // JSON 但不是预期格式，返回原始内容
+    return JSON.stringify(json, null, 2);
+  } catch {
+    // 纯文本格式，直接返回
+    return body;
+  }
 }
 
 async function main() {
@@ -102,10 +145,32 @@ async function main() {
           }
           console.log('  ─── 日志结束 ───');
         } else {
-          console.log('  （无日志内容）');
+          console.log('  （无日志内容，尝试降级获取全量日志...）');
+          throw new Error('Stage 详情无日志内容，降级到全量日志');
         }
       } catch (e) {
-        console.error(`  查询 Stage 详情失败: ${e.message}`);
+        // 降级：尝试下载全量日志
+        console.log(`  Stage 详情获取失败或无日志（${e.message}），尝试全量日志下载...`);
+        try {
+          const fullLog = await downloadFullLog(pipelineId);
+          if (fullLog && fullLog.trim()) {
+            console.log('  ─── 全量日志（末尾 100 行）───');
+            const lines = fullLog.split('\n');
+            const tail = lines.slice(Math.max(0, lines.length - 100));
+            for (const line of tail) {
+              console.log(`  ${line}`);
+            }
+            if (lines.length > 100) {
+              console.log(`  ... (省略了前 ${lines.length - 100} 行，共 ${lines.length} 行)`);
+            }
+            console.log('  ─── 全量日志结束 ───');
+          } else {
+            console.log('  全量日志也为空');
+          }
+        } catch (e2) {
+          console.error(`  全量日志下载也失败: ${e2.message}`);
+          console.log('  请使用 cnb-api 手动获取各 Stage 详情');
+        }
       }
 
       console.log();
@@ -115,6 +180,19 @@ async function main() {
   if (!hasFailure) {
     console.log('所有流水线均无失败的 Stage');
     console.log(`整体构建状态: ${buildStatus.status}`);
+  }
+
+  // 附加：输出所有 Stage 的耗时概览（辅助性能分析）
+  console.log('\n━━━ 耗时概览（所有 Stage）━━━\n');
+  for (const [pipelineName, pipeline] of pipelines) {
+    const { stages } = pipeline;
+    if (!Array.isArray(stages)) continue;
+    for (const stage of stages) {
+      const name = stage.name || stage.id;
+      const duration = stage.duration != null ? `${stage.duration}ms` : 'N/A';
+      const statusIcon = stage.status === 'success' ? '✅' : stage.status === 'error' ? '❌' : '⏳';
+      console.log(`  ${statusIcon} ${pipelineName} → ${name}: ${duration} (${stage.status})`);
+    }
   }
 }
 
