@@ -19,7 +19,7 @@ allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 
 根据触发场景决定工作分支：
 
-- PR 评论触发（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_HEAD`，在此分支上继续修改
+- PR 评论触发（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_BRANCH`，在此分支上继续修改
 - 用户指定了分支或 PR：切换到对应分支继续开发
 - 需要新建分支时：基于当前分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`
 
@@ -60,7 +60,7 @@ curl -s -X POST "${CNB_API_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls" \
   -d "{\"base\":\"$target_branch\",\"head\":\"$branch_name\",\"title\":\"{类型}: {简短描述}\",\"body\":\"{变更目的与主要改动点}\"}"
 ```
 
-pr 页面地址："${CNB_API_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls/${iid}"
+pr 页面地址："${CNB_WEB_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls/${iid}"
 
 ## 注意事项
 
