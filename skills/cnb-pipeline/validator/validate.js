@@ -8,7 +8,9 @@ const jsYaml = require('js-yaml');
 const Ajv = require('ajv').default;
 const addFormats = require('ajv-formats');
 
-const SCHEMA_URL = 'https://docs.cnb.cool/conf-schema-zh.json';
+const CNB_WEB_PROTOCOL = process.env.CNB_WEB_PROTOCOL || 'https';
+const CNB_WEB_HOST = process.env.CNB_WEB_HOST || 'cnb.cool';
+const SCHEMA_URL = `${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/conf-schema-zh.json`;
 const SCHEMA_CACHE = path.join(__dirname, '.schema-cache.json');
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 
