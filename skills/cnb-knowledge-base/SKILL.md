@@ -12,14 +12,14 @@ allowed-tools: WebFetch
 
 > 下方 URL 中的 `${CNB_WEB_PROTOCOL}` 和 `${CNB_WEB_HOST}` 为环境变量，使用前先 `echo` 获取实际值再拼接。
 
-CNB 官方文档站点：`${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}`
+CNB 官方文档站点：`${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}`
 
 提供两种文档索引：
 
 | 索引 | URL | 说明 |
 |------|-----|------|
-| 增量索引 | `${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/llms.txt` | 文档目录索引，包含所有文档的标题和路径链接 |
-| 全量文档 | `${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/llms-full.txt` | 包含所有文档的完整内容（体积较大） |
+| 增量索引 | `${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/llms.txt` | 文档目录索引，包含所有文档的标题和路径链接 |
+| 全量文档 | `${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/llms-full.txt` | 包含所有文档的完整内容（体积较大） |
 
 ## 文档覆盖范围
 
@@ -46,7 +46,7 @@ CNB 文档涵盖以下主要领域：
 使用 WebFetch 获取文档目录索引：
 
 ```
-WebFetch url: ${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/llms.txt
+WebFetch url: ${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/llms.txt
 prompt: 列出所有文档的标题和路径链接，帮我找到与「{用户问题的关键词}」相关的文档路径
 ```
 
@@ -55,11 +55,11 @@ prompt: 列出所有文档的标题和路径链接，帮我找到与「{用户�
 根据索引中匹配到的文档路径，拼接完整 URL 并获取文档内容：
 
 ```
-WebFetch url: ${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}{文档路径}
+WebFetch url: ${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}{文档路径}
 prompt: 提取这篇文档的完整内容，保留代码示例和配置说明
 ```
 
-**注意**：索引中的路径格式为 `/zh/category/topic.md`，拼接后完整 URL 为 `${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/category/topic.md`。
+**注意**：索引中的路径格式为 `/zh/category/topic.md`，拼接后完整 URL 为 `${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/category/topic.md`。
 
 ### 第四步：整理并回答
 
@@ -71,7 +71,7 @@ prompt: 提取这篇文档的完整内容，保留代码示例和配置说明
 
 ## 注意事项
 
-- 如果增量索引中没有找到相关文档，可以尝试使用全量文档 `${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/llms-full.txt` 进行搜索
+- 如果增量索引中没有找到相关文档，可以尝试使用全量文档 `${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/llms-full.txt` 进行搜索
 - 如果一个文档无法完全回答用户问题，可以获取多个相关文档进行综合回答
 - 始终优先使用官方文档内容回答，不要臆造信息
 - 回答时附带文档来源链接，方便用户查阅原文
