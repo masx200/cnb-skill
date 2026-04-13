@@ -27,10 +27,8 @@ function getToolParamDefs(moduleName, toolName) {
  * @returns 格式化后的参数对象，包含 module, tool, path, query, data 等
  */
 function formatParams(params) {
-  console.log(JSON.stringify(params));
   // 先将 CLI 带 '-' 的参数名还原为原始 '_'/'@' 参数名
   params = (0, _restoreOriginalKeys.restoreOriginalKeys)(params);
-  console.log(params);
   const formatted = {
     module: params.module,
     tool: params.tool
