@@ -8,7 +8,7 @@
  * 环境变量:
  *   CNB_API_ENDPOINT - API 地址，默认 https://api.cnb.cool
  *   CNB_REPO_SLUG    - 仓库标识，如 owner/repo（必填）
- *   PLUGIN_CNB_ACCESS_TOKEN - 访问令牌（必填）
+ *   CNB_TOKEN        - 访问令牌（必填，CNB 平台内置环境变量）
  */
 
 const sn = process.argv[2];
@@ -19,20 +19,20 @@ if (!sn) {
 
 const API_ENDPOINT = process.env.CNB_API_ENDPOINT;
 const REPO_SLUG = process.env.CNB_REPO_SLUG;
-const TOKEN = process.env.PLUGIN_CNB_ACCESS_TOKEN;
+const TOKEN = process.env.CNB_TOKEN;
 
 if (!REPO_SLUG) {
   console.error('缺少环境变量 CNB_REPO_SLUG');
   process.exit(1);
 }
 if (!TOKEN) {
-  console.error('缺少环境变量 PLUGIN_CNB_ACCESS_TOKEN');
+  console.error('缺少环境变量 CNB_TOKEN');
   process.exit(1);
 }
 
 const HEADERS = {
   Accept: 'application/vnd.cnb.api+json',
-  Authorization: TOKEN,
+  Authorization: `Bearer ${TOKEN}`,
 };
 
 async function request(path) {
