@@ -187,6 +187,7 @@ function formatParams(params) {
   if (paramDefs) {
     const pathDef = paramDefs.path || {};
     const queryDef = paramDefs.query || {};
+    const bodyDef = paramDefs.body || {};
     const reservedKeys = new Set(['module', 'tool', 'help', 'short', 'verbose', 'path', 'query', 'data', 'h', 'v']);
     for (const [key, value] of Object.entries(params)) {
       if (reservedKeys.has(key)) continue;
@@ -204,6 +205,20 @@ function formatParams(params) {
           formatted.query[key] = Number(value);
         } else {
           formatted.query[key] = value;
+        }
+      } else if (bodyDef && bodyDef.schema) {
+        // 归入 data（请求体字段）
+        const bodyProps = bodyDef.schema.type === 'array' ? bodyDef.schema.items?.properties : bodyDef.schema.properties;
+        if (bodyProps && bodyProps[key]) {
+          if (!formatted.data) formatted.data = {};
+          // 不覆盖 --data 中已显式指定的字段
+          if (!(key in formatted.data)) {
+            formatted.data[key] = value;
+          }
+        } else {
+          // 未知参数，尝试放入 query（兼容）
+          if (!formatted.query) formatted.query = {};
+          formatted.query[key] = typeof value === 'string' && !isNaN(Number(value)) ? Number(value) : value;
         }
       } else {
         // 未知参数，尝试放入 query（兼容）
