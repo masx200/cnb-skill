@@ -106,7 +106,15 @@ function formatParams(params) {
       } else if (bodyProps[key]) {
         // body 字段（无冲突，直接用原 key）
         if (!formatted.data) formatted.data = {};
-        formatted.data[key] = Array.isArray(value) ? value : (0, _parsers.tryParseJSON)(value);
+        if (Array.isArray(value)) {
+          formatted.data[key] = value;
+        } else if (bodyProps[key].type === 'string') {
+          // schema 定义为 string 类型时，保持原始字符串，不做 JSON 解析
+          // 避免纯数字字符串（如 "123"）被转为 number
+          formatted.data[key] = value;
+        } else {
+          formatted.data[key] = (0, _parsers.tryParseJSON)(value);
+        }
       } else {
         // 处理 d- 前缀（冲突时 CLI 以 d- 前缀传入）
         const stripped = key.startsWith('d-') || key.startsWith('d_') ? key.replace(/^d[-_]/, '') : key;

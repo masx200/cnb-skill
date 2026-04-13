@@ -3,6 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
+exports.PR_SHORTCUTS = exports.ISSUE_SHORTCUTS = void 0;
 exports.detectEventContext = detectEventContext;
 exports.resolveShortcut = resolveShortcut;
 exports.showShort = showShort;
@@ -40,7 +41,7 @@ function getPRNumber() {
 // 快捷命令定义
 // ============================================================
 
-const ISSUE_SHORTCUTS = [{
+const ISSUE_SHORTCUTS = exports.ISSUE_SHORTCUTS = [{
   shortName: 'get',
   realTool: 'get-issue',
   description: '获取详情'
@@ -100,7 +101,7 @@ const ISSUE_SHORTCUTS = [{
   upload: true,
   dataTip: "--file 图片路径"
 }];
-const PR_SHORTCUTS = [{
+const PR_SHORTCUTS = exports.PR_SHORTCUTS = [{
   shortName: 'get',
   realTool: 'get-pull',
   description: '获取详情'
