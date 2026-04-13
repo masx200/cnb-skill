@@ -8,7 +8,7 @@ supports: cnb
 
 根据用户需求，生成或修改符合 CNB 云原生构建平台规范的 `.cnb.yml` 配置文件。
 
-> 本文档 URL 中的 `${CNB_WEB_PROTOCOL}` 和 `${CNB_WEB_HOST}` 为环境变量，使用前先 `echo` 获取实际值再拼接。
+> 本文档 URL 中的 `${CNB_WEB_PROTOCOL:-https}` 和 `${CNB_WEB_HOST:-cnb.cool}` 为环境变量，使用前先 `echo` 获取实际值再拼接。
 
 ## 工作流程
 
@@ -86,7 +86,7 @@ main:                         # 精确匹配
 | `issue.comment@npc` / `pull_request.comment@npc` | @NPC 触发 | 评论者为触发者 |
 | `vscode` | 云原生开发 | 当前分支 |
 
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/trigger-rule.md
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/trigger-rule.md
 
 ### Pipeline
 
@@ -124,7 +124,7 @@ main:
 ```
 
 > 未指定 docker 时使用缺省镜像 `cnbcool/default-build-env`。
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/build-env.md
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/build-env.md
 
 ### Stage
 
@@ -226,7 +226,7 @@ jobs:                   jobs:
 
 以下字段支持 `$VAR` 替换：`env`、`imports`、`options`/`optionsFrom`、`settings`/`settingsFrom`、`docker`(image/build/volumes)、`stage.image`、`ifModify`、`name`、`lock.key`、`allowFailure`、`runner.tags`。用 `\$` 阻止替换。
 
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/env.md
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/env.md
 
 ### 内置任务
 
@@ -250,7 +250,7 @@ jobs:                   jobs:
 | `tapd:comment` | TAPD 评论 | `comment`, `type` |
 | `vscode:go` | 控制云开发环境可用时机 | 无 |
 
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/internal-steps.md
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/internal-steps.md
 
 ### Include 和 !reference
 
@@ -258,7 +258,7 @@ jobs:                   jobs:
 # .cnb.yml
 include:
   - .ci/build.yml                               # 本地
-  - "${CNB_WEB_ENDPOINT}/org/tpl/-/blob/main/ci.yml"  # 远程
+  - "${CNB_WEB_ENDPOINT:-https://cnb.cool}/org/tpl/-/blob/main/ci.yml"  # 远程
   - path: .ci/optional.yml
     ignoreError: true
 
@@ -274,7 +274,7 @@ stages: !reference [.common-pipeline, stages]    # 支持最多 10 层嵌套
 ```
 
 > `!reference` 只能引用值，不能做 `<<: *anchor` 的合并展开。合并展开只能用 YAML 锚点（同文件内）。
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/simplify-configuration.md
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/simplify-configuration.md
 
 ### 数据卷缓存
 
@@ -317,7 +317,7 @@ $:
           script: ./deploy.sh production
 ```
 
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/deploy.md
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/deploy.md
 
 ### 手动触发（Web Trigger）
 
@@ -341,7 +341,7 @@ branch:
               - { name: production, value: production }
 ```
 
-> **深入文档**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/web-trigger.html
+> **深入文档**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/web-trigger.html
 
 ### 常用内置变量
 
@@ -358,7 +358,7 @@ branch:
 | `CNB_DEFAULT_BRANCH` | 默认分支名 |
 | `CNB_BUILD_WORKSPACE` | 工作空间路径 |
 
-> **完整列表**：${CNB_WEB_PROTOCOL}://docs.${CNB_WEB_HOST}/zh/build/build-in-env.md
+> **完整列表**：${CNB_WEB_PROTOCOL:-https}://docs.${CNB_WEB_HOST:-cnb.cool}/zh/build/build-in-env.md
 
 ---
 
