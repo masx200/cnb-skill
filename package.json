@@ -33,8 +33,10 @@
   },
   "author": "",
   "license": "MIT",
+  "dependencies": {
+    "@cnbcool/cnb-api-generate": "^2.1.0"
+  },
   "devDependencies": {
-    "@cnbcool/cnb-api-generate": "^2.1.0",
     "skills": "^1.4.4"
   }
 }
