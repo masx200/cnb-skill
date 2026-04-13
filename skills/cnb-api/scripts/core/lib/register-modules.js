@@ -14,14 +14,16 @@ var _shortcuts = require("../shortcuts");
  * 为单个 tool 子命令注册 Commander options
  * 直接读取预生成的 flat-options.json 中已扁平化的参数定义，无需运行时计算
  */
-function registerToolOptions(toolCmd, moduleName, toolName) {
+function registerToolOptions(toolCmd, moduleName, toolName, skipPathMandatory) {
   const moduleOptions = _flatOptionsData.flatOptionsData[moduleName];
   if (!moduleOptions) return;
   const toolOptions = moduleOptions[toolName];
   if (!toolOptions) return;
   for (const [, opt] of Object.entries(toolOptions)) {
+    // 快捷命令跳过 path 参数（由环境变量自动注入）
+    if (skipPathMandatory && opt.source === 'path') continue;
     const option = new _commander.Option(`--${opt.optKey} ${opt.valuePlaceholder}`.trim(), opt.description);
-    if (opt.required && opt.source === 'path') {
+    if (opt.required && opt.source === 'path' && !skipPathMandatory) {
       option.makeOptionMandatory();
     }
     if (opt.choices) {
@@ -44,6 +46,15 @@ function registerToolOptions(toolCmd, moduleName, toolName) {
 }
 
 /**
+ * 获取指定模块的快捷命令列表
+ */
+function getShortcutsForModule(moduleName) {
+  if (moduleName === 'issues') return _shortcuts.ISSUE_SHORTCUTS;
+  if (moduleName === 'pulls') return _shortcuts.PR_SHORTCUTS;
+  return [];
+}
+
+/**
  * 为每个模块注册子命令，使 cnb <module> -h 显示模块帮助
  * 每个 tool 的参数通过 Commander 的 option 系统注册，--help 自动展示参数说明
  */
@@ -52,6 +63,9 @@ function registerModuleCommands(program) {
   for (const [moduleName, tools] of Object.entries(modulesHelp)) {
     const toolEntries = Object.values(tools);
     const sub = program.command(moduleName).description(`${moduleName} 模块 (${toolEntries.length} tools)`).helpOption('-h, --help', '显示帮助文档');
+
+    // 收集已注册的子命令名，避免快捷命令与真实 tool 名冲突
+    const registeredNames = new Set();
 
     // 为每个 tool 注册子命令
     for (const [toolName, toolInfo] of Object.entries(tools)) {
@@ -67,6 +81,23 @@ function registerModuleCommands(program) {
 
       // 根据 flat-options.json 注册参数选项
       registerToolOptions(toolCmd, moduleName, toolName);
+      registeredNames.add(toolName);
+    }
+
+    // 为快捷命令注册 Commander 子命令（别名）
+    // 复用对应真实 tool 的选项定义，但跳过 path 参数（由环境变量自动注入）
+    const shortcuts = getShortcutsForModule(moduleName);
+    for (const shortcut of shortcuts) {
+      // 如果快捷命令名与真实 tool 名重复，跳过（真实 tool 优先）
+      if (registeredNames.has(shortcut.shortName)) continue;
+      const shortcutCmd = sub.command(shortcut.shortName).description(`[快捷] ${shortcut.description}`).option('-v, --verbose', '输出完整原始响应').helpOption('-h, --help', '显示帮助文档').showHelpAfterError(true).action(async opts => {
+        // 传入快捷命令名，executeAction 内部会通过 resolveShortcut 转换
+        await (0, _executeAction.executeAction)(moduleName, shortcut.shortName, opts, sub);
+      });
+
+      // 复用真实 tool 的选项，跳过 path 参数
+      registerToolOptions(shortcutCmd, moduleName, shortcut.realTool, true);
+      registeredNames.add(shortcut.shortName);
     }
 
     // 允许未匹配到子命令时也能正常执行（不报错）
@@ -74,16 +105,11 @@ function registerModuleCommands(program) {
     sub.allowExcessArguments();
 
     // 模块级 action：处理未匹配到子命令的情况
-    // 如果输入了快捷命令名（如 cnb issues get），Commander 匹配不到真实 tool 子命令，
-    // 会走到这里，此时尝试 resolveShortcut 将其转换为真实 tool
-    sub.argument('[tool]', '工具名称（支持快捷命令）').action(async (toolArg, opts) => {
+    sub.argument('[tool]', '工具名称（支持快捷命令）').action(async (toolArg, _opts) => {
       if (toolArg) {
-        const shortcut = (0, _shortcuts.resolveShortcut)(moduleName, toolArg);
-        if (shortcut) {
-          // 快捷命令匹配成功，走 executeAction 流程
-          await (0, _executeAction.executeAction)(moduleName, toolArg, opts, sub);
-          return;
-        }
+        // 此处已不会再命中快捷命令（因为已注册为子命令），仅作兜底
+        sub.help();
+        return;
       }
       sub.help();
     });
