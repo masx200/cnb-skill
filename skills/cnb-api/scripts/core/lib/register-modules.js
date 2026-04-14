@@ -95,8 +95,12 @@ function registerModuleCommands(program) {
         await (0, _executeAction.executeAction)(moduleName, shortcut.shortName, opts, sub);
       });
 
-      // 复用真实 tool 的选项，跳过 path 参数
-      registerToolOptions(shortcutCmd, moduleName, shortcut.realTool, true);
+      // 上传命令只需要 --file，不复用真实 tool 的 body 选项（name/size/content_type 由上传流程自动获取）
+      if (!shortcut.upload) {
+        registerToolOptions(shortcutCmd, moduleName, shortcut.realTool, true);
+      } else {
+        shortcutCmd.requiredOption('--file <string>', '本地文件路径。必填。');
+      }
       registeredNames.add(shortcut.shortName);
     }
 
