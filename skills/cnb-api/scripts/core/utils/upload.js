@@ -170,7 +170,11 @@ async function handleUpload(shortcut, filePath, toolFunction, pathParams) {
     name: fileName,
     size: fileSize
   };
-  const uploadResponse = await toolFunction(pathParams, requestBody);
+
+  // Issue API 签名: fn({ repo, number }, body)
+  // PR API 签名:    fn(repo, body)
+  const apiFirstArg = isIssueUpload ? pathParams : pathParams.repo;
+  const uploadResponse = await toolFunction(apiFirstArg, requestBody);
 
   // 提取 upload_url
   const responseData = uploadResponse?.data;
