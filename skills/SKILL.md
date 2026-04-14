@@ -29,8 +29,7 @@
 
 | 技能 | 说明 | 适用场景 |
 |:------|:------|:------|
-| cnb-pipeline | 编写 CNB 云原生构建流水线配置（.cnb.yml），覆盖触发规则、构建环境、阶段任务、插件配置 | 需要生成或修改 .cnb.yml 流水线配置时 |
-| diagnose-ci-pipeline | CI 流水线失败诊断，支持多入口触发，深度分析根因，给出修复建议 | 流水线失败、CI 报错、构建失败需要诊断时 |
+| cnb-pipeline | CNB 流水线配置与诊断：编写/修改 .cnb.yml 配置，诊断流水线失败原因，优化构建性能 | 需要生成或修改 .cnb.yml 流水线配置、流水线失败诊断、CI 性能优化时 |
 
 ### 工具
 
@@ -51,12 +50,11 @@
 4. **代码评审**（review、审查 PR）→ 使用 `code-review`
 5. **查看 PR 变更**（diff、文件变更列表）→ 使用 `pr-diff`
 6. **总结 PR 变更**（摘要、变更说明）→ 使用 `pr-summary`
-7. **编写流水线配置**（.cnb.yml、CI/CD 配置）→ 使用 `cnb-pipeline`
-8. **诊断流水线失败**（构建报错、CI 失败）→ 使用 `diagnose-ci-pipeline`
-9. **上传附件**（图片、文件上传到 Issue/PR）→ 使用 `upload-attachment`
-10. **路径转换**（Issue/PR 中的相对路径解析）→ 使用 `text-path-converter`
-11. **指挥 NPC**（@npc 完成任务）→ 使用 `npc-delegate`
-12. **TAPD 资源**（获取需求、缺陷、任务）→ 使用 `tapd-resource-fetcher`
+7. **流水线配置与诊断**（.cnb.yml、CI/CD 配置、构建报错、CI 失败、构建慢）→ 使用 `cnb-pipeline`
+8. **上传附件**（图片、文件上传到 Issue/PR）→ 使用 `upload-attachment`
+9. **路径转换**（Issue/PR 中的相对路径解析）→ 使用 `text-path-converter`
+10. **指挥 NPC**（@npc 完成任务）→ 使用 `npc-delegate`
+11. **TAPD 资源**（获取需求、缺陷、任务）→ 使用 `tapd-resource-fetcher`
 
 ## 使用方式
 

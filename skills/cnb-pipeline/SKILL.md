@@ -1,16 +1,23 @@
 ---
 name: cnb-pipeline
-description: 编写 CNB 云原生构建流水线配置文件。根据用户需求生成或修改 .cnb.yml 配置文件，覆盖触发规则、构建环境、阶段任务、插件配置等完整语法。触发关键词：写流水线、配置流水线、生成 .cnb.yml、cnb 配置、云原生构建配置、添加 CI/CD。
+description: CNB 流水线配置与诊断。编写/修改 .cnb.yml 配置文件，诊断流水线失败原因，优化构建性能。触发关键词：写流水线、配置流水线、生成 .cnb.yml、cnb 配置、云原生构建配置、添加 CI/CD、流水线失败、CI 报错、构建失败、诊断流水线、pipeline failed、流水线慢、构建耗时长、流水线优化、CI 太慢、优化构建时间。
 supports: cnb
 ---
 
-# CNB 流水线配置助手
+# CNB 流水线配置与诊断
 
-根据用户需求，生成或修改符合 CNB 云原生构建平台规范的 `.cnb.yml` 配置文件。
+生成/修改 `.cnb.yml` 配置文件，诊断流水线失败，优化构建性能。
 
 > 本文档 URL 中的 `${CNB_WEB_PROTOCOL:-https}` 和 `${CNB_WEB_HOST:-cnb.cool}` 为环境变量，使用前先 `echo` 获取实际值再拼接。
 
-## 工作流程
+## 模式判定
+
+根据用户意图自动选择工作模式：
+
+- **配置模式**（写/改流水线）→ 走下方「配置工作流程」
+- **诊断模式**（失败/报错/慢/优化）→ 走下方「诊断工作流程」
+
+## 配置工作流程
 
 1. **了解需求** -- 明确触发分支、事件、构建语言/环境、构建步骤、特殊需求。信息充足可直接生成。
 2. **查看现有配置** -- 修改场景下先读取 `.cnb.yml` 和 `.ci/` 目录。
@@ -27,6 +34,16 @@ node validator/validate.js .cnb.yml
 ```
 
 两项均通过（`YAML 语法` + `Schema`）才算有效。`--refresh` 可强制更新 Schema 缓存。
+
+## 诊断工作流程
+
+> 详细流程见 `references/diagnose-guide.md`，依赖 [cnb-api] skill。
+
+1. **确定构建 sn** -- 从用户提供的链接/sn/PR 编号获取，或查询最近失败/成功的构建。
+2. **获取数据**：
+   - 失败诊断：`node scripts/get-failed-stage-logs.js {sn}`
+   - 性能优化：`node scripts/get-pipeline-timing.js {sn}`
+3. **分析并输出报告** -- 判定失败类型或耗时瓶颈，给出修复/优化建议。配置相关问题结合语法速查分析。
 
 ---
 
@@ -176,6 +193,7 @@ docker:
 | `references/builtin-tasks.md` | 所有内置任务类型（cnb:trigger、git:release 等）及参数说明 |
 | `references/env-variables.md` | 环境变量声明/导入/导出/传递的完整用法 |
 | `references/best-practices.md` | YAML 锚点复用、按功能拆分 .ci/ 目录、Pipeline 编排等最佳实践 |
+| `references/diagnose-guide.md` | CI 失败诊断流程、性能优化分析流程、失败类型判定表、常见优化点 |
 
 ---
 
