@@ -27,15 +27,15 @@ allowed-tools: Bash,Read,Glob,Grep
 上传图片：
 
 ```bash
-cnb issues upload-image --data '{"file":"<本地文件路径>"}'
-cnb pulls upload-image --data '{"file":"<本地文件路径>"}'
+cnb issues upload-image --file 本地文件路径
+cnb pulls upload-image --file 本地文件路径
 ```
 
 上传普通文件：
 
 ```bash
-cnb issues upload-file --data '{"file":"<本地文件路径>"}'
-cnb pulls upload-file --data '{"file":"<本地文件路径>"}'
+cnb issues upload-file --file 本地文件路径
+cnb pulls upload-file --file 本地文件路径
 ```
 
 ### 3. 使用上传结果
