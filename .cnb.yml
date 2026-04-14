@@ -12,7 +12,7 @@ main:
         - name: install
           if: |
             [ "$UPDATE" = "true" ]
-          script: npm install --save-dev @cnbcool/cnb-api-generate@latest
+          script: npm install --save @cnbcool/cnb-api-generate@latest
         - name: update cnb-api
           script: npm run gen:skill
         - name: commit
