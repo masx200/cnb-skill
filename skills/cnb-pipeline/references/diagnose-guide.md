@@ -1,17 +1,10 @@
----
-name: diagnose-ci-pipeline
-description: CI 流水线诊断大师。支持失败诊断（分析构建失败原因并给出修复建议）和性能优化（分析流水线耗时瓶颈并给出加速方案）。支持通过 PR 编号、构建编号 sn、构建链接或描述触发。触发关键词：流水线失败、CI 报错、构建失败、诊断流水线、pipeline failed、流水线慢、构建耗时长、流水线优化、CI 太慢、优化构建时间。
-supports: cnb
----
-
-# CI 流水线诊断大师
+# CI 流水线诊断指南
 
 支持两种模式：**🔧 失败诊断**（构建失败时分析根因并修复）和 **⚡ 性能优化**（构建慢时分析瓶颈并加速）。
 
 ## 依赖
 
 - [cnb-api]: 查询构建状态、下载日志（通过 `cnb --help` 逐级探索可用命令）
-- [cnb-pipeline]: 分析或优化 `.cnb.yml` 配置时调用
 
 ## 模式判定
 
@@ -42,7 +35,7 @@ supports: cnb
 ### Step 2F：获取失败日志
 
 ```bash
-node ~/.codebuddy/skills/diagnose-ci-pipeline/scripts/get-failed-stage-logs.js {sn}
+node scripts/get-failed-stage-logs.js {sn}
 ```
 
 脚本自动完成：查询构建状态 → 定位失败 Stage → 获取详细日志 → 输出耗时概览。
@@ -52,7 +45,7 @@ node ~/.codebuddy/skills/diagnose-ci-pipeline/scripts/get-failed-stage-logs.js {
 | 类型 | 特征关键词 | 处理 |
 |------|-----------|------|
 | 🔴 代码问题 | `error:` `FAILED` `test failed` `eslint` `TypeError` `SyntaxError` `npm ERR!` `ERESOLVE` | 定位错误文件和行号，分析是否与最近提交相关 |
-| 🟡 配置问题 | `image not found` `pull image failed` `invalid configuration` `env not set` `permission denied` `OOM` | 读取 `.cnb.yml` 和 `.ci/` 目录，调用 `cnb-pipeline` 分析配置 |
+| 🟡 配置问题 | `image not found` `pull image failed` `invalid configuration` `env not set` `permission denied` `OOM` | 读取 `.cnb.yml` 和 `.ci/` 目录，分析配置 |
 | 🔵 外部服务 | `ETIMEDOUT` `ECONNREFUSED` `ENOTFOUND` `502/503/504` `rate limit` `SSL` | 指出故障服务和现象，建议重试 |
 
 ### Step 4F：输出诊断报告
@@ -66,7 +59,7 @@ node ~/.codebuddy/skills/diagnose-ci-pipeline/scripts/get-failed-stage-logs.js {
 ### Step 2P：获取耗时数据
 
 ```bash
-node ~/.codebuddy/skills/diagnose-ci-pipeline/scripts/get-pipeline-timing.js {sn}
+node scripts/get-pipeline-timing.js {sn}
 ```
 
 脚本自动完成：查询构建状态 → 计算各 Stage 耗时排行 → 获取 Top 3 慢 Stage 的日志 → 检测潜在优化点。
@@ -84,7 +77,7 @@ node ~/.codebuddy/skills/diagnose-ci-pipeline/scripts/get-pipeline-timing.js {sn
 | 串行可并行化 | 多个无依赖 Stage 串行执行 |
 | 重复工作 | 多处相同 install/build 命令 |
 
-配置分析：读取 `.cnb.yml` 和 `.ci/` 目录，调用 `cnb-pipeline` 分析并行优化空间、缓存配置、镜像选择。
+配置分析：读取 `.cnb.yml` 和 `.ci/` 目录，分析并行优化空间、缓存配置、镜像选择。
 
 ### Step 4P：输出优化报告
 
