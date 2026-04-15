@@ -37,6 +37,6 @@
     "skills": "^1.4.4"
   },
   "dependencies": {
-    "@cnbcool/cnb-api-generate": "^2.2.1"
+    "@cnbcool/cnb-api-generate": "^2.2.2"
   }
 }

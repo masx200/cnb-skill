@@ -7,6 +7,20 @@ description: CNB OpenAPI 交互能力，支持仓库、Issue、PR、流水线、
 
 操作 CNB 平台资源的 CLI 工具。
 
+## 安装CLI
+
+检查是否已安装
+
+```bash
+cnb
+```
+
+如果没有安装，则安装
+
+```bash
+npm install @cnbcool/cnb-cli -g
+```
+
 ## 快捷命令（优先使用）
 
 issues 快捷命令：
