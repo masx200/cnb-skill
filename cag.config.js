@@ -52,6 +52,17 @@ module.exports = {
             return data
           }
         },
+        'post@/{repo}/-/pulls': {
+          converter: 'convert-link',
+          handler: (handler, fetchOriginParams, data) => {
+            if (data && data.number && process.env.CNB_WEB_ENDPOINT && fetchOriginParams && fetchOriginParams.path && fetchOriginParams.path.repo) {
+              const { repo } = fetchOriginParams.path;
+              const web_url = `${process.env.CNB_WEB_ENDPOINT}/${repo}/-/pulls/${data.number}`;
+              console.log(`\nPR 页面路径: ${web_url}\n`);
+            }
+            return data
+          }
+        },
       }
     }
   }
