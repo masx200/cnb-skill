@@ -52,6 +52,17 @@ module.exports = {
             return data
           }
         },
+        'post@/{repo}/-/pulls': {
+          converter: 'convert-link',
+          handler: (handler, fetchOriginParams, data) => {
+            if (data && data.number) {
+              const repo = fetchOriginParams.path.repo;
+              data.web_url = `https://cnb.cool/${repo}/-/pulls/${data.number}`;
+              console.log(`\nPR 页面路径: ${data.web_url}\n`);
+            }
+            return data
+          }
+        },
       }
     }
   }
