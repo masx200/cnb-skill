@@ -8,7 +8,7 @@
   },
   "files": [
     "bin/",
-    "skills/cnb-api/scripts/"
+    "cli/"
   ],
   "engines": {
     "node": ">=18.0.0"
@@ -37,6 +37,6 @@
     "skills": "^1.4.4"
   },
   "dependencies": {
-    "@cnbcool/cnb-api-generate": "^2.2.2"
+    "@cnbcool/cnb-api-generate": "^2.3.0"
   }
 }
