@@ -37,6 +37,7 @@
 |:------|:------|:------|
 | upload-attachment | 上传附件到 Issue 或 PR，支持图片和普通文件，返回 Markdown 附件链接 | 需要在 Issue 或 PR 中上传文件或图片时 |
 | text-path-converter | 将 Issue/PR 内容中的相对路径转换为绝对 URL | 读取 Issue 或 PR 内容时需要解析相对路径 |
+| npc-search | 搜索 NPC 角色，通过关键词语义搜索公开 NPC，推荐最合适的角色并告知使用方式 | 用户想查找、搜索、推荐 NPC 角色，或不知道用哪个 NPC 时 |
 | npc-delegate | 指挥 NPC 干活，提供工作模式开启指南，确保 NPC 具备代码变更权限 | 用户在 Issue 或 PR 中 @npc 让其完成开发任务时 |
 | tapd-resource-fetcher | 获取 TAPD SaaS 资源（需求、缺陷、任务、迭代） | 用户提供 TAPD 链接或提及 TAPD 资源时 |
 
@@ -53,8 +54,9 @@
 7. **流水线配置与诊断**（.cnb.yml、CI/CD 配置、构建报错、CI 失败、构建慢）→ 使用 `cnb-pipeline`
 8. **上传附件**（图片、文件上传到 Issue/PR）→ 使用 `upload-attachment`
 9. **路径转换**（Issue/PR 中的相对路径解析）→ 使用 `text-path-converter`
-10. **指挥 NPC**（@npc 完成任务）→ 使用 `npc-delegate`
-11. **TAPD 资源**（获取需求、缺陷、任务）→ 使用 `tapd-resource-fetcher`
+10. **搜索 NPC 角色**（查找 NPC、推荐 NPC、搜索 NPC、不知道用哪个 NPC）→ 使用 `npc-search`
+11. **指挥 NPC**（@npc 完成任务）→ 使用 `npc-delegate`
+12. **TAPD 资源**（获取需求、缺陷、任务）→ 使用 `tapd-resource-fetcher`
 
 ## 使用方式
 
