@@ -64,35 +64,81 @@ try {
 
 // 仓库级事件只能放在 "$" 兜底分支下，不能放在具体分支名下。
 // 参考 SKILL.md 中 "$" 的说明：兜底（未被 glob 匹配的分支 + tag_push/issue 等）
-const REPO_LEVEL_EVENT_PREFIXES = ['issue.', 'crontab:', 'crontab ', 'tag_deploy.', 'web_trigger', 'api_trigger'];
+const REPO_LEVEL_EVENT_PREFIXES = ['issue.', 'tag_deploy.'];
 const REPO_LEVEL_EVENT_EXACT = new Set(['tag_push', 'auto_tag', 'vscode']);
 
+// crontab 事件必须放在具体分支名下，不能放在 $ 兜底分支或通配符分支下
+const CRONTAB_EVENT_PREFIXES = ['crontab:', 'crontab '];
+
+// web_trigger / api_trigger 建议放在 $ 兜底分支下（仅 warning，不强制）
+const TRIGGER_EVENT_PREFIXES = ['web_trigger', 'api_trigger'];
+
+function getBaseEvent(eventKey) {
+  return eventKey.split('@')[0];
+}
+
 function isRepoLevelEvent(eventKey) {
-  // 去掉 @npc 等修饰符，取基础事件名
-  const baseEvent = eventKey.split('@')[0];
+  const baseEvent = getBaseEvent(eventKey);
   if (REPO_LEVEL_EVENT_EXACT.has(baseEvent)) return true;
   return REPO_LEVEL_EVENT_PREFIXES.some(prefix => baseEvent.startsWith(prefix));
 }
 
+function isCrontabEvent(eventKey) {
+  const baseEvent = getBaseEvent(eventKey);
+  return CRONTAB_EVENT_PREFIXES.some(prefix => baseEvent.startsWith(prefix));
+}
+
+function isTriggerEvent(eventKey) {
+  const baseEvent = getBaseEvent(eventKey);
+  return TRIGGER_EVENT_PREFIXES.some(prefix => baseEvent.startsWith(prefix));
+}
+
+// 判断分支 key 是否为通配符/glob 模式（包含 *、**、!、| 等特殊字符）
+function isWildcardBranch(branchKey) {
+  return /[*?!|()\[\]]/.test(branchKey);
+}
+
 const semanticErrors = [];
+const semanticWarnings = [];
 
 if (doc && typeof doc === 'object' && !Array.isArray(doc)) {
   for (const [branchKey, branchValue] of Object.entries(doc)) {
     // 跳过非分支 key：include 声明、以 . 开头的 YAML 锚点定义
     if (branchKey === 'include' || branchKey.startsWith('.')) continue;
-    // $ 是兜底分支，允许任何事件
-    if (branchKey === '$') continue;
-    // 检查该分支下是否有仓库级事件
+
+    const isDollar = branchKey === '$';
+    const isWildcard = isWildcardBranch(branchKey);
+
     if (branchValue && typeof branchValue === 'object' && !Array.isArray(branchValue)) {
       for (const eventKey of Object.keys(branchValue)) {
-        if (isRepoLevelEvent(eventKey)) {
+        // 仓库级事件（issue.*, tag_push 等）只能放在 $ 兜底分支下
+        if (isRepoLevelEvent(eventKey) && !isDollar) {
           semanticErrors.push(
             `分支 "${branchKey}" 下不允许使用仓库级事件 "${eventKey}"，请将其移至 "$" 兜底分支下`
+          );
+        }
+
+        // crontab 事件必须放在具体分支名下，不能放在 $ 或通配符分支下
+        if (isCrontabEvent(eventKey) && (isDollar || isWildcard)) {
+          semanticErrors.push(
+            `${isDollar ? '"$" 兜底分支' : `通配符分支 "${branchKey}"`} 下不允许使用 crontab 事件 "${eventKey}"，请将其移至具体的分支名下`
+          );
+        }
+
+        // web_trigger / api_trigger 建议放在 $ 兜底分支下（warning，不强制）
+        if (isTriggerEvent(eventKey) && !isDollar) {
+          semanticWarnings.push(
+            `分支 "${branchKey}" 下的 "${eventKey}" 建议移至 "$" 兜底分支下`
           );
         }
       }
     }
   }
+}
+
+if (semanticWarnings.length > 0) {
+  console.warn('\n⚠️  语义校验警告:');
+  semanticWarnings.forEach(w => console.warn(' ', w));
 }
 
 if (semanticErrors.length > 0) {
