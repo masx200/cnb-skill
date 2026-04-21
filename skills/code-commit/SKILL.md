@@ -1,12 +1,14 @@
 ---
 name: code-commit
-description: 编写代码并提交推送。通过新建分支并创建 PR 的方式提交变更，支持实现功能、修复 Bug、重构优化等。
+description: 编写代码并提交推送。支持新建分支编写代码并提 PR，或直接切换到 PR 源分支修改代码并提交。适用于实现功能、修复 Bug、重构优化、代码review意见修改等场景。关键词：提PR、写代码、改代码、修bug、新建分支、代码提交、push、commit、pull request。
 allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 ---
 
 # 自动编码并提交推送
 
-根据用户需求自动编写代码，**始终通过新建分支 + 创建 PR 的方式**提交变更，禁止在当前分支直接 push。
+根据用户需求选择：
+1. 新建分支 -> 编写代码 -> 推送代码 -> 并创建 PR
+2. 切换到 PR 源分支 -> 编写代码 -> 推送代码更新 PR
 
 ## 步骤
 
@@ -15,14 +17,13 @@ allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 分析用户输入，明确要修改的文件、功能/Bug 描述、目标分支（PR 的 base，默认当前分支）。
 如需了解项目结构，直接在当前工作区读取代码。如需了解 PR 变更，可使用 pr-diff Skill
 
-### 2. 准备分支
-
-> ⚠️ **强制规则**：无论当前分支是什么、是否受保护，都必须通过"新建分支 + 创建 PR"的方式提交，**严禁在当前分支直接 commit/push**。
+### 2. 判断场景并准备分支
 
 根据触发场景决定工作分支：
 
 - **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_BRANCH`，在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
-- **其它所有情况**（包括用户指定基于某分支开发）：基于目标分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+- **ISSUE 评论触发** PR 已存在，则切换到 PR 源分支继续开发
+- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支  `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
 
 ### 3. 编写代码
 
@@ -59,8 +60,6 @@ cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
   --body "{变更目的与主要改动点}"
 ```
 
-pr 页面地址："${CNB_WEB_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls/${iid}"
-
 ## 注意事项
 
 - 编码前先理解项目结构和代码风格
@@ -69,6 +68,5 @@ pr 页面地址："${CNB_WEB_ENDPOINT}/${CNB_REPO_SLUG}/-/pulls/${iid}"
 
 ## 禁止的操作
 
-- ❌ 在当前分支直接 `commit` / `push`（除"PR 评论触发"场景外，必须新建分支并创建 PR）
+- ❌ PR 不存在时，禁止直接在当前分支上修改代码，需新建分支并创建 PR
 - ❌ `git push --force`（不要强制推送，除非用户明确要求；如需覆盖可用 `--force-with-lease`）
-- ❌ 新建分支场景下省略第 6 步创建 PR
