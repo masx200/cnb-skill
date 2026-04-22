@@ -35,25 +35,25 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --skill
 **Linux / macOS**：
 
 ```bash
-curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh
 ```
 
 安装指定版本：
 
 ```bash
-curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.2
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh -s 1.4.2
 ```
 
 **Windows（PowerShell）**：
 
 ```powershell
-irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
+irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
 ```
 
 安装指定版本：
 
 ```powershell
-$v="1.4.2"; irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
+$v="1.4.2"; irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
 ```
 
 #### 方式二：手动下载
