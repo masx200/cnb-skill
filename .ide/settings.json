@@ -1,0 +1,9 @@
+{
+    "codingcopilot.welcomeMessage": "never",
+    "gitlens.showWelcomeOnInstall": false,
+    "workbench.startupEditor": "none",
+    "gitblame.inlineMessageEnabled": true,
+    "gitblame.inlineMessageFormat": "${author.name}, (${time.ago}) · ${commit.summary}",
+    "extensions.autoCheckUpdates": false,
+    "npm.autoDetect": "off"
+}
