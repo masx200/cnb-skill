@@ -26,7 +26,48 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --skill
 
 ### 安装 cnb-cli
 
-使用 cnb-skills 还需安装 cnb-cli
+使用 cnb-skills 还需安装 cnb-cli，支持以下安装方式：
+
+#### 方式一：一键安装脚本（推荐）
+
+自动检测操作系统和 CPU 架构，下载对应的二进制文件：
+
+```bash
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash
+```
+
+安装指定版本：
+
+```bash
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash -s -- -v 1.4.1
+```
+
+安装到自定义目录：
+
+```bash
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash -s -- -d ~/.local/bin
+```
+
+#### 方式二：手动下载
+
+从 [Releases](https://cnb.cool/cnb/skills/cnb-skill/-/releases) 页面下载对应平台的二进制文件：
+
+| 平台 | 下载链接 |
+|------|---------|
+| macOS (Apple Silicon) | [cnb-darwin-arm64](https://cnb.cool/cnb/skills/cnb-skill/-/releases/download/1.4.1/cnb-darwin-arm64) |
+| macOS (Intel) | [cnb-darwin-x64](https://cnb.cool/cnb/skills/cnb-skill/-/releases/download/1.4.1/cnb-darwin-x64) |
+| Linux (x64) | [cnb-linux-x64](https://cnb.cool/cnb/skills/cnb-skill/-/releases/download/1.4.1/cnb-linux-x64) |
+| Linux (ARM64) | [cnb-linux-arm64](https://cnb.cool/cnb/skills/cnb-skill/-/releases/download/1.4.1/cnb-linux-arm64) |
+| Windows (x64) | [cnb-windows-x64.exe](https://cnb.cool/cnb/skills/cnb-skill/-/releases/download/1.4.1/cnb-windows-x64.exe) |
+
+下载后赋予执行权限并移动到 PATH 目录：
+
+```bash
+chmod +x cnb-*
+sudo mv cnb-* /usr/local/bin/cnb
+```
+
+#### 方式三：npm 安装
 
 ```bash
 # 运行环境要求 Node.js 20.x 及以上版本
