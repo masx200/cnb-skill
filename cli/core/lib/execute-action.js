@@ -4,24 +4,18 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.executeAction = executeAction;
-var _fs = _interopRequireDefault(require("fs"));
-var _path = _interopRequireDefault(require("path"));
 var _shortcuts = require("../shortcuts");
 var _upload = require("../utils/upload");
 var _formatParams = require("./format-params");
 var _formatOutput = require("./format-output");
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _loader = require("../../loader");
+// @ts-ignore
+
 /**
  * 加载 tool 模块并返回其 default 导出函数
  */
 function loadToolFunction(moduleName, toolName) {
-  const toolPath = _path.default.join(__dirname, '../../modules', `${moduleName}/${toolName}.js`);
-  if (!_fs.default.existsSync(toolPath)) {
-    console.error(`工具文件不存在: ${toolPath}`);
-    process.exit(1);
-  }
-  const toolModule = require(toolPath);
-  const toolFunction = toolModule.default;
+  const toolFunction = (0, _loader.getLoader)(moduleName, toolName);
   if (!toolFunction) {
     console.error(`工具函数不存在`);
     process.exit(1);

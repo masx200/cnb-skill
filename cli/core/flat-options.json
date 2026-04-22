@@ -976,7 +976,8 @@
         "source": "query",
         "choices": [
           "Group",
-          "Repo"
+          "Repo",
+          "RootGroup"
         ],
         "defaultValue": "Group"
       },
@@ -1714,7 +1715,7 @@
         "source": "path"
       }
     },
-    "post-issue-file-asset-upload-url": {
+    "post-issue-comment-file-asset-upload-url": {
       "repo": {
         "optKey": "repo",
         "valuePlaceholder": "<string>",
@@ -1764,7 +1765,7 @@
         "source": "body"
       }
     },
-    "post-issue-image-asset-upload-url": {
+    "post-issue-comment-image-asset-upload-url": {
       "repo": {
         "optKey": "repo",
         "valuePlaceholder": "<string>",
@@ -2117,6 +2118,24 @@
         "source": "path"
       }
     },
+    "get-issue-properties": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "number": {
+        "optKey": "number",
+        "valuePlaceholder": "<number>",
+        "description": "[必填] Issue唯一标识编号。",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      }
+    },
     "update-issue-properties": {
       "repo": {
         "optKey": "repo",
@@ -2157,6 +2176,50 @@
         "required": false,
         "isArray": false,
         "source": "body"
+      }
+    },
+    "list-repo-visible-properties": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      }
+    },
+    "list-repo-invisible-properties": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "page": {
+        "optKey": "page",
+        "valuePlaceholder": "<number>",
+        "description": "页码，默认1。",
+        "required": false,
+        "isArray": false,
+        "source": "query"
+      },
+      "page-size": {
+        "optKey": "page-size",
+        "valuePlaceholder": "<number>",
+        "description": "每页数量，默认10。",
+        "required": false,
+        "isArray": false,
+        "source": "query"
+      },
+      "keyword": {
+        "optKey": "keyword",
+        "valuePlaceholder": "<string>",
+        "description": "搜索关键字。",
+        "required": false,
+        "isArray": false,
+        "source": "query"
       }
     }
   },
@@ -8638,6 +8701,14 @@
         "isArray": false,
         "source": "body"
       },
+      "cron-auto-trigger": {
+        "optKey": "cron-auto-trigger",
+        "valuePlaceholder": "",
+        "description": "是否允许仓库按照.cnb.yml配置自动触发定时任务。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
       "forked-repo-auto-trigger": {
         "optKey": "forked-repo-auto-trigger",
         "valuePlaceholder": "",
@@ -8817,7 +8888,7 @@
       "slug": {
         "optKey": "slug",
         "valuePlaceholder": "<string>",
-        "description": "[必填] repo",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
         "required": true,
         "isArray": false,
         "source": "path"
@@ -8825,7 +8896,7 @@
       "issue-rule": {
         "optKey": "issue-rule",
         "valuePlaceholder": "<string>",
-        "description": "问题规则，用于筛选特定类型的问题",
+        "description": "问题规则，用于筛选特定类型的问题。示例值：`critical-risk`, `LIC_CRITICAL`, `VUL_CRITICAL`",
         "required": false,
         "isArray": false,
         "source": "query"
@@ -8833,7 +8904,7 @@
       "risk-level": {
         "optKey": "risk-level",
         "valuePlaceholder": "<string>",
-        "description": "严重程度，用于筛选特定风险等级的问题",
+        "description": "严重程度，用于筛选特定风险等级的问题。枚举值：`info`, `warning`, `error`, `fatal`, `all`",
         "required": false,
         "isArray": false,
         "source": "query"
@@ -8841,7 +8912,7 @@
       "page": {
         "optKey": "page",
         "valuePlaceholder": "<number>",
-        "description": "分页页码",
+        "description": "分页页码。",
         "required": false,
         "isArray": false,
         "source": "query",
@@ -8850,7 +8921,7 @@
       "page-size": {
         "optKey": "page-size",
         "valuePlaceholder": "<number>",
-        "description": "每页条数",
+        "description": "分页页大小。",
         "required": false,
         "isArray": false,
         "source": "query",
@@ -8861,7 +8932,7 @@
       "slug": {
         "optKey": "slug",
         "valuePlaceholder": "<string>",
-        "description": "[必填] repo",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
         "required": true,
         "isArray": false,
         "source": "path"
@@ -8869,7 +8940,7 @@
       "record-id": {
         "optKey": "record-id",
         "valuePlaceholder": "<number>",
-        "description": "[必填] 源码扫描问题记录ID",
+        "description": "[必填] 源码扫描问题记录ID。",
         "required": true,
         "isArray": false,
         "source": "path"
