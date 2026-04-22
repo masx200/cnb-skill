@@ -1,6 +1,6 @@
 # CNB CLI 安装脚本 (Windows PowerShell)
 # 用法: irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
-# 指定版本: $v="1.4.1"; irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
+# 指定版本: $v="1.4.2"; irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
 
@@ -23,7 +23,7 @@ function Get-Arch {
 
 # 获取最新版本号
 function Get-LatestVersion {
-  # 支持通过 $v 变量指定版本: $v="1.4.1"; irm ... | iex
+  # 支持通过 $v 变量指定版本: $v="1.4.2"; irm ... | iex
   if ($v -and $v -ne "") { return $v }
 
   try {
@@ -33,7 +33,7 @@ function Get-LatestVersion {
     }
   } catch {}
 
-  $fallback = "1.4.1"
+  $fallback = "1.4.2"
   Write-Warn "无法获取最新版本，使用默认版本: $fallback"
   return $fallback
 }

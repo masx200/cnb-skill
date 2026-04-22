@@ -41,7 +41,7 @@ curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
 安装指定版本：
 
 ```bash
-curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.1
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.2
 ```
 
 **Windows（PowerShell）**：
@@ -53,7 +53,7 @@ irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
 安装指定版本：
 
 ```powershell
-$v="1.4.1"; irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
+$v="1.4.2"; irm https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.ps1 | iex
 ```
 
 #### 方式二：手动下载
