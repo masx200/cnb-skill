@@ -101,10 +101,10 @@
     "list-issue-activities": {
       "pageSize": "page_size"
     },
-    "post-issue-file-asset-upload-url": {
+    "post-issue-comment-file-asset-upload-url": {
       "contentType": "content_type"
     },
-    "post-issue-image-asset-upload-url": {
+    "post-issue-comment-image-asset-upload-url": {
       "contentType": "content_type"
     },
     "list-issue-comments": {
@@ -125,6 +125,9 @@
     "update-issue-properties": {
       "propertiesKey": "properties@key",
       "propertiesValue": "properties@value"
+    },
+    "list-repo-invisible-properties": {
+      "pageSize": "page_size"
     }
   },
   "repositories": {
@@ -501,6 +504,7 @@
     },
     "put-pipeline-settings": {
       "autoTrigger": "auto_trigger",
+      "cronAutoTrigger": "cron_auto_trigger",
       "forkedRepoAutoTrigger": "forked_repo_auto_trigger"
     },
     "put-pull-request-settings": {
