@@ -2,12 +2,40 @@
 set -e
 
 # CNB CLI 安装脚本
-# 用法: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash
+# 用法: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
+# 指定版本: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.1
 
 REPO_BASE="https://cnb.cool/cnb/skills/cnb-skill/-/releases/download"
 NAME="cnb"
-INSTALL_DIR="/usr/local/bin"
+INSTALL_DIR=""
 VERSION=""
+
+# 自动选择最佳安装目录
+detect_install_dir() {
+  # 如果用户通过 -d 指定了目录，直接使用
+  if [ -n "$INSTALL_DIR" ]; then
+    return
+  fi
+
+  # 按优先级检查 PATH 中可写的目录
+  local candidates=(
+    "$HOME/.local/bin"
+    "$HOME/bin"
+    "/usr/local/bin"
+  )
+
+  for dir in "${candidates[@]}"; do
+    if echo "$PATH" | tr ':' '\n' | grep -qx "$dir"; then
+      if [ -w "$dir" ]; then
+        INSTALL_DIR="$dir"
+        return
+      fi
+    fi
+  done
+
+  # PATH 中没有可写目录，尝试 ~/.local/bin（推荐的用户级目录）
+  INSTALL_DIR="$HOME/.local/bin"
+}
 
 # 颜色输出
 RED='\033[0;31m'
@@ -26,7 +54,9 @@ detect_os() {
   case "$os" in
     Linux*)  echo "linux" ;;
     Darwin*) echo "darwin" ;;
-    MINGW*|MSYS*|CYGWIN*) echo "windows" ;;
+    MINGW*|MSYS*|CYGWIN*)
+      error "Windows 请直接下载 exe 文件: ${REPO_BASE}/latest/cnb-windows-x64.exe"
+      ;;
     *) error "不支持的操作系统: $os" ;;
   esac
 }
@@ -69,10 +99,6 @@ get_latest_version() {
 parse_args() {
   while [ $# -gt 0 ]; do
     case "$1" in
-      -v|--version)
-        VERSION="$2"
-        shift 2
-        ;;
       -d|--dir)
         INSTALL_DIR="$2"
         shift 2
@@ -82,7 +108,9 @@ parse_args() {
         exit 0
         ;;
       *)
-        error "未知参数: $1\n使用 --help 查看帮助"
+        # 位置参数作为版本号: curl ... | sh -s 1.4.1
+        VERSION="$1"
+        shift
         ;;
     esac
   done
@@ -93,22 +121,18 @@ usage() {
 CNB CLI 安装脚本
 
 用法:
-  install.sh [选项]
+  install.sh [版本号] [选项]
 
 选项:
-  -v, --version <版本号>    指定安装版本（默认: 最新版本）
-  -d, --dir <目录>          指定安装目录（默认: /usr/local/bin）
+  -d, --dir <目录>          指定安装目录
   -h, --help                显示帮助信息
 
 示例:
   # 安装最新版本
-  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash
+  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
 
   # 安装指定版本
-  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash -s -- -v 1.4.1
-
-  # 安装到自定义目录
-  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | bash -s -- -d ~/.local/bin
+  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.1
 EOF
 }
 
@@ -121,15 +145,8 @@ main() {
   os=$(detect_os)
   arch=$(detect_arch)
 
-  # Windows + ARM64 不支持
-  if [ "$os" = "windows" ] && [ "$arch" = "arm64" ]; then
-    error "暂不支持 Windows ARM64 架构"
-  fi
-
-  # Linux/Darwin + x64/arm64 都支持，Windows 仅支持 x64
-  if [ "$os" = "windows" ] && [ "$arch" != "x64" ]; then
-    error "Windows 仅支持 x64 架构"
-  fi
+  # 选择安装目录
+  detect_install_dir
 
   info "系统: $os | 架构: $arch"
 
@@ -137,11 +154,7 @@ main() {
   info "安装版本: $version"
 
   # 构造文件名
-  if [ "$os" = "windows" ]; then
-    filename="${NAME}-${os}-${arch}.exe"
-  else
-    filename="${NAME}-${os}-${arch}"
-  fi
+  filename="${NAME}-${os}-${arch}"
 
   # 构造下载 URL
   url="${REPO_BASE}/${version}/${filename}"
@@ -166,9 +179,6 @@ main() {
   fi
 
   local target="${INSTALL_DIR}/${NAME}"
-  if [ "$os" = "windows" ]; then
-    target="${target}.exe"
-  fi
 
   # 尝试直接移动，失败则用 sudo
   if mv "$tmp_file" "$target" 2>/dev/null; then
@@ -182,11 +192,33 @@ main() {
   info "安装成功！已安装到: $target"
   info "版本: $("$target" --version 2>/dev/null || echo "$version")"
 
-  # 检查是否在 PATH 中
-  if ! command -v "$NAME" &>/dev/null; then
-    warn "$INSTALL_DIR 不在 PATH 中，请手动添加:"
-    warn "  export PATH=\"$INSTALL_DIR:\$PATH\""
-    warn "或将上述命令添加到 ~/.bashrc 或 ~/.zshrc 中"
+  # 检查是否在 PATH 中，不在则自动配置
+  if ! echo "$PATH" | tr ':' '\n' | grep -qx "$INSTALL_DIR"; then
+    local shell_profile=""
+    if [ -n "$ZSH_VERSION" ] || [ "$(basename "$SHELL")" = "zsh" ]; then
+      shell_profile="$HOME/.zshrc"
+    elif [ -n "$BASH_VERSION" ] || [ "$(basename "$SHELL")" = "bash" ]; then
+      if [ -f "$HOME/.bashrc" ]; then
+        shell_profile="$HOME/.bashrc"
+      else
+        shell_profile="$HOME/.profile"
+      fi
+    else
+      shell_profile="$HOME/.profile"
+    fi
+
+    local path_line="export PATH=\"$INSTALL_DIR:\$PATH\""
+
+    # 避免重复添加
+    if ! grep -qF "$INSTALL_DIR" "$shell_profile" 2>/dev/null; then
+      echo "" >> "$shell_profile"
+      echo "# CNB CLI" >> "$shell_profile"
+      echo "$path_line" >> "$shell_profile"
+      info "已将 $INSTALL_DIR 添加到 $shell_profile"
+    fi
+
+    warn "请运行以下命令使配置生效（或重新打开终端）:"
+    warn "  source $shell_profile"
   fi
 
   echo ""
