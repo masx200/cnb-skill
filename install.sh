@@ -65,6 +65,15 @@ detect_os() {
 detect_arch() {
   local arch
   arch="$(uname -m)"
+
+  # macOS 下通过 Rosetta 运行时 uname -m 可能返回 x86_64，
+  # 用 sysctl 检测真实硬件架构
+  if [ "$(uname -s)" = "Darwin" ] && [ "$arch" = "x86_64" ]; then
+    if sysctl -n hw.optional.arm64 2>/dev/null | grep -q "1"; then
+      arch="arm64"
+    fi
+  fi
+
   case "$arch" in
     x86_64|amd64)  echo "x64" ;;
     aarch64|arm64)  echo "arm64" ;;
