@@ -2,6 +2,16 @@ include:
   # pr 评审后自动合并
   - https://cnb.cool/cnb/cool/pipeline-templates/-/blob/main/.pipeline-for-pr.yml
 
+.docker-config:
+  build:
+    dockerfile: .ide/Dockerfile
+    by:
+      - .ide/settings.json
+    versionBy:
+      - .ide/settings.json
+  volumes: 
+      - /root/.bun/install/cache
+
 main:
   web_trigger_update_cnb_api:
     - docker:
@@ -55,15 +65,23 @@ $:
     - docker:
         image: node:22
       stages:
+        - name: changelog
+          image: cnbcool/changelog
+          settings:
+            latestChangeLogTarget: LATEST_CHANGELOG.md
+        - name: upload release
+          type: git:release
+          options:
+            descriptionFromFile: LATEST_CHANGELOG.md
         - name: Update version
           # 修改 package.json 中的version为当前tag，但不会提交代码
           script: npm version $CNB_BRANCH --no-git-tag-version
-        - name: npm install
-          script: npm install
-        - name: npm build
-          script: npm run build
-        - name: npm compile
-          script: npm run compile:all
+        - name: bun install
+          script: bun install
+        - name: bun run build
+          script: bun run build
+        - name: bun run compile
+          script: bun run compile:all
         - name: release 上传 compile 目录全部文件
           image: cnbcool/attachments:latest
           settings:
