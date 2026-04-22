@@ -6,3 +6,6 @@ generated
 skills-lock.json
 .codebuddy/skills
 .agents
+
+compile/
+dist/

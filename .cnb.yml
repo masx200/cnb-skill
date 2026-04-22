@@ -58,6 +58,17 @@ $:
         - name: Update version
           # 修改 package.json 中的version为当前tag，但不会提交代码
           script: npm version $CNB_BRANCH --no-git-tag-version
+        - name: npm install
+          script: npm install
+        - name: npm build
+          script: npm run build
+        - name: npm compile
+          script: npm run compile:all
+        - name: release 上传 compile 目录全部文件
+          image: cnbcool/attachments:latest
+          settings:
+            attachments:
+              - "./compile/*" 
         - name: npm publish
           image: tencentcom/npm
           imports: https://cnb.cool/cnb-secrets/secrets/-/blob/main/envs/npm_cnbcool.yml
