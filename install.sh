@@ -3,7 +3,7 @@ set -e
 
 # CNB CLI 安装脚本
 # 用法: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
-# 指定版本: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.2
+# 指定版本: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.3
 
 REPO_BASE="https://cnb.cool/cnb/skills/cnb-skill/-/releases/download"
 NAME="cnb"
@@ -97,7 +97,7 @@ get_latest_version() {
 
   if [ -z "$latest" ]; then
     # 回退到默认版本
-    latest="1.4.2"
+    latest="1.4.3"
     warn "无法获取最新版本，使用默认版本: $latest"
   fi
 
@@ -117,7 +117,7 @@ parse_args() {
         exit 0
         ;;
       *)
-        # 位置参数作为版本号: curl ... | sh -s 1.4.2
+        # 位置参数作为版本号: curl ... | sh -s 1.4.3
         VERSION="$1"
         shift
         ;;
@@ -141,7 +141,7 @@ CNB CLI 安装脚本
   curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
 
   # 安装指定版本
-  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.2
+  curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.4.3
 EOF
 }
 
