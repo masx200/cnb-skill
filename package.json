@@ -42,7 +42,7 @@
   "license": "MIT",
   "devDependencies": {
     "bun": "^1.3.9",
-    "@cnbcool/cnb-api-generate": "^2.3.3",
+    "@cnbcool/cnb-api-generate": "^2.3.4",
     "skills": "^1.4.4"
   }
 }

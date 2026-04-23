@@ -1,6 +1,6 @@
 ﻿# CNB CLI Install Script (Windows PowerShell)
 # Usage: irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
-# Specify version: $v="1.4.2"; irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
+# Specify version: $v="1.4.3"; irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
 $RepoBase = "https://cnb.cool/cnb/skills/cnb-skill/-/releases/download"
@@ -25,7 +25,7 @@ function Get-LatestVersion {
         $html = Invoke-RestMethod -Uri "https://cnb.cool/cnb/skills/cnb-skill/-/releases" -UseBasicParsing
         if ($html -match '/releases/download/(\d+\.\d+\.\d+)/') { return $Matches[1] }
     } catch {}
-    $fallback = "1.4.2"
+    $fallback = "1.4.3"
     Write-Warn "Cannot get latest version, using fallback: $fallback"
     return $fallback
 }
