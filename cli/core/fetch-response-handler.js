@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.fetchResponseHandler = fetchResponseHandler;
+var _plugins = require("./plugins");
 async function fetchResponseHandler(fetchOriginParams, response) {
   const config = require('./config/cag.config.js');
   const responseConverter = config?.skillConfig?.fetchConfig?.responseConverter;
@@ -22,7 +23,7 @@ async function fetchResponseHandler(fetchOriginParams, response) {
       handler
     } = convertConfig;
     try {
-      const converterExample = require(`./utils/${converter}`).default;
+      const converterExample = (0, _plugins.loadPlugin)(converter);
       if (converterExample && typeof converterExample === 'function') {
         return handler(converterExample, fetchOriginParams, response.data);
       }
