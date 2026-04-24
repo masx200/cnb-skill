@@ -65,7 +65,6 @@ function formatParams(params) {
     }
     for (const [key, value] of Object.entries(params)) {
       if (reservedKeys.has(key)) continue;
-      // boolean 值需要特殊处理：嵌套对象的 boolean 子字段不能跳过
       if (typeof value === 'boolean') {
         const nestedMapping = nestedFieldMap.get(key);
         if (nestedMapping && nestedMapping.leafSchema?.type === 'boolean') {
@@ -85,6 +84,12 @@ function formatParams(params) {
             target = target[subPathKeys[pi]];
           }
           target[subPathKeys[subPathKeys.length - 1]] = value;
+          continue;
+        }
+        if (bodyProps[key]) {
+          if (!formatted.data) formatted.data = {};
+          formatted.data[key] = value;
+          continue;
         }
         continue;
       }

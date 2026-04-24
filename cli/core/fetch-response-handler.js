@@ -25,7 +25,8 @@ async function fetchResponseHandler(fetchOriginParams, response) {
     try {
       const converterExample = (0, _plugins.loadPlugin)(converter);
       if (converterExample && typeof converterExample === 'function') {
-        return handler(converterExample, fetchOriginParams, response.data);
+        response.data = handler(converterExample, fetchOriginParams, response.data);
+        return response;
       }
     } catch (e) {
       console.error(`converter ${converter} not found`);
