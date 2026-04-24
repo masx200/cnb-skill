@@ -108,12 +108,14 @@ async function clientFetch(data) {
       urlParse.searchParams.append(key, data.params[key]);
     }
   }
+  const hasBody = data.data !== undefined && data.data !== null;
   const response = await fetch(urlParse.href, {
     method: data.method.toUpperCase(),
-    body: data.data ? JSON.stringify(data.data) : undefined,
+    body: hasBody ? JSON.stringify(data.data) : undefined,
     headers: {
       Authorization: `Bearer ${process.env.CNB_TOKEN}`,
       Accept: 'application/vnd.cnb.api+json',
+      ...(hasBody ? { 'Content-Type': 'application/vnd.cnb.api+json' } : {}),
       ...(data?.header || {})
     }
   });
