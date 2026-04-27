@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.parseUnknownOptions = parseUnknownOptions;
 exports.tryParseJSON = tryParseJSON;
 exports.tryReadFileRef = tryReadFileRef;
+exports.unescapeString = unescapeString;
 var _fs = _interopRequireDefault(require("fs"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /**
@@ -55,6 +56,22 @@ function tryReadFileRef(str) {
     return _fs.default.readFileSync(ref, 'utf8').trim();
   }
   return str;
+}
+
+/**
+ * 解析字符串中的转义序列
+ * 支持：\n \t \r \\ \a \f \v \e
+ * 不支持（避免破坏代码片段）：\xHH \uHHHH \UHHHHHHHH \0NNN \c
+ * 不认识的转义序列原样保留（如 \s \d \w 等正则元字符）
+ * @param str 要解析的字符串
+ * @returns 解析后的字符串
+ */
+function unescapeString(str) {
+  if (typeof str !== 'string') return str;
+  return str.replace(/\\(n|t|r|\\|a|f|v|e)/g, (_, seq) => {
+    const map = { n: '\n', t: '\t', r: '\r', '\\': '\\', a: '\x07', f: '\f', v: '\v', e: '\x1B' };
+    return map[seq];
+  });
 }
 
 /**
