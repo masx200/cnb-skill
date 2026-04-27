@@ -107,10 +107,8 @@ function formatParams(params) {
         if (Array.isArray(value)) {
           formatted.data[key] = value;
         } else if (bodyProps[key].type === 'string') {
-          // schema 定义为 string 类型时，保持原始字符串，不做 JSON 解析
-          // 避免纯数字字符串（如 "123"）被转为 number
-          // body 字段将字面 \n 转为真实换行
-          formatted.data[key] = key === 'body' ? value.replace(/\\n/g, '\n') : value;
+          // schema 定义为 string 类型时，不做 JSON 对象解析（避免纯数字被转为 number）
+          formatted.data[key] = (0, _parsers.unescapeString)(value);
         } else {
           formatted.data[key] = (0, _parsers.tryParseJSON)(value);
         }
