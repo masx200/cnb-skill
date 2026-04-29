@@ -157,6 +157,13 @@ const PR_SHORTCUTS = exports.PR_SHORTCUTS = [{
   repoOnly: true,
   upload: true,
   dataTip: "--file 图片路径"
+}, {
+  shortName: 'get-ci-logs',
+  realTool: '__get-ci-logs__',
+  description: '获取 CI 失败日志',
+  repoOnly: true,
+  custom: true,
+  dataTip: "--sn 构建号（可选）"
 }];
 
 // ============================================================

@@ -14,6 +14,7 @@ var _commander = require("commander");
 var _extraHelp = require("./lib/extra-help");
 var _registerModules = require("./lib/register-modules");
 var _registerFallback = require("./lib/register-fallback");
+var _login = require("./lib/login");
 var _parsers = require("./lib/parsers");
 // ============================================================
 // Commander 程序定义
@@ -26,6 +27,7 @@ program.name("cnb" || 'cnb').description('CNB OpenAPI 命令行工具').allowUnk
 // 注册命令
 // ============================================================
 
+(0, _login.registerLoginCommand)(program);
 (0, _registerModules.registerModuleCommands)(program);
 (0, _registerFallback.registerFallbackAction)(program);
 

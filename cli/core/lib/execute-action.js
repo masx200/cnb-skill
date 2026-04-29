@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.executeAction = executeAction;
 var _shortcuts = require("../shortcuts");
 var _upload = require("../utils/upload");
+var _buildDiagnostics = require("./build-diagnostics");
 var _formatParams = require("./format-params");
 var _formatOutput = require("./format-output");
 var _loader = require("../../loader");
@@ -76,6 +77,17 @@ async function executeAction(moduleArg, toolArg, opts, parentCmd) {
     const toolKey = `${shortcut.module}/${shortcut.tool}`;
     const isVerbose = !!opts.verbose;
     console.log((0, _formatOutput.formatOutput)(data, isVerbose, !isVerbose, toolKey));
+    return;
+  }
+
+  // 自定义命令走独立分支（不通过 swagger 生成的 tool 函数）
+  if (shortcut?.tool === '__get-ci-logs__') {
+    const result = await (0, _buildDiagnostics.diagnoseBuild)({
+      repo: process.env.CNB_REPO_SLUG || '',
+      sn: opts.sn || undefined,
+      prNumber: process.env.CNB_PULL_REQUEST_IID || undefined
+    });
+    console.log(result);
     return;
   }
   const formattedParams = (0, _formatParams.formatParams)(params);
