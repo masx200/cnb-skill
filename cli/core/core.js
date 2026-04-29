@@ -9,6 +9,7 @@ var _path = _interopRequireDefault(require("path"));
 var _os = _interopRequireDefault(require("os"));
 var _fetchResponseHandler = require("./fetch-response-handler");
 var _generateUniqueId = require("./utils/generate-unique-id");
+var _resolveToken = require("./utils/resolve-token");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /**
  * 格式化 API 响应
@@ -99,6 +100,7 @@ async function formatResponse(data, response) {
   return responseData;
 }
 async function clientFetch(data) {
+  const token = await (0, _resolveToken.resolveToken)();
   const domain = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
   const url = `${domain}${data.url}`;
   const urlParse = new URL(url);
@@ -112,7 +114,7 @@ async function clientFetch(data) {
     method: data.method.toUpperCase(),
     body: data.data ? JSON.stringify(data.data) : undefined,
     headers: {
-      Authorization: `Bearer ${process.env.CNB_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.cnb.api+json',
       ...(data?.header || {})
     }

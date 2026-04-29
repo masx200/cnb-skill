@@ -79,6 +79,12 @@
       "closeTimeEnd": "close_time_end",
       "orderBy": "order_by"
     },
+    "get-issue-files": {
+      "filePath": "file_path"
+    },
+    "get-issue-imgs": {
+      "imgPath": "img_path"
+    },
     "list-issues": {
       "pageSize": "page_size",
       "labelsOperator": "labels_operator",
@@ -352,6 +358,12 @@
     }
   },
   "pulls": {
+    "get-pr-files": {
+      "filePath": "file_path"
+    },
+    "get-pr-imgs": {
+      "imgPath": "img_path"
+    },
     "list-pulls": {
       "pageSize": "page_size",
       "reviewersOperator": "reviewers_operator",

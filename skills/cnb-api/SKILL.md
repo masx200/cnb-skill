@@ -35,6 +35,7 @@ pulls:
 - `cnb pulls list-assignees` — 查看 PR 处理人
 - `cnb pulls upload-file --file 文件路径` — 上传文件到 PR
 - `cnb pulls upload-image --file 图片路径` — 上传图片到 PR
+- `cnb pulls get-ci-logs` — 获取 PR 失败构建的 CI 日志和耗时分析（可选 --sn 指定构建号）
 
 注意事项：
 - **路径参数自动注入**：仓库 slug、Issue/PR 编号优先从环境变量自动获取，无需额外传入任何其他参数
