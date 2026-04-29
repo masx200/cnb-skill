@@ -41,7 +41,7 @@ curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh
 安装指定版本：
 
 ```bash
-curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh -s 1.4.3
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh -s 1.4.5
 ```
 
 **Windows（PowerShell）**：
@@ -60,13 +60,13 @@ $v="1.4.3"; irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1
 
 前往 [Releases](https://cnb.cool/cnb/skills/cnb-skill/-/releases) 页面，下载最新版本中对应平台的文件：
 
-| 平台 | 文件名 |
-|------|--------|
-| macOS (Apple Silicon) | `cnb-darwin-arm64` |
-| macOS (Intel) | `cnb-darwin-x64` |
-| Linux (x64) | `cnb-linux-x64` |
-| Linux (ARM64) | `cnb-linux-arm64` |
-| Windows (x64) | `cnb-windows-x64.exe` |
+| 平台                  | 文件名                |
+| --------------------- | --------------------- |
+| macOS (Apple Silicon) | `cnb-darwin-arm64`    |
+| macOS (Intel)         | `cnb-darwin-x64`      |
+| Linux (x64)           | `cnb-linux-x64`       |
+| Linux (ARM64)         | `cnb-linux-arm64`     |
+| Windows (x64)         | `cnb-windows-x64.exe` |
 
 下载后将文件重命名为 `cnb`（Windows 为 `cnb.exe`），放入 PATH 目录中即可使用。
 
