@@ -35,6 +35,8 @@ var _listEmail = _interopRequireDefault(require("../modules/users/list-email"));
 var _listGpgKeys = _interopRequireDefault(require("../modules/users/list-gpg-keys"));
 var _getUserInfoByName = _interopRequireDefault(require("../modules/users/get-user-info-by-name"));
 var _listUserIssues = _interopRequireDefault(require("../modules/issues/list-user-issues"));
+var _getIssueFiles = _interopRequireDefault(require("../modules/issues/get-issue-files"));
+var _getIssueImgs = _interopRequireDefault(require("../modules/issues/get-issue-imgs"));
 var _listIssues = _interopRequireDefault(require("../modules/issues/list-issues"));
 var _createIssue = _interopRequireDefault(require("../modules/issues/create-issue"));
 var _getIssue = _interopRequireDefault(require("../modules/issues/get-issue"));
@@ -179,7 +181,9 @@ var _createTag = _interopRequireDefault(require("../modules/git/create-tag"));
 var _getTag = _interopRequireDefault(require("../modules/git/get-tag"));
 var _deleteTag = _interopRequireDefault(require("../modules/git/delete-tag"));
 var _getPresignedLfsDownloadLink = _interopRequireDefault(require("../modules/git/get-presigned-lfs-download-link"));
+var _getPrFiles = _interopRequireDefault(require("../modules/pulls/get-pr-files"));
 var _deleteRepoFiles = _interopRequireDefault(require("../modules/pulls/delete-repo-files"));
+var _getPrImgs = _interopRequireDefault(require("../modules/pulls/get-pr-imgs"));
 var _deleteRepoImgs = _interopRequireDefault(require("../modules/pulls/delete-repo-imgs"));
 var _listPullsByNumbers = _interopRequireDefault(require("../modules/pulls/list-pulls-by-numbers"));
 var _listPulls = _interopRequireDefault(require("../modules/pulls/list-pulls"));
@@ -287,6 +291,8 @@ const loaderMap = {
   },
   "issues": {
     "list-user-issues": _listUserIssues.default,
+    "get-issue-files": _getIssueFiles.default,
+    "get-issue-imgs": _getIssueImgs.default,
     "list-issues": _listIssues.default,
     "create-issue": _createIssue.default,
     "get-issue": _getIssue.default,
@@ -459,7 +465,9 @@ const loaderMap = {
     "get-presigned-lfs-download-link": _getPresignedLfsDownloadLink.default
   },
   "pulls": {
+    "get-pr-files": _getPrFiles.default,
     "delete-repo-files": _deleteRepoFiles.default,
+    "get-pr-imgs": _getPrImgs.default,
     "delete-repo-imgs": _deleteRepoImgs.default,
     "list-pulls-by-numbers": _listPullsByNumbers.default,
     "list-pulls": _listPulls.default,

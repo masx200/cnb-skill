@@ -96,7 +96,12 @@ function registerModuleCommands(program) {
       });
 
       // 上传命令只需要 --file，不复用真实 tool 的 body 选项（name/size/content_type 由上传流程自动获取）
-      if (!shortcut.upload) {
+      if (shortcut.custom) {
+        // 自定义命令注册自己的选项
+        if (shortcut.realTool === '__get-ci-logs__') {
+          shortcutCmd.option('--sn <string>', '构建号（可选，默认自动从环境变量或 PR 状态获取）');
+        }
+      } else if (!shortcut.upload) {
         registerToolOptions(shortcutCmd, moduleName, shortcut.realTool, true);
       } else {
         shortcutCmd.requiredOption('--file <string>', '本地文件路径。必填。');
