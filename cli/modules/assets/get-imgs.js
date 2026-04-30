@@ -36,7 +36,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
  */
 
 /**
-* @description 注意：后续版本该接口可能将被移出 Assets 分类
+* @description 当前接口只能获取到跟 issue 和合并请求无关联的图片，有关联的图片请使用 GetIssueImgs 和 GetPrImgs 接口。另外，后续版本该接口可能将被移出 Assets 分类
 * 访问令牌调用此接口需包含以下权限。Required permissions for access token. 
 * repo-contents:r
 * @tags Assets,Pulls,Issues

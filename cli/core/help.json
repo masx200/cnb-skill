@@ -6,7 +6,7 @@
     "knowledge-base": 5,
     "search": 1,
     "users": 6,
-    "issues": 27,
+    "issues": 29,
     "repositories": 15,
     "starring": 3,
     "activities": 3,
@@ -20,7 +20,7 @@
     "badge": 3,
     "build": 8,
     "git": 35,
-    "pulls": 30,
+    "pulls": 32,
     "repo-labels": 4,
     "releases": 12,
     "security": 1,
@@ -3306,10 +3306,7 @@
                     "type": "string"
                   },
                   "identity_providers": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
+                    "type": "object"
                   },
                   "is_following": {
                     "type": "boolean",
@@ -3829,10 +3826,7 @@
                     "type": "string"
                   },
                   "identity_providers": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
+                    "type": "object"
                   },
                   "is_following": {
                     "type": "boolean",
@@ -4225,6 +4219,76 @@
                     }
                   }
                 }
+              }
+            }
+          }
+        }
+      },
+      "get-issue-files": {
+        "path": "/{repo}/-/files/issues/{file_path}",
+        "method": "get",
+        "category": "issues",
+        "filename": "get-issue-files",
+        "summary": "获取 Issue 文件，返回文件二进制内容",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              },
+              "file_path": {
+                "type": "string",
+                "description": "文件路径，如果完整文件路径是 https://cnb.cool/cnb/feedback/-/files/issues/path/to/file.txt，则 file_path 是 path/to/file.txt",
+                "name": "file_path",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get-issue-imgs": {
+        "path": "/{repo}/-/imgs/issues/{img_path}",
+        "method": "get",
+        "category": "issues",
+        "filename": "get-issue-imgs",
+        "summary": "获取 Issue 图片，返回图片二进制内容",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:r",
+        "permission": "repo-issue:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              },
+              "img_path": {
+                "type": "string",
+                "description": "图片路径，如果完整图片路径是 https://cnb.cool/cnb/feedback/-/imgs/issues/path/to/image.png，则 img_path 是 path/to/image.png",
+                "name": "img_path",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
               }
             }
           }
@@ -12980,10 +13044,7 @@
                       "type": "string"
                     },
                     "identity_providers": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
+                      "type": "object"
                     },
                     "is_following": {
                       "type": "boolean",
@@ -21930,7 +21991,7 @@
         "category": "assets",
         "filename": "get-files",
         "summary": "获取 issue 文件或合并请求文件的请求，返回文件二进制内容",
-        "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "description": "当前接口只能获取到跟 issue 和合并请求无关联的文件，有关联的文件请使用 GetIssueFiles 和 GetPrFiles 接口。另外，后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
         "permission": "repo-contents:r",
         "help": {
           "parameter": {
@@ -21965,7 +22026,7 @@
         "category": "assets",
         "filename": "get-imgs",
         "summary": "获取 issue 图片或合并请求图片的请求，返回图片二进制内容",
-        "description": "注意：后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
+        "description": "当前接口只能获取到跟 issue 和合并请求无关联的图片，有关联的图片请使用 GetIssueImgs 和 GetPrImgs 接口。另外，后续版本该接口可能将被移出 Assets 分类* 访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-contents:r",
         "permission": "repo-contents:r",
         "help": {
           "parameter": {
@@ -28328,6 +28389,41 @@
       }
     },
     "pulls": {
+      "get-pr-files": {
+        "path": "/{repo}/-/files/pulls/{file_path}",
+        "method": "get",
+        "category": "pulls",
+        "filename": "get-pr-files",
+        "summary": "获取合并请求文件，返回文件二进制内容",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              },
+              "file_path": {
+                "type": "string",
+                "description": "文件路径，如果完整文件路径是 https://cnb.cool/cnb/feedback/-/files/pulls/path/to/file.txt，则 file_path 是 path/to/file.txt",
+                "name": "file_path",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
       "delete-repo-files": {
         "path": "/{repo}/-/files/{filePath}",
         "method": "delete",
@@ -28349,6 +28445,41 @@
                 "type": "string",
                 "description": "文件访问链接的files后半部分，比如链接是 https://cnb.cool/cnb/feedback/-/files/abc/1234abcd/test.zip，filePath 就是 abc/1234abcd/test.zip。",
                 "name": "filePath",
+                "required": true
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "get-pr-imgs": {
+        "path": "/{repo}/-/imgs/pulls/{img_path}",
+        "method": "get",
+        "category": "pulls",
+        "filename": "get-pr-imgs",
+        "summary": "获取合并请求图片，返回图片二进制内容",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:r",
+        "permission": "repo-pr:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              },
+              "img_path": {
+                "type": "string",
+                "description": "图片路径，如果完整图片路径是 https://cnb.cool/cnb/feedback/-/imgs/pulls/path/to/image.png，则 img_path 是 path/to/image.png",
+                "name": "img_path",
                 "required": true
               }
             }

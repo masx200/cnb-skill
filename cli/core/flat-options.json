@@ -1192,6 +1192,42 @@
         "defaultValue": "-created_at"
       }
     },
+    "get-issue-files": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] repo",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "file-path": {
+        "optKey": "file-path",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 文件路径，如果完整文件路径是 https://cnb.cool/cnb/feedback/-/files/issues/path/to/file.txt，则 file_path 是 path/to/file.txt",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      }
+    },
+    "get-issue-imgs": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] repo",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "img-path": {
+        "optKey": "img-path",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 图片路径，如果完整图片路径是 https://cnb.cool/cnb/feedback/-/imgs/issues/path/to/image.png，则 img_path 是 path/to/image.png",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      }
+    },
     "list-issues": {
       "repo": {
         "optKey": "repo",
@@ -6508,6 +6544,24 @@
     }
   },
   "pulls": {
+    "get-pr-files": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] repo",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "file-path": {
+        "optKey": "file-path",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 文件路径，如果完整文件路径是 https://cnb.cool/cnb/feedback/-/files/pulls/path/to/file.txt，则 file_path 是 path/to/file.txt",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      }
+    },
     "delete-repo-files": {
       "repo": {
         "optKey": "repo",
@@ -6521,6 +6575,24 @@
         "optKey": "filePath",
         "valuePlaceholder": "<string>",
         "description": "[必填] 文件访问链接的files后半部分，比如链接是 https://cnb.cool/cnb/feedback/-/files/abc/1234abcd/test.zip，filePath 就是 abc/1234abcd/test.zip。",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      }
+    },
+    "get-pr-imgs": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] repo",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "img-path": {
+        "optKey": "img-path",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 图片路径，如果完整图片路径是 https://cnb.cool/cnb/feedback/-/imgs/pulls/path/to/image.png，则 img_path 是 path/to/image.png",
         "required": true,
         "isArray": false,
         "source": "path"
