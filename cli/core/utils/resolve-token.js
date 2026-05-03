@@ -14,13 +14,6 @@ var _refreshToken = require("./refresh-token");
  * 刷新失败或无 refresh_token 时终止进程并提示用户重新登录。
  */
 async function resolveToken() {
-  // 环境变量优先 CodeBuddy
-  if (process.env.CNB_TOKEN_FOR_CODEBUDDY) {
-    if (!process.env.CNB_NPC_SLUG && process.env.CNB_NPC_NAME === 'CodeBuddy') {
-      return process.env.CNB_TOKEN_FOR_CODEBUDDY;
-    }
-  }
-
   // 环境变量优先，不做过期判断
   if (process.env.CNB_TOKEN) {
     return process.env.CNB_TOKEN;
