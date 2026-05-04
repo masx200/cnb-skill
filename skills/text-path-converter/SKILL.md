@@ -1,6 +1,6 @@
 ---
 name: text-path-converter
-description: 读取 CNB (Cloud Native Build) ISSUE 或合并请求的内容时使用。将描述、评论、Review 中包含的相对路径（如 `./src/foo.ts`）转换为绝对路径，避免因路径歧义导致误读，支持纯文本与 Markdown 格式。
+description: 将 ISSUE/PR 描述、评论、Review 中的相对路径转换为绝对路径，避免路径歧义，支持纯文本与 Markdown。
 requires:
   bins: [node]
   files: [scripts/convertLink.js]

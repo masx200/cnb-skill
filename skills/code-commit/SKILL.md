@@ -1,6 +1,6 @@
 ---
 name: code-commit
-description: 编写代码并提交推送。支持新建分支编写代码并提 PR，或直接切换到 PR 源分支修改代码并提交。适用于实现功能、修复 Bug、重构优化、代码review意见修改等场景。关键词：提PR、写代码、改代码、修bug、新建分支、代码提交、push、commit、pull request。
+description: 编写代码、提交推送并创建 PR，适用于功能开发、Bug 修复、重构优化等场景。
 allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 ---
 

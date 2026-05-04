@@ -1,6 +1,6 @@
 ---
 name: npc-search
-description: 搜索 NPC 角色。当用户想查找、搜索、推荐 NPC 角色，或不知道用哪个 NPC 时使用。通过关键词语义搜索 CNB 平台上的公开 NPC 角色，帮助用户找到最适合当前需求的 NPC。触发关键词：搜索 NPC、查找 NPC、找 NPC、推荐 NPC、有什么 NPC、NPC 列表、哪个 NPC、search NPC。
+description: 通过关键词语义搜索 CNB 平台上的公开 NPC 角色，帮助用户找到最适合当前需求的 NPC。
 ---
 
 # 搜索 NPC 角色

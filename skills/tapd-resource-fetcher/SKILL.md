@@ -1,6 +1,6 @@
 ---
 name: tapd-resource-fetcher
-description: 获取 TAPD 资源（需求/缺陷/任务/迭代）。当用户提供 TAPD 链接或提及 TAPD 资源时使用。
+description: 获取 TAPD 资源（需求/缺陷/任务/迭代），支持从 TAPD 链接自动解析。
 allowed-tools: Bash,curl
 ---
 
