@@ -1,95 +1,76 @@
 # CI 流水线诊断指南
 
-支持两种模式：**🔧 失败诊断**（构建失败时分析根因并修复）和 **⚡ 性能优化**（构建慢时分析瓶颈并加速）。
+两种模式：**🔧 失败诊断**（根因分析 + 修复）｜**⚡ 性能优化**（瓶颈分析 + 加速）。
+失败 + 慢并存时，先诊断失败，再附耗时分析。
 
-## 依赖
-
-- [cnb-api]: 查询构建状态、下载日志（通过 `cnb --help` 逐级探索可用命令）
-
-## 模式判定
-
-- 用户提到"失败/报错/挂了/error/failed" 或构建状态为 `error` → **失败诊断**
-- 用户提到"慢/耗时长/优化/加速/太久" 或构建成功但关注耗时 → **性能优化**
-- 构建既失败用户又关注耗时 → 先诊断失败，再附耗时分析
+依赖 [cnb-api] skill：查询构建状态、下载日志。
 
 ---
 
-## Step 1：确定构建 sn
+## Step 1：确定构建 sn（可选）
 
-从用户输入中获取 sn（构建编号）：
+默认不传 `--sn`，CLI 自动定位失败构建。需显式指定时，从 `cnb pulls check-status` 对应检查项的 `target_url` 末段取 sn（形如 `cnb-xxx-xxxxxxxxx`），勿用 `context` 字段。
+
+其他来源：
 
 | 用户输入 | 获取方式 |
 |---------|---------|
-| 构建链接 | 从 URL 解析 `sn` 和 `CNB_REPO_SLUG`。格式: `{CNB_WEB_ENDPOINT}/{CNB_REPO_SLUG}/-/build/logs/{sn}` |
-| sn | 直接使用 |
-| PR 编号 | 通过 `cnb-api` 查询 PR 的 commit 状态，从详情链接提取 sn |
-| "流水线失败了" | 通过 `cnb-api` 查询最近状态为 error 的构建列表，取最近的 sn |
-| "流水线好慢" | 通过 `cnb-api` 查询最近的构建列表，取最近成功的 sn |
-
-`CNB_WEB_ENDPOINT` 默认 `https://cnb.cool`。
+| 构建链接 | URL 中 `/-/build/logs/{sn}` 片段 |
+| 已知 sn | 直接使用 |
+| 历史构建 | `cnb build get-build-logs --repo ... --sourceRef ...` 查询后挑选 |
 
 ---
 
 ## 🔧 失败诊断
 
-### Step 2F：获取失败日志
-
 ```bash
-node scripts/get-failed-stage-logs.js {sn}
+cnb pulls get-ci-logs           # 自动定位失败构建
 ```
 
-脚本自动完成：查询构建状态 → 定位失败 Stage → 获取详细日志 → 输出耗时概览。
+CLI 自动：查询状态 → 定位失败 Stage → 获取详细日志（无日志时降级到全量 + base64 解码）→ 输出耗时概览。
 
-### Step 3F：判定失败类型并分析
+**失败类型判定**：
 
 | 类型 | 特征关键词 | 处理 |
 |------|-----------|------|
-| 🔴 代码问题 | `error:` `FAILED` `test failed` `eslint` `TypeError` `SyntaxError` `npm ERR!` `ERESOLVE` | 定位错误文件和行号，分析是否与最近提交相关 |
-| 🟡 配置问题 | `image not found` `pull image failed` `invalid configuration` `env not set` `permission denied` `OOM` | 读取 `.cnb.yml` 和 `.ci/` 目录，分析配置 |
-| 🔵 外部服务 | `ETIMEDOUT` `ECONNREFUSED` `ENOTFOUND` `502/503/504` `rate limit` `SSL` | 指出故障服务和现象，建议重试 |
-
-### Step 4F：输出诊断报告
-
-包含：构建编号、失败类型标签、Pipeline/Stage 状态表、根因分析（含关键日志摘录）、修复建议。
+| 🔴 代码 | `error:` `FAILED` `test failed` `eslint` `TypeError` `SyntaxError` `npm ERR!` `ERESOLVE` | 定位错误文件/行号，关联最近提交 |
+| 🟡 配置 | `image not found` `pull image failed` `invalid configuration` `env not set` `permission denied` `OOM` | 读取 `.cnb.yml` / `.ci/` 分析配置 |
+| 🔵 外部服务 | `ETIMEDOUT` `ECONNREFUSED` `ENOTFOUND` `502/503/504` `rate limit` `SSL` | 指出故障服务，建议重试 |
 
 ---
 
 ## ⚡ 性能优化
 
-### Step 2P：获取耗时数据
+通过 `cnb build --help` / `cnb pulls --help` 探索可用命令，获取构建的 Stage 耗时数据和慢 Stage 日志。
 
-```bash
-node scripts/get-pipeline-timing.js {sn}
-```
+分析要点：耗时 >5min、占比 >50%、无依赖可并行等。
 
-脚本自动完成：查询构建状态 → 计算各 Stage 耗时排行 → 获取 Top 3 慢 Stage 的日志 → 检测潜在优化点。
-
-### Step 3P：分析耗时瓶颈
-
-基于脚本输出，结合以下常见优化点分析：
+**常见瓶颈**：
 
 | 优化点 | 日志特征 |
 |--------|---------|
 | 依赖安装慢 | `added X packages in Ys`（>60s）、无 `cache hit` |
-| 缺少缓存 | 每次重新下载依赖、无缓存相关日志 |
+| 缺少缓存 | 每次重新下载依赖 |
 | 镜像拉取慢 | `Pulling from`、`Status: Downloaded` |
 | 测试执行慢 | `Test Suites:`、`Duration` |
-| 串行可并行化 | 多个无依赖 Stage 串行执行 |
-| 重复工作 | 多处相同 install/build 命令 |
+| 串行可并行 | 多个无依赖 Stage 串行 |
+| 重复工作 | 多处相同 install/build |
 
-配置分析：读取 `.cnb.yml` 和 `.ci/` 目录，分析并行优化空间、缓存配置、镜像选择。
+结合 `.cnb.yml` / `.ci/` 分析并行空间、缓存配置、镜像选择。
 
-### Step 4P：输出优化报告
+---
 
-包含：构建编号、总耗时、Stage 耗时排行表、瓶颈分析、按优先级排列的优化建议（含预估节省时间）、具体的 `.cnb.yml` 配置修改片段。
+## 报告输出
+
+- **失败诊断**：构建编号、失败类型、Pipeline/Stage 状态表、根因（含关键日志）、修复建议。
+- **性能优化**：构建编号、总耗时、Stage 耗时排行、瓶颈分析、按收益排序的优化建议（附预估节省时间与 `.cnb.yml` 修改片段）。
 
 ---
 
 ## 注意事项
 
-- 多 Stage 失败时，优先分析最先失败的（根因）
-- 多类型问题并存时优先级：代码 > 配置 > 外部服务
-- 日志过长时关注末尾错误信息
-- 不暴露 Token、密码等敏感信息
-- 优化建议要具体可操作，优先给收益最大的方案
-- 同时存在失败和慢的问题时，先修失败再优化耗时
+- 多 Stage 失败：优先分析**最先失败**的（根因）
+- 多类型并存：代码 > 配置 > 外部服务
+- 长日志：关注**末尾**错误信息
+- 不暴露 Token / 密码等敏感信息
+- 优化建议要具体可操作，优先最大收益方案
