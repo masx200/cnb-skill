@@ -1,6 +1,6 @@
 ---
 name: pr-summary
-description: PR 变更总结工具。仅用于合并请求（PR）场景。当用户请求总结 PR 变更、概述改动内容、生成变更说明时使用此技能。
+description: 总结 PR 变更内容，概述主要改动点并生成变更说明。
 allowed-tools: Bash,Read,Glob,Grep
 ---
 

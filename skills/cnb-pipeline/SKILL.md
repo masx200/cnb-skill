@@ -1,6 +1,6 @@
 ---
 name: cnb-pipeline
-description: CNB 流水线配置与诊断。编写/修改 .cnb.yml 配置文件，诊断流水线失败原因，优化构建性能。触发关键词：写流水线、配置流水线、生成 .cnb.yml、cnb 配置、云原生构建配置、添加 CI/CD、流水线失败、CI 报错、构建失败、诊断流水线、pipeline failed、流水线慢、构建耗时长、流水线优化、CI 太慢、优化构建时间。
+description: 编写/修改 .cnb.yml 配置，诊断流水线失败原因，优化构建性能。
 supports: cnb
 ---
 

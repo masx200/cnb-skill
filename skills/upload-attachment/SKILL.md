@@ -1,6 +1,6 @@
 ---
 name: upload-attachment
-description: 上传附件到 Issue 或 PR（合并请求）。当用户需要在 Issue 或 PR 评论中附加文件（图片、文档、压缩包等）时使用。支持上传图片和普通文件，返回可用于评论的 Markdown 附件链接。关键词：上传、附件、attach、upload、图片上传、文件上传。
+description: 上传附件（图片、文档、压缩包等）到 Issue 或 PR 评论，返回 Markdown 附件链接。
 allowed-tools: Bash,Read,Glob,Grep
 ---
 

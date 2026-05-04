@@ -1,6 +1,6 @@
 ---
 name: npc-delegate
-description: 指挥 NPC 干活。当用户在 Issue 或 PR 中 @npc 让其完成开发任务（写代码、修 Bug、提 PR 等）时使用。此技能提供 NPC 工作模式指南，确保 NPC 具备执行代码变更的权限。
+description: 指挥 NPC 执行开发任务（写代码、修 Bug、提 PR 等），提供工作模式指南确保权限正确。
 ---
 
 # 指挥 NPC 干活

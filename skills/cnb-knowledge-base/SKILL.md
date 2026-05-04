@@ -1,6 +1,6 @@
 ---
 name: cnb-knowledge-base
-description: 查询 CNB 云原生构建平台相关文档。当用户询问 CNB 平台的使用方法、功能介绍、操作指南、配置说明、最佳实践时使用。支持查询代码托管、制品库、AI 助手、云原生开发、云原生构建（CI/CD）、开发者工具等所有 CNB 官方文档。关键词：CNB文档、CNB帮助、CNB知识库、CNB使用方法、CNB教程、CNB指南、云原生构建文档、CNB配置、CNB操作指南。
+description: 查询 CNB 平台官方文档，包括代码托管、制品库、AI 助手、云原生构建（CI/CD）、开发者工具等。
 allowed-tools: WebFetch
 ---
 
