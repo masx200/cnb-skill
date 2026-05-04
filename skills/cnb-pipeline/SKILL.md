@@ -39,10 +39,10 @@ node validator/validate.js .cnb.yml
 
 > 详细流程见 `references/diagnose-guide.md`，依赖 [cnb-api] skill。
 
-1. **确定构建 sn** -- 从用户提供的链接/sn/PR 编号获取，或查询最近失败/成功的构建。
+1. **确定构建 sn**（可选）-- 默认不传，CLI 自动解析；需指定时从 `cnb pulls check-status` 对应检查项的 `target_url` 末段取（勿用 `context` 字段）。
 2. **获取数据**：
-   - 失败诊断：`node scripts/get-failed-stage-logs.js {sn}`
-   - 性能优化：`node scripts/get-pipeline-timing.js {sn}`
+   - 失败诊断：`cnb pulls get-ci-logs`（自动定位失败构建；也可加 `--sn` 指定）
+   - 性能优化：通过 `cnb build --help` / `cnb pulls --help` 探索可用命令，获取 Stage 耗时与慢 Stage 日志
 3. **分析并输出报告** -- 判定失败类型或耗时瓶颈，给出修复/优化建议。配置相关问题结合语法速查分析。
 
 ---
