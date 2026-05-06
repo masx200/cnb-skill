@@ -4,62 +4,24 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.diagnoseBuild = diagnoseBuild;
-var _resolveToken = require("../utils/resolve-token");
+var _buildHelpers = require("./build-helpers");
 /**
- * 构建诊断模块
+ * 构建失败诊断模块
  *
  * 查询流水线失败 Stage 的详细日志和错误信息，同时输出耗时数据辅助分析。
  * 内置降级逻辑：Stage 详情失败时自动尝试全量日志下载（含 base64 解码）。
  *
  * sn 获取策略（按优先级）：
  *   1. 用户通过 --sn 显式传入
- *   2. 环境变量 CNB_BUILD_ID（当前构建自身的 sn）
- *   3. 从 PR commit statuses 中提取失败构建的 sn
+ *   2. 有 PR 上下文时，从 PR commit statuses 中提取失败构建的 sn
  */
-
-async function apiRequest(url, headers) {
-  const res = await fetch(url, {
-    headers
-  });
-  if (!res.ok) {
-    throw new Error(`请求失败: ${res.status} ${res.statusText} — ${url}`);
-  }
-  return res.json();
-}
-async function apiRequestText(url, headers) {
-  const res = await fetch(url, {
-    headers
-  });
-  if (!res.ok) {
-    throw new Error(`请求失败: ${res.status} ${res.statusText} — ${url}`);
-  }
-  return res.text();
-}
-
-/**
- * 从 PR 的 commit statuses 中提取失败构建的 sn
- */
-function extractSnFromStatuses(statusData) {
-  const statuses = statusData?.statuses || statusData;
-  if (!Array.isArray(statuses) || statuses.length === 0) return null;
-
-  // 优先找 error/failure 状态的构建
-  const failed = statuses.find(s => s.state === 'error' || s.state === 'failure');
-  if (!failed) return null;
-
-  // 从 target_url 中解析 sn
-  // 格式通常为: https://cnb.cool/{repo}/-/build/{sn} 或含 /pipelines 路径
-  const url = failed.target_url || '';
-  const match = url.match(/\/-\/build\/([^/?#]+)/);
-  return match ? match[1] : null;
-}
 
 /**
  * 降级方案：下载全量日志
  * API 返回可能是 JSON（含 base64 编码的 data.data 字段）或纯文本
  */
 async function downloadFullLog(baseUrl, pipelineId, headers) {
-  const body = await apiRequestText(`${baseUrl}/-/build/logs/${pipelineId}`, headers);
+  const body = await (0, _buildHelpers.apiRequestText)(`${baseUrl}/-/build/logs/${pipelineId}`, headers);
   try {
     const json = JSON.parse(body);
     if (json.data && typeof json.data === 'string') {
@@ -78,49 +40,20 @@ async function downloadFullLog(baseUrl, pipelineId, headers) {
  * 获取失败构建的诊断信息
  */
 async function diagnoseBuild(options) {
-  const domain = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
+  const resolved = await (0, _buildHelpers.resolveBuildContext)(options);
+  if (!resolved.ok) return resolved.message;
   const {
-    repo
-  } = options;
-  let sn = options.sn;
-
-  // 一次性 resolve token，后续所有请求复用
-  const token = await (0, _resolveToken.resolveToken)();
-  const headers = {
-    Accept: 'application/vnd.cnb.api+json',
-    Authorization: `Bearer ${token}`
-  };
-
-  // 策略 1: 显式传入的 sn（最高优先级，已在外层赋值）
-  // 策略 2: 环境变量 CNB_BUILD_ID
-  if (!sn && process.env.CNB_BUILD_ID) {
-    sn = process.env.CNB_BUILD_ID;
-  }
-
-  // 策略 3: 从 PR commit statuses 中获取失败构建的 sn
-  if (!sn && options.prNumber) {
-    try {
-      const statusesUrl = `${domain}/${repo}/-/pulls/${options.prNumber}/statuses`;
-      const statusData = await apiRequest(statusesUrl, headers);
-      sn = extractSnFromStatuses(statusData);
-      if (!sn) {
-        return '未从 PR CI 状态中找到失败的构建，所有构建均为成功状态。';
-      }
-    } catch (e) {
-      return `获取 PR CI 状态失败: ${e.message}`;
-    }
-  }
-  if (!sn) {
-    return '缺少构建号(sn)：未传入 --sn、未设置 CNB_BUILD_ID、且未检测到 PR 上下文。';
-  }
-  const baseUrl = `${domain}/${repo}`;
+    sn,
+    baseUrl,
+    headers
+  } = resolved.ctx;
   const lines = [];
   lines.push(`查询构建 sn=${sn} 的流水线状态...\n`);
 
   // 获取构建状态
   let buildStatus;
   try {
-    buildStatus = await apiRequest(`${baseUrl}/-/build/status/${sn}`, headers);
+    buildStatus = await (0, _buildHelpers.apiRequest)(`${baseUrl}/-/build/status/${sn}`, headers);
   } catch (e) {
     return `获取构建状态失败: ${e.message}`;
   }
@@ -149,7 +82,7 @@ async function diagnoseBuild(options) {
     for (const stage of failedStages) {
       lines.push(`▸ 失败 Stage: ${stage.name || stage.id} (status: ${stage.status})`);
       try {
-        const detail = await apiRequest(`${baseUrl}/-/build/logs/stage/${sn}/${pipelineId}/${stage.id}`, headers);
+        const detail = await (0, _buildHelpers.apiRequest)(`${baseUrl}/-/build/logs/stage/${sn}/${pipelineId}/${stage.id}`, headers);
         if (detail.error) {
           lines.push(`  错误信息: ${detail.error}`);
         }

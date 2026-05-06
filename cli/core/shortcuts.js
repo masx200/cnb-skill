@@ -164,6 +164,13 @@ const PR_SHORTCUTS = exports.PR_SHORTCUTS = [{
   repoOnly: true,
   custom: true,
   dataTip: "--sn 构建号（可选）"
+}, {
+  shortName: 'get-ci-timing',
+  realTool: '__get-ci-timing__',
+  description: '分析 CI 耗时瓶颈',
+  repoOnly: true,
+  custom: true,
+  dataTip: "--sn 构建号（可选）"
 }];
 
 // ============================================================
