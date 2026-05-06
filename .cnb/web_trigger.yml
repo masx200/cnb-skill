@@ -2,7 +2,7 @@ branch:
   # 如下按钮在分支名以 release 开头的分支详情页面显示
   - reg: main
     buttons:
-      - name: 更新 cnb-api 版本
+      - name: 更新 cnb-api-generate 版本和 cnb-api 的 skill.md
         description: 更新 cnb-api 版本，并提 PR
         event: web_trigger_update_cnb_api
         inputs:
