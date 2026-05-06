@@ -43,8 +43,6 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --agent codebuddy -y --
 
 ## 环境变量
 
-| 变量 | 说明 |
-|------|------|
-| `CNB_TOKEN` | 访问凭证（必须） |
-| `CNB_API_ENDPOINT` | API 端点，如 `https://api.cnb.cool`（必须） |
-| `CNB_BRANCH` | 默认分支（选填） |
+- `CNB_TOKEN`：访问凭证（必须）
+- `CNB_API_ENDPOINT`：API 端点，如 `https://api.cnb.cool`（必须）
+- `CNB_BRANCH`：默认分支（选填）
