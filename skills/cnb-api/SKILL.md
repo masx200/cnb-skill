@@ -1,6 +1,7 @@
 ---
 name: cnb-api
 description: CNB OpenAPI 交互能力，支持仓库、Issue、PR、流水线、制品库等操作。
+image: cnbcool/default-npc
 ---
 
 # cnb-api

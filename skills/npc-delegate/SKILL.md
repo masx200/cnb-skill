@@ -1,6 +1,7 @@
 ---
 name: npc-delegate
 description: 当任务复杂或需要特定专长时，主动召唤其他 NPC 协同工作。
+image: cnbcool/default-npc
 ---
 
 # 召唤 NPC 协同工作

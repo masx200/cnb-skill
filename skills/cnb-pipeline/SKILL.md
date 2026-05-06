@@ -2,6 +2,7 @@
 name: cnb-pipeline
 description: 编写/修改 .cnb.yml 配置，诊断流水线失败原因，优化构建性能。
 supports: cnb
+image: cnbcool/default-npc
 ---
 
 # CNB 流水线配置与诊断
