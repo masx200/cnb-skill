@@ -128,14 +128,15 @@ const SUMMARY_EXTRACTORS = {
     color: item.color
   }),
   // PR CI 状态摘要：保留整体状态和各检查项的核心信息（sha 截断为前 8 位）
-  // 过滤: sha 完整值, statuses 中每项的 target_url/created_at/updated_at
+  // 保留 target_url（用于从中提取构建 sn）；过滤 created_at/updated_at
   'pulls/list-pull-commit-statuses': item => ({
     sha: typeof item.sha === 'string' ? item.sha.substring(0, 8) : item.sha,
     state: item.state,
     statuses: item.statuses?.map?.(s => ({
       context: s.context,
       state: s.state,
-      description: s.description
+      description: s.description,
+      target_url: s.target_url
     })) || []
   }),
   // PR 评审列表摘要：保留作者用户名和昵称、状态和内容
