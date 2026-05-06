@@ -7,6 +7,7 @@ exports.executeAction = executeAction;
 var _shortcuts = require("../shortcuts");
 var _upload = require("../utils/upload");
 var _buildDiagnostics = require("./build-diagnostics");
+var _buildTiming = require("./build-timing");
 var _formatParams = require("./format-params");
 var _formatOutput = require("./format-output");
 var _loader = require("../../loader");
@@ -83,6 +84,15 @@ async function executeAction(moduleArg, toolArg, opts, parentCmd) {
   // 自定义命令走独立分支（不通过 swagger 生成的 tool 函数）
   if (shortcut?.tool === '__get-ci-logs__') {
     const result = await (0, _buildDiagnostics.diagnoseBuild)({
+      repo: process.env.CNB_REPO_SLUG || '',
+      sn: opts.sn || undefined,
+      prNumber: process.env.CNB_PULL_REQUEST_IID || undefined
+    });
+    console.log(result);
+    return;
+  }
+  if (shortcut?.tool === '__get-ci-timing__') {
+    const result = await (0, _buildTiming.analyzeBuildTiming)({
       repo: process.env.CNB_REPO_SLUG || '',
       sn: opts.sn || undefined,
       prNumber: process.env.CNB_PULL_REQUEST_IID || undefined
