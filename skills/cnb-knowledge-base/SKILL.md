@@ -1,7 +1,6 @@
 ---
 name: cnb-knowledge-base
 description: 查询 CNB 平台官方文档，包括代码托管、制品库、AI 助手、云原生构建（CI/CD）、开发者工具等。
-allowed-tools: WebFetch
 ---
 
 # CNB 知识库

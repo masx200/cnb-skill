@@ -1,7 +1,6 @@
 ---
 name: code-commit
 description: 编写代码、提交推送并创建 PR，适用于功能开发、Bug 修复、重构优化等场景。
-allowed-tools: Bash,Read,Write,Edit,Glob,Grep
 image: cnbcool/default-npc
 ---
 
