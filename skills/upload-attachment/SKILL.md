@@ -2,6 +2,7 @@
 name: upload-attachment
 description: 上传附件（图片、文档、压缩包等）到 Issue 或 PR 评论，返回 Markdown 附件链接。
 allowed-tools: Bash,Read,Glob,Grep
+image: cnbcool/default-npc
 ---
 
 # 上传附件到 Issue / PR
