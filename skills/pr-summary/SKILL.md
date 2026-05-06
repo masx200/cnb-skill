@@ -1,7 +1,6 @@
 ---
 name: pr-summary
 description: 总结 PR 变更内容，概述主要改动点并生成变更说明。
-allowed-tools: Bash,Read,Glob,Grep
 ---
 
 # PR 变更总结
