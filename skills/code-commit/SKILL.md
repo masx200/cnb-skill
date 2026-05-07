@@ -14,43 +14,26 @@ image: cnbcool/default-npc
 
 ### 1. 理解需求
 
-分析用户输入，明确要修改的文件、功能/Bug 描述、目标分支（PR 的 base，默认 `CNB_DEFAULT_BRANCH`）。
+分析用户输入，明确要修改的文件、功能/Bug 描述、目标分支（PR 的 base）。
 如需了解项目结构，直接在当前工作区读取代码。如需了解 PR 变更，可使用 pr-diff Skill。
 
 ### 2. 判断场景并准备分支
 
-首先通过环境变量判断触发来源：
+根据触发场景切换到正确的工作分支：
 
-- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：说明当前在 PR 上下文中
-- **ISSUE 评论触发**（`CNB_ISSUE_IID` 存在且 `CNB_PULL_REQUEST_IID` 不存在）：说明当前在 Issue 上下文中
-
-根据场景决定工作分支：
-
-| 场景 | 判断条件 | 工作分支 | 后续动作 |
-|------|---------|---------|---------|
-| PR 评论触发 | `CNB_PULL_REQUEST_IID` 存在 | 切换到 `$CNB_PULL_REQUEST_BRANCH` | 跳过第 6 步（PR 已存在） |
-| ISSUE 评论触发（已关联 PR） | `CNB_ISSUE_IID` 存在，且 Issue 已关联 PR | 切换到 PR 源分支 | 跳过第 6 步（PR 已存在） |
-| ISSUE 评论触发（未关联 PR） | `CNB_ISSUE_IID` 存在，且 Issue 未关联 PR | 基于 `CNB_DEFAULT_BRANCH` 创建新分支 `auto/{类型}-{短描述}-{随机后缀}` | **必须走第 6 步创建 PR** |
-
-### 2.1 切换分支（必须执行）
-
-**⚠️ 重要：无论哪种场景，修改代码前必须先 checkout 到正确的工作分支！禁止在当前分支上直接修改代码。**
-
-```bash
-# 如果是 PR 场景或 ISSUE 已关联 PR
-branch_name="$CNB_PULL_REQUEST_BRANCH"
-
-# 如果是 ISSUE 场景且 PR 不存在
-branch_name="auto/{类型}-{短描述}-{随机后缀}"
-
-# 切换分支（新分支需先创建）
-if [ "$CNB_PULL_REQUEST_IID" ] || [ "$CNB_PULL_REQUEST_BRANCH" ]; then
-  git fetch origin "$CNB_PULL_REQUEST_BRANCH"
-  git checkout "$CNB_PULL_REQUEST_BRANCH"
-else
-  git checkout -b "$branch_name"
-fi
-```
+- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
+  ```bash
+  git checkout CNB_PULL_REQUEST_BRANCH
+  git pull origin CNB_PULL_REQUEST_BRANCH
+  ```
+- **ISSUE 评论触发** PR 已存在，则切换到 PR 源分支继续开发
+  ```bash
+  git checkout <PR 源分支名> && git pull
+  ```
+- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+  ```bash
+  git checkout -b auto/{类型}-{短描述}-$(openssl rand -hex 4)
+  ```
 
 ### 3. 编写代码
 
@@ -59,9 +42,6 @@ fi
 ### 4. 验证与提交
 
 ```bash
-# 确认当前分支正确（安全检查）
-git branch --show-current
-
 # 查看变更概览
 git diff --stat
 # 如有构建/lint 命令则执行验证
@@ -75,19 +55,17 @@ git commit -m "{类型}: {简短描述}"
 ### 5. 推送变更
 
 ```bash
-# 推送前再次确认分支名称
-git branch --show-current
-# 推送分支
-git push origin "$branch_name"
+# 推送当前分支
+git push origin HEAD
 ```
 
-### 6. 创建 PR（仅 ISSUE 未关联 PR 时执行）
+### 6. 创建 PR（新建分支场景必须执行）
 
 ```bash
-# 创建 PR（返回体中的 number 即 PR 的 iid）
+# 创建 PR
 cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
-  --base "$CNB_DEFAULT_BRANCH" \
-  --head "$branch_name" \
+  --base CNB_DEFAULT_BRANCH \
+  --head $(git branch --show-current) \
   --title "{类型}: {简短描述}" \
   --body "{变更目的与主要改动点}"
 ```
@@ -100,7 +78,5 @@ cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
 
 ## 禁止的操作
 
-- ❌ **禁止直接 push 当前分支**：修改代码前必须先 checkout 到正确的工作分支（新分支或 PR 源分支），绝不能在默认分支上直接 push
-- ❌ **PR 不存在时禁止直接在当前分支上修改代码**：需新建分支并创建 PR
-- ❌ **PR 已存在时禁止创建新分支**：应切换到 PR 源分支继续修改
+- ❌ PR 不存在时，禁止在默认分支上修改代码，需新建分支并创建 PR
 - ❌ `git push --force`（不要强制推送，除非用户明确要求；如需覆盖可用 `--force-with-lease`）
