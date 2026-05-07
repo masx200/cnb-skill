@@ -10,6 +10,18 @@ image: cnbcool/default-npc
 1. 新建分支 -> 编写代码 -> 推送代码 -> 并创建 PR
 2. 切换到 PR 源分支 -> 编写代码 -> 推送代码更新 PR
 
+## 场景判断
+
+通过以下环境变量判断当前触发场景：
+
+| 场景 | 判断条件 | 关键变量 |
+|------|---------|---------|
+| PR 触发 | `CNB_PULL_REQUEST_IID` 存在 | `CNB_PULL_REQUEST_IID`、`CNB_PULL_REQUEST_BRANCH` |
+| Issue 触发 | `CNB_ISSUE_IID` 存在且 `CNB_PULL_REQUEST_IID` 不存在 | `CNB_ISSUE_IID` |
+| 其他 | 以上均不存在 | `CNB_EVENT`、`CNB_BRANCH` |
+
+> ⚠️ **禁止直接 push 当前分支**：无论哪种场景，都不得在未新建分支的情况下直接 push 代码。必须新建分支或切换到已有 PR 的源分支。
+
 ## 步骤
 
 ### 1. 理解需求
@@ -19,11 +31,12 @@ image: cnbcool/default-npc
 
 ### 2. 判断场景并准备分支
 
-根据触发场景决定工作分支：
+根据触发场景决定工作分支（参考上方「场景判断」）：
 
-- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_BRANCH`，在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
-- **ISSUE 评论触发** PR 已存在，则切换到 PR 源分支继续开发
-- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支  `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+- **PR 触发**（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_BRANCH`，在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
+- **Issue 触发 + PR 已存在**：通过 Issue 关联信息找到 PR，切换到 PR 源分支继续开发
+- **Issue 触发 + PR 不存在**：基于目标分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+- **其他场景**：同「Issue 触发 + PR 不存在」逻辑，必须新建分支
 
 ### 3. 编写代码
 
@@ -68,5 +81,5 @@ cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
 
 ## 禁止的操作
 
-- ❌ PR 不存在时，禁止直接在当前分支上修改代码，需新建分支并创建 PR
+- ❌ **禁止直接 push 当前分支**：无论任何场景，都不得在当前分支（如 `main`）上直接 push 代码，必须新建分支或切换到已有 PR 的源分支
 - ❌ `git push --force`（不要强制推送，除非用户明确要求；如需覆盖可用 `--force-with-lease`）
