@@ -23,8 +23,8 @@ image: cnbcool/default-npc
 
 - **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
   ```bash
-  git checkout CNB_PULL_REQUEST_BRANCH
-  git pull origin CNB_PULL_REQUEST_BRANCH
+  git checkout "$CNB_PULL_REQUEST_BRANCH"
+  git pull origin "$CNB_PULL_REQUEST_BRANCH"
   ```
 - **ISSUE 评论触发** PR 已存在，则切换到 PR 源分支继续开发
   ```bash
@@ -64,8 +64,8 @@ git push origin HEAD
 ```bash
 # 创建 PR
 cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
-  --base CNB_DEFAULT_BRANCH \
-  --head $(git branch --show-current) \
+  --base "$CNB_DEFAULT_BRANCH" \
+  --head "$(git branch --show-current)" \
   --title "{类型}: {简短描述}" \
   --body "{变更目的与主要改动点}"
 ```
