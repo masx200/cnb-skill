@@ -52,14 +52,50 @@ git commit -m "{类型}: {简短描述}"
 
 类型：`feat`(新功能) / `fix`(修复) / `refactor`(重构) / `docs`(文档) / `chore`(其他)
 
-### 5. 推送变更
+### 5. 推送变更并判断是否需要创建 PR
 
 ```bash
-# 推送当前分支
-git push origin HEAD
+# 推送当前分支，并捕获输出用于判断是否已有 PR
+push_output=$(git push origin HEAD 2>&1)
 ```
 
-### 6. 创建 PR（新建分支场景必须执行）
+根据推送输出判断是否已有 PR：
+
+- **已有 PR**（输出包含 `There is already has pull request`）：跳过创建 PR，直接在评论中告知用户
+- **无 PR**（输出包含 `Create a pull request` 或 `new branch`）：走第 6 步创建 PR
+
+> ⚠️ 只有新建分支且推送后确认无 PR 时，才执行第 6 步。
+
+**示例 1 — 已有 PR，跳过创建：**
+```
+$ push_output=$(git push origin HEAD 2>&1)
+remote:
+remote: There is already has pull request for 'fix/optimize-code-commit-skill' by visiting:
+remote:
+remote: 	https://cnb.cool/cnb/skills/cnb-skill/-/pulls/140
+remote:
+To https://cnb.cool/cnb/skills/cnb-skill.git
+   e3d8f95..639bd55  HEAD -> fix/optimize-code-commit-skill
+
+# 输出包含 "There is already has pull request" → 已有 PR，不再创建
+# 在评论中告知用户：PR 已存在，代码已推送到 PR #140
+```
+
+**示例 2 — 无 PR，需要创建：**
+```
+$ push_output=$(git push origin HEAD 2>&1)
+remote:
+remote: Create a pull request for 'fix/optimize-code-commit-skill' to 'main' by visiting:
+remote:
+remote: 	https://cnb.cool/cnb/skills/cnb-skill/-/compare/main...fix/optimize-code-commit-skill
+remote:
+To https://cnb.cool/cnb/skills/cnb-skill.git
+ * [new branch]      fix/optimize-code-commit-skill -> fix/optimize-code-commit-skill
+
+# 输出包含 "Create a pull request" → 无 PR，需要走第 6 步创建
+```
+
+### 6. 创建 PR（仅推送后确认无 PR 时执行）
 
 ```bash
 # 创建 PR
