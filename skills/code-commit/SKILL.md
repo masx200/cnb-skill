@@ -21,7 +21,7 @@ image: cnbcool/default-npc
 
 根据触发场景切换到正确的工作分支：
 
-- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
+- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：在此分支上继续修改
   ```bash
   git checkout "$CNB_PULL_REQUEST_BRANCH"
   git pull origin "$CNB_PULL_REQUEST_BRANCH"
@@ -30,7 +30,7 @@ image: cnbcool/default-npc
   ```bash
   git checkout <PR 源分支名> && git pull
   ```
-- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`
   ```bash
   git checkout -b auto/{类型}-{短描述}-$(openssl rand -hex 4)
   ```
