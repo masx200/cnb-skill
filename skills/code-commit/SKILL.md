@@ -55,8 +55,8 @@ git commit -m "{类型}: {简短描述}"
 ### 5. 推送变更并判断是否需要创建 PR
 
 ```bash
-# 推送当前分支，并捕获输出用于判断是否已有 PR
-push_output=$(git push origin HEAD 2>&1)
+# 推送当前分支
+git push origin HEAD
 ```
 
 根据推送输出判断是否已有 PR：
@@ -68,7 +68,7 @@ push_output=$(git push origin HEAD 2>&1)
 
 **示例 1 — 已有 PR，跳过创建：**
 ```
-$ push_output=$(git push origin HEAD 2>&1)
+$ git push origin HEAD
 remote:
 remote: There is already has pull request for 'fix/optimize-code-commit-skill' by visiting:
 remote:
@@ -83,7 +83,7 @@ To https://cnb.cool/cnb/skills/cnb-skill.git
 
 **示例 2 — 无 PR，需要创建：**
 ```
-$ push_output=$(git push origin HEAD 2>&1)
+$ git push origin HEAD
 remote:
 remote: Create a pull request for 'fix/optimize-code-commit-skill' to 'main' by visiting:
 remote:
