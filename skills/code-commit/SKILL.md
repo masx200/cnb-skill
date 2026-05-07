@@ -14,16 +14,26 @@ image: cnbcool/default-npc
 
 ### 1. 理解需求
 
-分析用户输入，明确要修改的文件、功能/Bug 描述、目标分支（PR 的 base，默认当前分支）。
-如需了解项目结构，直接在当前工作区读取代码。如需了解 PR 变更，可使用 pr-diff Skill
+分析用户输入，明确要修改的文件、功能/Bug 描述、目标分支（PR 的 base）。
+如需了解项目结构，直接在当前工作区读取代码。如需了解 PR 变更，可使用 pr-diff Skill。
 
 ### 2. 判断场景并准备分支
 
-根据触发场景决定工作分支：
+根据触发场景切换到正确的工作分支：
 
-- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：切换到 PR 源分支 `CNB_PULL_REQUEST_BRANCH`，在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
+- **PR 评论触发**（`CNB_PULL_REQUEST_IID` 存在）：在此分支上继续修改（此场景 PR 已存在，跳过第 6 步）
+  ```bash
+  git checkout "$CNB_PULL_REQUEST_BRANCH"
+  git pull origin "$CNB_PULL_REQUEST_BRANCH"
+  ```
 - **ISSUE 评论触发** PR 已存在，则切换到 PR 源分支继续开发
-- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支  `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+  ```bash
+  git checkout <PR 源分支名> && git pull
+  ```
+- **ISSUE 评论触发** PR 不存在，则基于目标分支创建新分支 `auto/{类型}-{短描述}-{随机后缀}`，**后续必须走第 6 步创建 PR**
+  ```bash
+  git checkout -b auto/{类型}-{短描述}-$(openssl rand -hex 4)
+  ```
 
 ### 3. 编写代码
 
@@ -45,17 +55,17 @@ git commit -m "{类型}: {简短描述}"
 ### 5. 推送变更
 
 ```bash
-# 推送分支
-git push origin "$branch_name"
+# 推送当前分支
+git push origin HEAD
 ```
 
 ### 6. 创建 PR（新建分支场景必须执行）
 
 ```bash
-# 创建 PR（返回体中的 number 即 PR 的 iid）
+# 创建 PR
 cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
-  --base "$target_branch" \
-  --head "$branch_name" \
+  --base "$CNB_DEFAULT_BRANCH" \
+  --head "$(git branch --show-current)" \
   --title "{类型}: {简短描述}" \
   --body "{变更目的与主要改动点}"
 ```
@@ -68,5 +78,5 @@ cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
 
 ## 禁止的操作
 
-- ❌ PR 不存在时，禁止直接在当前分支上修改代码，需新建分支并创建 PR
+- ❌ PR 不存在时，禁止在默认分支上修改代码，需新建分支并创建 PR
 - ❌ `git push --force`（不要强制推送，除非用户明确要求；如需覆盖可用 `--force-with-lease`）
