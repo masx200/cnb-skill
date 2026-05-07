@@ -1,0 +1,16 @@
+main:
+  push:
+    - name: docker-build-cnb-cli
+      docker:
+        image: cnbcool/default-build-env
+      services:
+        - docker
+      stages:
+        - name: build-and-push
+          image: plugins/docker
+          settings:
+            repo: cnb.cool/cnb/cnb-cli
+            tags:
+              - $CNB_COMMIT_SHORT
+              - latest
+            dockerfile: Dockerfile
