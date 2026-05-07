@@ -29,6 +29,19 @@ image: cnbcool/default-npc
 
 直接在工作区中读取和修改文件，实现代码变更。遵循项目已有的代码风格，确保 import/依赖完整。
 
+**生成/修改 `.cnb.yml` 时的特殊处理**：
+
+- 优先加载 `cnb-pipeline` skill 的 SKILL.md，参照其中的语法速查和参考文档生成配置
+- 生成完成后，必须执行 `cnb-pipeline` skill 的校验命令进行验证：
+
+```bash
+VALIDATOR=$(cd /root/.codebuddy/skills/cnb-pipeline/validator 2>/dev/null && pwd || cd /root/.agents/skills/cnb-pipeline/validator 2>/dev/null && pwd)
+[ -d "$VALIDATOR/node_modules" ] || npm install --prefix "$VALIDATOR"
+node "$VALIDATOR/validate.js" .cnb.yml
+```
+
+YAML 语法 + Schema 校验均通过后才能提交；校验失败则修复后重新校验
+
 ### 4. 验证与提交
 
 ```bash
