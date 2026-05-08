@@ -5,7 +5,7 @@ set -e
 # 用法: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh
 # 指定版本: curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh -s 1.5.3
 
-REPO_BASE="https://cnb.cool/cnb/skills/cnb-skill/-/releases/download"
+REPO_BASE="https://cnb.cool/cnb/skills/cnb-skill/-/releases"
 NAME="cnb"
 INSTALL_DIR=""
 VERSION=""
@@ -55,7 +55,7 @@ detect_os() {
     Linux*)  echo "linux" ;;
     Darwin*) echo "darwin" ;;
     MINGW*|MSYS*|CYGWIN*)
-      error "Windows 请直接下载 exe 文件: ${REPO_BASE}/latest/cnb-windows-x64.exe"
+      error "Windows 请直接下载 exe 文件: ${REPO_BASE}/latest/download/cnb-windows-x64.exe"
       ;;
     *) error "不支持的操作系统: $os" ;;
   esac
@@ -81,7 +81,7 @@ detect_arch() {
   esac
 }
 
-# 获取最新版本号（从 releases 页面解析）
+# 获取最新版本号（仅用于日志显示，下载时使用 latest 路径）
 get_latest_version() {
   if [ -n "$VERSION" ]; then
     echo "$VERSION"
@@ -96,9 +96,7 @@ get_latest_version() {
     | grep -oE '[0-9]+\.[0-9]+\.[0-9]+') || true
 
   if [ -z "$latest" ]; then
-    # 回退到默认版本
-    latest="1.5.3"
-    warn "无法获取最新版本，使用默认版本: $latest"
+    latest="latest"
   fi
 
   echo "$latest"
@@ -165,8 +163,14 @@ main() {
   # 构造文件名
   filename="${NAME}-${os}-${arch}"
 
-  # 构造下载 URL
-  url="${REPO_BASE}/${version}/${filename}"
+  # 构造下载 URL：
+  # - 未指定版本 -> latest/download/<filename>
+  # - 指定版本   -> download/<version>/<filename>
+  if [ -z "$VERSION" ]; then
+    url="${REPO_BASE}/latest/download/${filename}"
+  else
+    url="${REPO_BASE}/download/${VERSION}/${filename}"
+  fi
 
   info "正在下载 $url ..."
 

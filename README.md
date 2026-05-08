@@ -22,14 +22,27 @@ npx skills add https://cnb.cool/cnb/skills/cnb-skill.git --skill cnb-api --agent
 使用 skills 需先安装 cnb-cli，支持以下方式：
 
 ```bash
-# 一键安装（推荐）
+# 一键安装最新版（macOS / Linux）
 curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh
 
+# 一键安装指定版本（macOS / Linux）
+curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.sh | sh -s 1.5.3
+```
+
+```powershell
+# 一键安装最新版（Windows PowerShell）
+irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
+
+# 一键安装指定版本（Windows PowerShell）
+$v="1.5.3"; irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
+```
+
+```bash
 # npm 安装
 npm install @cnbcool/cnb-cli -g
 ```
 
-也可前往 [Releases](https://cnb.cool/cnb/skills/cnb-skill/-/releases) 手动下载。
+也可前往 [Releases](https://cnb.cool/cnb/skills/cnb-skill/-/releases) 手动下载（最新版直链：`https://cnb.cool/cnb/skills/cnb-skill/-/releases/latest/download/<filename>`）。
 
 ## AI 安装提示词
 

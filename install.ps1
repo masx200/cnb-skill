@@ -3,7 +3,7 @@
 # Specify version: $v="1.5.3"; irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
-$RepoBase = "https://cnb.cool/cnb/skills/cnb-skill/-/releases/download"
+$RepoBase = "https://cnb.cool/cnb/skills/cnb-skill/-/releases"
 $Name = "cnb"
 
 function Write-Info($msg) { Write-Host "[INFO] $msg" -ForegroundColor Green }
@@ -25,9 +25,7 @@ function Get-LatestVersion {
         $html = Invoke-RestMethod -Uri "https://cnb.cool/cnb/skills/cnb-skill/-/releases" -UseBasicParsing
         if ($html -match '/releases/download/(\d+\.\d+\.\d+)/') { return $Matches[1] }
     } catch {}
-    $fallback = "1.5.3"
-    Write-Warn "Cannot get latest version, using fallback: $fallback"
-    return $fallback
+    return "latest"
 }
 
 function Get-InstallDir { return "$env:USERPROFILE\.cnb\bin" }
@@ -44,7 +42,14 @@ function Main {
     Write-Info "Installing version: $ver"
 
     $filename = "$Name-windows-$arch.exe"
-    $url = "$RepoBase/$ver/$filename"
+    # Build download URL:
+    # - No version specified -> latest/download/<filename>
+    # - Version specified    -> download/<version>/<filename>
+    if ($v -and $v -ne "") {
+        $url = "$RepoBase/download/$v/$filename"
+    } else {
+        $url = "$RepoBase/latest/download/$filename"
+    }
     $target = Join-Path $dir "$Name.exe"
 
     Write-Info "Downloading $url ..."
