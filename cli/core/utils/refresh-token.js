@@ -38,7 +38,8 @@ async function refreshAccessToken(store) {
     expires_at: nowSec + tok.expires_in,
     refresh_token: tok.refresh_token || store.refresh_token,
     platform_url: store.platform_url,
-    client_id: store.client_id
+    client_id: store.client_id,
+    login_host: store.login_host
   };
   (0, _saveToken.saveToken)(newStore);
   return tok.access_token;
