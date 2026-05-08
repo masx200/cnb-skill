@@ -7,10 +7,10 @@ exports.registerLoginCommand = registerLoginCommand;
 var _deviceAuth = require("../utils/device-auth");
 var _openBrowser = require("../utils/open-browser");
 function registerLoginCommand(program) {
-  program.command('login').description('通过 OAuth2 设备授权流登录 CNB，获取并保存 access_token').option('--client-id <string>', 'OAuth2 client_id', process.env.OAUTH2_CLIENT_ID || 'cnb_cli').option('--woa', '使用内网环境 (https://cnb.woa.com)', false).option('--debug', '打印调试信息', false).helpOption('-h, --help', '显示帮助文档').action(async opts => {
+  program.command('login').description('通过 OAuth2 设备授权流登录 CNB，获取并保存 access_token').option('--client-id <string>', 'OAuth2 client_id', process.env.OAUTH2_CLIENT_ID || 'cnb_cli').option('--woa', '使用内网环境 (https://cnb.woa.com)', false).option('--host <string>', '指定自定义域名 (优先级高于 --woa)').option('--debug', '打印调试信息', false).helpOption('-h, --help', '显示帮助文档').action(async opts => {
     const cfg = {
       clientID: opts.clientId,
-      platformURL: opts.woa ? 'https://cnb.woa.com' : 'https://cnb.cool',
+      platformURL: opts.host ? opts.host : opts.woa ? 'https://cnb.woa.com' : 'https://cnb.cool',
       debug: opts.debug
     };
     const ac = new AbortController();
@@ -59,11 +59,15 @@ function registerLoginCommand(program) {
       }
       // 持久化 token
       const nowSec = Math.floor(Date.now() / 1000);
+      // 从 platformURL 推导 API 域名，例如 https://cnb.cool -> https://api.cnb.cool
+      const platformHost = new URL(cfg.platformURL).hostname;
+      const loginHost = `https://api.${platformHost}`;
       const store = {
         access_token: tok.access_token,
         expires_at: nowSec + tok.expires_in,
         platform_url: cfg.platformURL,
-        client_id: cfg.clientID
+        client_id: cfg.clientID,
+        login_host: loginHost
       };
       if (tok.refresh_token) {
         store.refresh_token = tok.refresh_token;

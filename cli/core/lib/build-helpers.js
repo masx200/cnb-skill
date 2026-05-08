@@ -11,6 +11,7 @@ exports.extractSnFromUrl = extractSnFromUrl;
 exports.invalidSnMessage = invalidSnMessage;
 exports.resolveBuildContext = resolveBuildContext;
 var _resolveToken = require("../utils/resolve-token");
+var _resolveApiDomain = require("../utils/resolve-api-domain");
 /**
  * 构建诊断 / 性能分析的共用 helper
  *
@@ -88,7 +89,7 @@ function extractSnFromUrl(url) {
  *   - { ok: false, message } 解析失败，调用方应直接把 message 返回给用户
  */
 async function resolveBuildContext(options) {
-  const domain = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
+  const domain = (0, _resolveApiDomain.resolveApiDomain)();
   const {
     repo
   } = options;
