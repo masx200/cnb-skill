@@ -1,0 +1,25 @@
+{
+    "init": {
+        "darwin": "curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh",
+        "linux": "curl -fsSL https://cnb.cool/cnb/skills/cnb-skill/-/raw/main/install.sh | sh",
+        "win32": "irm https://cnb.cool/cnb/skills/cnb-skill/-/git/raw/main/install.ps1 | iex"
+    },
+    "auth": {
+        "darwin": "cnb login",
+        "linux": "cnb login",
+        "win32": "cnb.exe login"
+    },
+    "unAuth": {
+        "darwin": "cnb logout",
+        "linux": "cnb logout",
+        "win32": "cnb.exe logout"
+    },
+    "status": {
+        "darwin": "cnb status",
+        "linux": "cnb status",
+        "win32": "cnb.exe status"
+    },
+    "statusMatch": "已登录",
+    "authUrlDomain": "cnb.cool",
+    "userProvidedData": []
+}

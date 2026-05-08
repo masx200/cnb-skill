@@ -36,12 +36,13 @@
     "compile:all": "bun run compile:darwin-arm64 && bun run compile:darwin-x64 && bun run compile:linux-arm64 && bun run compile:linux-x64 && bun run compile:windows-x64",
     "link:all": "npx skills add ./skills --agent codebuddy --copy -y --skill '*'",
     "link:skill": "npx skills add ./skills --agent codebuddy --copy -y",
-    "gen:skill": "npx csg"
+    "sync:connector-skills": "node scripts/sync-connector-skills.js",
+    "gen:skill": "npx csg && npm run sync:connector-skills"
   },
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@cnbcool/cnb-api-generate": "^2.4.2",
+    "@cnbcool/cnb-api-generate": "^2.4.3",
     "bun": "^1.3.9",
     "skills": "^1.4.4"
   }

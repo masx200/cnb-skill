@@ -10,6 +10,7 @@ var _os = _interopRequireDefault(require("os"));
 var _fetchResponseHandler = require("./fetch-response-handler");
 var _generateUniqueId = require("./utils/generate-unique-id");
 var _resolveToken = require("./utils/resolve-token");
+var _resolveApiDomain = require("./utils/resolve-api-domain");
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /**
  * 格式化 API 响应
@@ -101,7 +102,7 @@ async function formatResponse(data, response) {
 }
 async function clientFetch(data) {
   const token = await (0, _resolveToken.resolveToken)();
-  const domain = process.env.CNB_API_ENDPOINT || 'https://api.cnb.cool';
+  const domain = (0, _resolveApiDomain.resolveApiDomain)();
   const url = `${domain}${data.url}`;
   const urlParse = new URL(url);
   if (data.params) {
