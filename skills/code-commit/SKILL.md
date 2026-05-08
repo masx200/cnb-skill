@@ -111,6 +111,7 @@ cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
 - 编码前先理解项目结构和代码风格
 - 需求不明确或范围过大时，先在评论中确认再执行
 - 不修改无关文件，推送前确认变更正确，避免提交无关文件
+- 生成/修改 `.cnb.yml` 文件时需使用 cnb-pipeline skill 技能
 
 ## 禁止的操作
 
