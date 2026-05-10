@@ -32,7 +32,7 @@ pulls:
 - `cnb pulls add-labels --labels ready --labels approved` — 添加标签到当前 PR
 - `cnb pulls check-status` — 获取当前 PR 的 CI 状态
 - `cnb pulls get-ci-logs` — 获取当前 PR 的 CI 构建日志
-- `cnb pulls list-reviews` — 查看当前当前的评审列表
+- `cnb pulls list-reviews` — 查看当前 PR 的评审列表
 - `cnb pulls list-assignees` — 查看当前 PR 处理人
 - `cnb pulls upload-file --file 文件路径` — 上传文件到当前 PR
 - `cnb pulls upload-image --file 图片路径` — 上传图片到当前 PR
