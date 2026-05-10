@@ -98,15 +98,21 @@ To https://cnb.cool/cnb/skills/cnb-skill.git
 ### 6. 创建 PR（仅推送后确认无 PR 时执行）
 
 ```bash
+# 构建 PR body — 自动追加 Issue 引用（如有）
+PR_BODY="{变更目的与主要改动点}"
+if [ -n "$CNB_ISSUE_IID" ]; then
+  PR_BODY="$PR_BODY\n\nRef #${CNB_ISSUE_IID}"
+fi
+
 # 创建 PR
 cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
   --base "$CNB_DEFAULT_BRANCH" \
   --head "$(git branch --show-current)" \
   --title "{类型}: {简短描述}" \
-  --body "{变更目的与主要改动点}\n\nRef #{ISSUE编号}"
+  --body "$PR_BODY"
 ```
 
-> ⚠️ **必须引用 Issue**：由 ISSUE 评论触发创建 PR 时，PR body 末尾必须包含 `Ref #{ISSUE编号}`（如 `Ref #149`），这样 Issue 侧边栏才会自动显示关联的 PR。ISSUE 编号从环境变量 `$CNB_ISSUE_IID` 获取。
+> ⚠️ **必须引用 Issue**：只要 `$CNB_ISSUE_IID` 环境变量存在（表明是 Issue 评论区触发的任务），PR body 末尾**必须**追加 `Ref #${CNB_ISSUE_IID}`。这是 Issue 侧边栏显示关联 PR 的唯一方式。忘记这一步会导致 Issue 上不显示关联的 PR。
 
 ## 注意事项
 
