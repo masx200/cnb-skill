@@ -1,6 +1,6 @@
 # 本地开发指南
 
-本文档面向参与 CNB Skills 仓库开发的贡献者，介绍如何搭建本地开发环境、理解项目结构和进行日常开发调试。
+本文档面向 CNB Skills 仓库贡献者，介绍本地开发环境搭建、项目结构和日常开发调试。
 
 ## 环境准备
 
@@ -106,7 +106,7 @@ export CNB_API_ENDPOINT="https://api.cnb.cool"
 
 ### 1. 安装 Skill 到本地 CodeBuddy
 
-开发过程中，需要将 skill 安装到本地 CodeBuddy 才能测试效果：
+开发时需将 skill 安装到本地 CodeBuddy 才能测试：
 
 ```bash
 # 安装所有 skill
@@ -125,7 +125,7 @@ npx skills add ./skills --agent codebuddy --copy -y --skill cnb-api
 
 每个 skill 的核心是 `SKILL.md` 文件，它包含两部分：
 
-**YAML Frontmatter**（必须）：
+**YAML Frontmatter**（必填）：
 
 ```yaml
 ---
@@ -138,11 +138,11 @@ requires:                         # 运行依赖（可选）
 ---
 ```
 
-**Markdown 正文**：Skill 的详细行为指令，AI 会完整阅读并按照其中的步骤执行。
+**Markdown 正文**：Skill 的行为指令，AI 会完整阅读并按步骤执行。
 
 ### 3. 开发带脚本的 Skill
 
-如果 skill 需要调用自定义脚本（如 `cnb-api`、`text-path-converter`、`dialog-ci-log`），脚本放在对应 skill 的 `scripts/` 目录中。
+如 skill 需调用自定义脚本（如 `cnb-api`、`text-path-converter`、`dialog-ci-log`），脚本放在对应 skill 的 `scripts/` 目录。
 
 在 SKILL.md 中通过以下方式引用脚本：
 
@@ -186,9 +186,9 @@ Hooks 用于在 AI 对话中自动触发 skill。当前支持的 hook 类型是 
 
 ### 5. 重新生成 cnb-api（OpenAPI 代码生成）
 
-`cnb-api` 的 `scripts/modules/` 下的代码是基于 CNB OpenAPI Swagger 自动生成的。
+`cnb-api` 的 `scripts/modules/` 代码基于 CNB OpenAPI Swagger 自动生成。
 
-生成配置分为两个层级：
+生成配置分两层：
 
 - **根目录** `cag.config.js`：开发时使用的配置，`skillsOutputDir` 指向 `./skills/cnb-api`
 - **skill 内** `scripts/core/config/cag.config.js`：安装到用户机器后使用的配置，`skillsOutputDir` 指向 `./skills`
@@ -200,7 +200,7 @@ Hooks 用于在 AI 对话中自动触发 skill。当前支持的 hook 类型是 
 npm run gen:skill
 ```
 
-生成后检查 `skills/cnb-api/scripts/modules/` 下的变更是否正确，然后重新安装到本地测试：
+生成后检查 `skills/cnb-api/scripts/modules/` 下的变更，重新安装到本地测试：
 
 ```bash
 npm run link:all
@@ -237,7 +237,7 @@ description: 描述你的 skill 功能，要足够准确以便 AI 触发匹配
 ...
 ```
 
-如果需要脚本，创建 `scripts/` 目录并放入脚本文件。如果需要 hooks，创建 `hooks/hooks.json`。
+如需脚本，创建 `scripts/` 目录并放入脚本文件；如需 hooks，创建 `hooks/hooks.json`。
 
 完成后安装并测试：
 
@@ -249,7 +249,7 @@ npx skills add ./skills --agent codebuddy --copy -y --skill my-new-skill
 
 ## Skill 间依赖关系
 
-部分 skill 之间存在依赖调用关系：
+部分 skill 存在依赖关系：
 
 ```
 code-review ──依赖──▶ pr-diff ──依赖──▶ cnb-api
@@ -260,7 +260,7 @@ dialog-ci-log ──依赖──▶ cnb-api
 text-path-converter  ──被──▶ cnb-api 使用（响应转换器）
 ```
 
-> **提示**：开发涉及上下游依赖的 skill 时，确保相关 skill 都已安装到本地。
+> **提示**：开发涉及上下游依赖的 skill 时，确保相关 skill 已安装到本地。
 
 ## cnb-cli 调试
 
@@ -277,9 +277,9 @@ cnb --help
 
 ## CI/CD 发布
 
-项目通过 `.cnb.yml` 配置了自动发布流程：
+项目通过 `.cnb.yml` 配置自动发布：
 
-- **Tag Push 触发**：当推送新的 Git tag 时，会自动将 cnb-cli 发布到 CNB NPM Registry
+- **Tag Push 触发**：推送 Git tag 时自动将 cnb-cli 发布到 CNB NPM Registry
 - 发布流程：自动更新 `package.json` 版本号 → 发布到 `https://npm.cnb.cool/cnb/skills/cnb-cli/-/packages/`
 
 发版步骤：
@@ -294,7 +294,7 @@ git push origin v1.2.3
 
 ### Q: 修改了 SKILL.md 但 CodeBuddy 没有生效？
 
-Skill 安装使用 `--copy` 模式，修改源文件后需要重新执行安装命令：
+Skill 安装使用 `--copy` 模式，修改源文件后需重新执行安装命令：
 
 ```bash
 npm run link:all
@@ -308,7 +308,7 @@ npm run link:all
 https://api.cnb.cool/swagger.json
 ```
 
-如果在外网环境开发，可能需要配置代理或使用本地缓存的 swagger.json。
+如在外网环境开发，可能需要配置代理或使用本地缓存的 swagger.json。
 
 ### Q: 如何只测试单个 skill？
 

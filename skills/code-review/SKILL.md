@@ -42,7 +42,7 @@ description: PR 代码评审，检查安全漏洞、Bug 和代码质量，输出
 - **忽略**：EOF 换行符、行尾空格、缩进风格（应由 linter 处理）
 
 **理解上下文**：
-当 diff 上下文不足以理解代码时（如需要看函数定义、类型、依赖关系），使用 Read 工具读取相关源文件理解上下文，并确认准确的行号。
+当 diff 上下文不足以理解代码时（如需要看函数定义、类型、依赖关系），使用 Read 工具读取相关源文件理解上下文，并确认准确行号。
 
 ### 3. 输出评审结果
 
@@ -82,7 +82,7 @@ description: PR 代码评审，检查安全漏洞、Bug 和代码质量，输出
 
 ### 4. 发送评审评论
 
-**重要**：使用 CNB API 发送评论，API 基础地址从环境变量 `CNB_API_ENDPOINT` 获取（默认 `https://api.cnb.cool`），仓库名从环境变量 `CNB_REPO_SLUG` 获取，PR 编号从环境变量 `CNB_PULL_REQUEST_IID` 获取。
+**重要**：API 基础地址从环境变量 `CNB_API_ENDPOINT` 获取（默认 `https://api.cnb.cool`），仓库名从环境变量 `CNB_REPO_SLUG` 获取，PR 编号从环境变量 `CNB_PULL_REQUEST_IID` 获取。
 
 **有问题时**：调用 PostPullReview 接口发送行级评审评论：
 
@@ -126,5 +126,5 @@ curl -X POST \
 
 1. **最多发送 10 条评论**，优先发送严重程度高的问题（critical > warning > info）
 2. 行号必须对应 diff 中的**新文件行号**（右侧行号），务必通过读取源文件确认
-3. 每条评论要具体说明问题原因和修复建议
-4. 评审结果必须是有效的 JSON 格式
+3. 每条评论需说明问题原因和修复建议
+4. 评审结果必须是有效 JSON
