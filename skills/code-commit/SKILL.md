@@ -103,8 +103,10 @@ cnb pulls post-pull --repo "$CNB_REPO_SLUG" \
   --base "$CNB_DEFAULT_BRANCH" \
   --head "$(git branch --show-current)" \
   --title "{类型}: {简短描述}" \
-  --body "{变更目的与主要改动点}"
+  --body "{变更目的与主要改动点}\n\nRef #{ISSUE编号}"
 ```
+
+> ⚠️ **必须引用 Issue**：由 ISSUE 评论触发创建 PR 时，PR body 末尾必须包含 `Ref #{ISSUE编号}`（如 `Ref #149`），这样 Issue 侧边栏才会自动显示关联的 PR。ISSUE 编号从环境变量 `$CNB_ISSUE_IID` 获取。
 
 ## 注意事项
 
