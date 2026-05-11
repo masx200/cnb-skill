@@ -26,6 +26,9 @@ function registerToolOptions(toolCmd, moduleName, toolName, skipPathMandatory) {
     if (opt.required && opt.source === 'path' && !skipPathMandatory) {
       option.makeOptionMandatory();
     }
+    if (opt.required && opt.source === 'query') {
+      option.makeOptionMandatory();
+    }
     if (opt.choices) {
       option.choices(opt.choices);
     }

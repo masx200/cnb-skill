@@ -64,10 +64,7 @@ function formatParams(params) {
       }
     }
     for (const [key, value] of Object.entries(params)) {
-      // 保留字兜底：仅当 tool 的 body schema 未声明同名字段时才跳过。
-      // 某些接口（如 knowledge-base/query-knowledge-base）的 body 字段恰好叫 query ，
-      // 若一律跳过会把值吞掉导致 400。改为：schema 声明了就按 body 字段走，未声明保持原行为。
-      if (reservedKeys.has(key) && !bodyProps[key]) continue;
+      if (reservedKeys.has(key)) continue;
       // boolean 值需要特殊处理：嵌套对象的 boolean 子字段不能跳过
       if (typeof value === 'boolean') {
         const nestedMapping = nestedFieldMap.get(key);
