@@ -38,6 +38,11 @@
     "search-npc": {
       "topN": "top_n"
     },
+    "query-knowledge-base-get": {
+      "topK": "top_k",
+      "scoreThreshold": "score_threshold",
+      "metadataFilteringConditions": "metadata_filtering_conditions"
+    },
     "query-knowledge-base": {
       "metadataFilteringConditionsConditionsComparisonOperator": "metadata_filtering_conditions@conditions@comparison_operator",
       "metadataFilteringConditionsConditionsName": "metadata_filtering_conditions@conditions@name",
@@ -98,6 +103,22 @@
       "endDate": "end_date",
       "startDate": "start_date",
       "workMode": "work_mode"
+    },
+    "post-asset-group": {
+      "fileAssetsContentType": "file_assets@content_type",
+      "fileAssetsName": "file_assets@name",
+      "fileAssetsSize": "file_assets@size",
+      "imageAssetsContentType": "image_assets@content_type",
+      "imageAssetsName": "image_assets@name",
+      "imageAssetsSize": "image_assets@size"
+    },
+    "post-issue-file-asset-upload-url": {
+      "assetGroupId": "asset_group_id",
+      "contentType": "content_type"
+    },
+    "post-issue-image-asset-upload-url": {
+      "assetGroupId": "asset_group_id",
+      "contentType": "content_type"
     },
     "update-issue": {
       "endDate": "end_date",

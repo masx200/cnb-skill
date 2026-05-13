@@ -3,24 +3,24 @@
     "event": 1,
     "organizations": 12,
     "rank": 5,
-    "knowledge-base": 5,
+    "knowledge-base": 6,
     "search": 1,
     "users": 6,
-    "issues": 29,
-    "repositories": 15,
+    "issues": 32,
+    "repositories": 14,
     "starring": 3,
     "activities": 3,
     "followers": 2,
     "workspace": 5,
     "members": 20,
-    "missions": 9,
-    "registries": 10,
+    "missions": 8,
+    "registries": 9,
     "ai": 1,
     "assets": 4,
     "badge": 3,
     "build": 8,
     "git": 35,
-    "pulls": 32,
+    "pulls": 34,
     "repo-labels": 4,
     "releases": 12,
     "security": 1,
@@ -2782,12 +2782,99 @@
           }
         }
       },
+      "query-knowledge-base-get": {
+        "path": "/{repo}/-/knowledge/base/query",
+        "method": "get",
+        "category": "knowledge-base",
+        "filename": "query-knowledge-base-get",
+        "summary": "查询知识库，使用文档：https://docs.cnb.cool/zh/ai/knowledge-base.html",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
+        "permission": "repo-code:r",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "repo",
+                "name": "repo",
+                "required": true
+              }
+            },
+            "query": {
+              "query": {
+                "type": "string",
+                "description": "查询语句",
+                "name": "query",
+                "required": true
+              },
+              "top_k": {
+                "type": "number",
+                "description": "返回结果数量，默认 5",
+                "name": "top_k",
+                "required": false
+              },
+              "score_threshold": {
+                "type": "number",
+                "description": "分数阈值，默认 0",
+                "name": "score_threshold",
+                "required": false
+              },
+              "metadata_filtering_conditions": {
+                "type": "string",
+                "description": "元数据过滤条件，JSON 字符串",
+                "name": "metadata_filtering_conditions",
+                "required": false
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "chunk": {
+                      "type": "string"
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "properties": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "any"
+                        }
+                      }
+                    },
+                    "score": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
       "query-knowledge-base": {
         "path": "/{repo}/-/knowledge/base/query",
         "method": "post",
         "category": "knowledge-base",
         "filename": "query-knowledge-base",
-        "summary": "查询知识库，使用文档：https://docs.cnb.cool/zh/ai/knowledge-base.html",
+        "summary": "查询知识库 [POST 接口已废弃，请使用 GET 替代]",
         "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-code:r",
         "permission": "repo-code:r",
         "help": {
@@ -4895,6 +4982,422 @@
                   "updated_at": {
                     "type": "string",
                     "description": "Issue最后更新时间。"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post-asset-group": {
+        "path": "/{repo}/-/issues/asset-groups",
+        "method": "post",
+        "category": "issues",
+        "filename": "post-asset-group",
+        "summary": "创建一个 Issue 附件组用于上传新建 Issue 的附件。一次可以获取 16 个附件上传 url。需要上传更多附件可以使用 /{repo}/-/issues/asset-groups/{asset_group_id}/image-asset-upload-url 和 /{repo}/-/issues/asset-groups/{asset_group_id}/file-asset-upload-url 接口获取更多的上传 url。",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Post Issue Asset Group Form",
+              "name": "post_issue_asset_group_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file_assets": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "content_type": {
+                          "type": "string",
+                          "description": "文件类型。"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "文件名。必填。"
+                        },
+                        "size": {
+                          "type": "number",
+                          "description": "文件大小，单位：字节。必须大于 0。"
+                        }
+                      }
+                    }
+                  },
+                  "image_assets": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "content_type": {
+                          "type": "string",
+                          "description": "文件类型。"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "文件名。必填。"
+                        },
+                        "size": {
+                          "type": "number",
+                          "description": "文件大小，单位：字节。必须大于 0。"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "201": {
+              "description": "Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "asset_group_id": {
+                    "type": "string"
+                  },
+                  "file_upload_urls": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "asset_link": {
+                          "type": "string",
+                          "description": "资源链接。添加到 body 中提交。"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "文件名。"
+                        },
+                        "path": {
+                          "type": "string",
+                          "description": "资源路径。"
+                        },
+                        "upload_url": {
+                          "type": "string",
+                          "description": "上传地址。使用 HTTP Put 请求流试发送数据。"
+                        }
+                      }
+                    }
+                  },
+                  "image_upload_urls": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "asset_link": {
+                          "type": "string",
+                          "description": "资源链接。添加到 body 中提交。"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "文件名。"
+                        },
+                        "path": {
+                          "type": "string",
+                          "description": "资源路径。"
+                        },
+                        "upload_url": {
+                          "type": "string",
+                          "description": "上传地址。使用 HTTP Put 请求流试发送数据。"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post-issue-file-asset-upload-url": {
+        "path": "/{repo}/-/issues/asset-groups/{asset_group_id}/file-asset-upload-url",
+        "method": "post",
+        "category": "issues",
+        "filename": "post-issue-file-asset-upload-url",
+        "summary": "新增一个 Issue 文件附件的上传 url 用于上传新建 Issue 的文件附件。",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "asset_group_id": {
+                "type": "string",
+                "description": "asset group id",
+                "name": "asset_group_id",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Post Issue Comment Upload URL Form",
+              "name": "post_issue_upload_url_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content_type": {
+                    "type": "string",
+                    "description": "文件类型。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "文件名。必填。"
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "文件大小，单位：字节。必须大于 0。"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "201": {
+              "description": "Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "asset_link": {
+                    "type": "string",
+                    "description": "资源链接。添加到 body 中提交。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "文件名。"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "资源路径。"
+                  },
+                  "upload_url": {
+                    "type": "string",
+                    "description": "上传地址。使用 HTTP Put 请求流试发送数据。"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post-issue-image-asset-upload-url": {
+        "path": "/{repo}/-/issues/asset-groups/{asset_group_id}/image-asset-upload-url",
+        "method": "post",
+        "category": "issues",
+        "filename": "post-issue-image-asset-upload-url",
+        "summary": "新增一个 Issue 图片的上传 url 用于上传新建 Issue 的图片。",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-issue:rw",
+        "permission": "repo-issue:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "asset_group_id": {
+                "type": "string",
+                "description": "asset group id",
+                "name": "asset_group_id",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Post Issue Comment Upload URL Form",
+              "name": "post_issue_upload_url_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content_type": {
+                    "type": "string",
+                    "description": "文件类型。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "文件名。必填。"
+                  },
+                  "size": {
+                    "type": "number",
+                    "description": "文件大小，单位：字节。必须大于 0。"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "201": {
+              "description": "Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "asset_link": {
+                    "type": "string",
+                    "description": "资源链接。添加到 body 中提交。"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "文件名。"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "资源路径。"
+                  },
+                  "upload_url": {
+                    "type": "string",
+                    "description": "上传地址。使用 HTTP Put 请求流试发送数据。"
                   }
                 }
               }
@@ -10496,48 +10999,6 @@
           }
         }
       },
-      "set-repo-visibility": {
-        "path": "/{repo}/-/settings/set_visibility",
-        "method": "post",
-        "category": "repositories",
-        "filename": "set-repo-visibility",
-        "summary": "改变仓库可见性",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-manage:rw",
-        "permission": "repo-manage:rw",
-        "help": {
-          "parameter": {
-            "path": {
-              "repo": {
-                "type": "string",
-                "description": "repo path",
-                "name": "repo",
-                "required": true
-              }
-            },
-            "query": {
-              "visibility": {
-                "type": "string",
-                "description": "仓库可见性",
-                "name": "visibility",
-                "required": true,
-                "enum": [
-                  "Private",
-                  "Public",
-                  "Secret"
-                ]
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
       "transfer-repo": {
         "path": "/{repo}/-/transfer",
         "method": "post",
@@ -11467,9 +11928,6 @@
                 "type": "object",
                 "properties": {
                   "description": {
-                    "type": "string"
-                  },
-                  "license": {
                     "type": "string"
                   },
                   "name": {
@@ -16215,47 +16673,6 @@
           }
         }
       },
-      "set-mission-visibility": {
-        "path": "/{mission}/-/settings/set_visibility",
-        "method": "post",
-        "category": "missions",
-        "filename": "set-mission-visibility",
-        "summary": "改变任务集可见性",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. mission-manage:rw",
-        "permission": "mission-manage:rw",
-        "help": {
-          "parameter": {
-            "path": {
-              "mission": {
-                "type": "string",
-                "description": "mission path",
-                "name": "mission",
-                "required": true
-              }
-            },
-            "query": {
-              "visibility": {
-                "type": "string",
-                "description": "任务集可见性",
-                "name": "visibility",
-                "required": true,
-                "enum": [
-                  "Private",
-                  "Public"
-                ]
-              }
-            }
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
       "get-group-sub-missions": {
         "path": "/{slug}/-/missions",
         "method": "get",
@@ -16479,47 +16896,6 @@
               }
             },
             "header": {}
-          },
-          "response": {
-            "200": {
-              "description": "OK",
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "set-registry-visibility": {
-        "path": "/{registry}/-/settings/set_visibility",
-        "method": "post",
-        "category": "registries",
-        "filename": "set-registry-visibility",
-        "summary": "改变制品仓库可见性",
-        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. registry-manage:rw",
-        "permission": "registry-manage:rw",
-        "help": {
-          "parameter": {
-            "path": {
-              "registry": {
-                "type": "string",
-                "description": "制品库路径",
-                "name": "registry",
-                "required": true
-              }
-            },
-            "query": {
-              "visibility": {
-                "type": "string",
-                "description": "可见性",
-                "name": "visibility",
-                "required": true,
-                "enum": [
-                  "Private",
-                  "Public"
-                ]
-              }
-            }
           },
           "response": {
             "200": {
@@ -28331,9 +28707,9 @@
             "query": {
               "name": {
                 "type": "string",
-                "description": "LFS文件名称。",
+                "description": "LFS文件名称。未提供时默认使用oid作为文件名。",
                 "name": "name",
-                "required": true
+                "required": false
               }
             }
           },
@@ -30621,7 +30997,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "合并请求的处理人用户列表。"
+                    "description": "合并请求的处理人用户列表，最多支持8个。"
                   }
                 }
               }
@@ -33336,6 +33712,778 @@
                   "sha": {
                     "type": "string",
                     "description": "合并提交的哈希值。"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post-pull-reviewers": {
+        "path": "/{repo}/-/pulls/{number}/reviewers",
+        "method": "post",
+        "category": "pulls",
+        "filename": "post-pull-reviewers",
+        "summary": "添加评审人到指定的合并请求",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "number": {
+                "type": "string",
+                "description": "Pull唯一标识编号。",
+                "name": "number",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Post Pull Reviewers Form",
+              "name": "post_pull_reviewers_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reviewers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "合并请求的评审人用户列表，最多支持8个。"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "201": {
+              "description": "Created",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "author": {
+                    "type": "object",
+                    "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
+                      "is_npc": {
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "description": "昵称。"
+                      },
+                      "username": {
+                        "type": "string",
+                        "description": "用户名。"
+                      }
+                    },
+                    "description": "作者信息。"
+                  },
+                  "base": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "description": "分支引用名称。示例值：`refs/heads/main`"
+                      },
+                      "repo": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "仓库的唯一标识符。"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "仓库名称。"
+                          },
+                          "path": {
+                            "type": "string",
+                            "description": "仓库的路径标识符。"
+                          },
+                          "web_url": {
+                            "type": "string",
+                            "description": "仓库的Web访问地址。"
+                          }
+                        },
+                        "description": "关联的仓库信息。"
+                      },
+                      "sha": {
+                        "type": "string",
+                        "description": "提交哈希值。"
+                      }
+                    },
+                    "description": "目标分支信息。"
+                  },
+                  "blocked_on": {
+                    "type": "string",
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "合并请求内容。"
+                  },
+                  "head": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "description": "分支引用名称。示例值：`refs/heads/main`"
+                      },
+                      "repo": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "仓库的唯一标识符。"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "仓库名称。"
+                          },
+                          "path": {
+                            "type": "string",
+                            "description": "仓库的路径标识符。"
+                          },
+                          "web_url": {
+                            "type": "string",
+                            "description": "仓库的Web访问地址。"
+                          }
+                        },
+                        "description": "关联的仓库信息。"
+                      },
+                      "sha": {
+                        "type": "string",
+                        "description": "提交哈希值。"
+                      }
+                    },
+                    "description": "源分支信息。"
+                  },
+                  "is_wip": {
+                    "type": "boolean",
+                    "description": "是否为WIP状态，WIP状态表示合并请求是否是草稿阶段。"
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "标签描述。"
+                        },
+                        "id": {
+                          "type": "string",
+                          "description": "标签ID。"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "标签名称。"
+                        }
+                      }
+                    },
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                  },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
+                  "merged_by": {
+                    "type": "object",
+                    "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
+                      "is_npc": {
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "description": "昵称。"
+                      },
+                      "username": {
+                        "type": "string",
+                        "description": "用户名。"
+                      }
+                    },
+                    "description": "合并者信息。"
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "合并请求唯一标识符编号。"
+                  },
+                  "reviewers": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "review_state": {
+                          "type": "string",
+                          "description": "评审状态。枚举值：`pending`,`commented`,`approved`,`changes_requested`,`dismissed`。"
+                        },
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "评审人信息。"
+                        }
+                      }
+                    },
+                    "description": "评审人列表，包含评审状态信息。"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "合并请求状态。枚举值：`open`,`closed`,`merged`"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "合并请求标题。"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "errcode": {
+                    "type": "number"
+                  },
+                  "errmsg": {
+                    "type": "string"
+                  },
+                  "errparam": {
+                    "type": "object",
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "any"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete-pull-reviewers": {
+        "path": "/{repo}/-/pulls/{number}/reviewers",
+        "method": "delete",
+        "category": "pulls",
+        "filename": "delete-pull-reviewers",
+        "summary": "删除合并请求中的评审人",
+        "description": "访问令牌调用此接口需包含以下权限。Required permissions for access token. repo-pr:rw",
+        "permission": "repo-pr:rw",
+        "help": {
+          "parameter": {
+            "path": {
+              "repo": {
+                "type": "string",
+                "description": "不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+                "name": "repo",
+                "required": true
+              },
+              "number": {
+                "type": "string",
+                "description": "Pull唯一标识编号。",
+                "name": "number",
+                "required": true
+              }
+            },
+            "body": {
+              "description": "Delete Pull Reviewers Form",
+              "name": "delete_pull_reviewers_form",
+              "required": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reviewers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "合并请求的评审人用户列表，最多支持8个。"
+                  }
+                }
+              }
+            }
+          },
+          "response": {
+            "200": {
+              "description": "OK",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "author": {
+                    "type": "object",
+                    "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
+                      "is_npc": {
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "description": "昵称。"
+                      },
+                      "username": {
+                        "type": "string",
+                        "description": "用户名。"
+                      }
+                    },
+                    "description": "作者信息。"
+                  },
+                  "base": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "description": "分支引用名称。示例值：`refs/heads/main`"
+                      },
+                      "repo": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "仓库的唯一标识符。"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "仓库名称。"
+                          },
+                          "path": {
+                            "type": "string",
+                            "description": "仓库的路径标识符。"
+                          },
+                          "web_url": {
+                            "type": "string",
+                            "description": "仓库的Web访问地址。"
+                          }
+                        },
+                        "description": "关联的仓库信息。"
+                      },
+                      "sha": {
+                        "type": "string",
+                        "description": "提交哈希值。"
+                      }
+                    },
+                    "description": "目标分支信息。"
+                  },
+                  "blocked_on": {
+                    "type": "string",
+                    "description": "阻塞原因。枚举值：`no_merge_base`,`internal_error`,`code_conflict`,`status_check`,`waiting_review`"
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "合并请求内容。"
+                  },
+                  "head": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "description": "分支引用名称。示例值：`refs/heads/main`"
+                      },
+                      "repo": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "仓库的唯一标识符。"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "仓库名称。"
+                          },
+                          "path": {
+                            "type": "string",
+                            "description": "仓库的路径标识符。"
+                          },
+                          "web_url": {
+                            "type": "string",
+                            "description": "仓库的Web访问地址。"
+                          }
+                        },
+                        "description": "关联的仓库信息。"
+                      },
+                      "sha": {
+                        "type": "string",
+                        "description": "提交哈希值。"
+                      }
+                    },
+                    "description": "源分支信息。"
+                  },
+                  "is_wip": {
+                    "type": "boolean",
+                    "description": "是否为WIP状态，WIP状态表示合并请求是否是草稿阶段。"
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "applied_by": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "贴标者信息。"
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "标签颜色。"
+                        },
+                        "creator": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "标签创建者信息。"
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "标签描述。"
+                        },
+                        "id": {
+                          "type": "string",
+                          "description": "标签ID。"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "标签名称。"
+                        }
+                      }
+                    },
+                    "description": "关联的标签列表（含创建者和贴标者信息）。"
+                  },
+                  "mergeable_state": {
+                    "type": "string",
+                    "description": "可合并状态。枚举值：`checking`,`mergeable`,`merging`,`merged`,`conflict`,`no-merge-base`"
+                  },
+                  "merged_by": {
+                    "type": "object",
+                    "properties": {
+                      "avatar": {
+                        "type": "string",
+                        "description": "用户头像。"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "用户邮箱。"
+                      },
+                      "freeze": {
+                        "type": "boolean",
+                        "description": "是否冻结。"
+                      },
+                      "is_npc": {
+                        "type": "boolean",
+                        "description": "是否是 NPC。"
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "description": "昵称。"
+                      },
+                      "username": {
+                        "type": "string",
+                        "description": "用户名。"
+                      }
+                    },
+                    "description": "合并者信息。"
+                  },
+                  "number": {
+                    "type": "string",
+                    "description": "合并请求唯一标识符编号。"
+                  },
+                  "reviewers": {
+                    "type": "array",
+                    "items": {
+                      "properties": {
+                        "review_state": {
+                          "type": "string",
+                          "description": "评审状态。枚举值：`pending`,`commented`,`approved`,`changes_requested`,`dismissed`。"
+                        },
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "avatar": {
+                              "type": "string",
+                              "description": "用户头像。"
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "用户邮箱。"
+                            },
+                            "freeze": {
+                              "type": "boolean",
+                              "description": "是否冻结。"
+                            },
+                            "is_npc": {
+                              "type": "boolean",
+                              "description": "是否是 NPC。"
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "description": "昵称。"
+                            },
+                            "username": {
+                              "type": "string",
+                              "description": "用户名。"
+                            }
+                          },
+                          "description": "评审人信息。"
+                        }
+                      }
+                    },
+                    "description": "评审人列表，包含评审状态信息。"
+                  },
+                  "state": {
+                    "type": "string",
+                    "description": "合并请求状态。枚举值：`open`,`closed`,`merged`"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "合并请求标题。"
                   }
                 }
               }
@@ -37015,6 +38163,15 @@
                       }
                     }
                   },
+                  "code_sbom": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean",
+                        "description": "是否开启 SBOM 扫描"
+                      }
+                    }
+                  },
                   "code_sensitive": {
                     "type": "object",
                     "properties": {
@@ -37123,6 +38280,10 @@
                       "code_license_risk_cnt": {
                         "type": "number",
                         "description": "License风险数量 (高风险）"
+                      },
+                      "code_sbom_enable": {
+                        "type": "boolean",
+                        "description": "是否开启代码 SBOM 扫描"
                       },
                       "code_sensitive_enable": {
                         "type": "boolean",

@@ -36,7 +36,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 * repo-code:r
 * @tags KnowledgeBase
 * @name queryKnowledgeBase
-* @summary 查询知识库，使用文档：https://docs.cnb.cool/zh/ai/knowledge-base.html
+* @summary 查询知识库 [POST 接口已废弃，请使用 GET 替代]
 * @request post:/{repo}/-/knowledge/base/query
 
 ----------------------------------

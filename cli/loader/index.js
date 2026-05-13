@@ -25,6 +25,7 @@ var _getRepoWeeklyRank = _interopRequireDefault(require("../modules/rank/get-rep
 var _searchNpc = _interopRequireDefault(require("../modules/knowledge-base/search-npc"));
 var _getKnowledgeBaseInfo = _interopRequireDefault(require("../modules/knowledge-base/get-knowledge-base-info"));
 var _deleteKnowledgeBase = _interopRequireDefault(require("../modules/knowledge-base/delete-knowledge-base"));
+var _queryKnowledgeBaseGet = _interopRequireDefault(require("../modules/knowledge-base/query-knowledge-base-get"));
 var _queryKnowledgeBase = _interopRequireDefault(require("../modules/knowledge-base/query-knowledge-base"));
 var _getModels = _interopRequireDefault(require("../modules/knowledge-base/get-models"));
 var _listPublicRepos = _interopRequireDefault(require("../modules/search/list-public-repos"));
@@ -39,6 +40,9 @@ var _getIssueFiles = _interopRequireDefault(require("../modules/issues/get-issue
 var _getIssueImgs = _interopRequireDefault(require("../modules/issues/get-issue-imgs"));
 var _listIssues = _interopRequireDefault(require("../modules/issues/list-issues"));
 var _createIssue = _interopRequireDefault(require("../modules/issues/create-issue"));
+var _postAssetGroup = _interopRequireDefault(require("../modules/issues/post-asset-group"));
+var _postIssueFileAssetUploadUrl = _interopRequireDefault(require("../modules/issues/post-issue-file-asset-upload-url"));
+var _postIssueImageAssetUploadUrl = _interopRequireDefault(require("../modules/issues/post-issue-image-asset-upload-url"));
 var _getIssue = _interopRequireDefault(require("../modules/issues/get-issue"));
 var _updateIssue = _interopRequireDefault(require("../modules/issues/update-issue"));
 var _listIssueActivities = _interopRequireDefault(require("../modules/issues/list-issue-activities"));
@@ -70,7 +74,6 @@ var _getById = _interopRequireDefault(require("../modules/repositories/get-by-id
 var _deleteRepo = _interopRequireDefault(require("../modules/repositories/delete-repo"));
 var _updateRepo = _interopRequireDefault(require("../modules/repositories/update-repo"));
 var _listForksRepos = _interopRequireDefault(require("../modules/repositories/list-forks-repos"));
-var _setRepoVisibility = _interopRequireDefault(require("../modules/repositories/set-repo-visibility"));
 var _transferRepo = _interopRequireDefault(require("../modules/repositories/transfer-repo"));
 var _getPinnedRepoByGroup = _interopRequireDefault(require("../modules/repositories/get-pinned-repo-by-group"));
 var _setPinnedRepoByGroup = _interopRequireDefault(require("../modules/repositories/set-pinned-repo-by-group"));
@@ -117,11 +120,9 @@ var _postMissionViewConfig = _interopRequireDefault(require("../modules/missions
 var _getMissionViewList = _interopRequireDefault(require("../modules/missions/get-mission-view-list"));
 var _putMissionViewList = _interopRequireDefault(require("../modules/missions/put-mission-view-list"));
 var _postMissionViewList = _interopRequireDefault(require("../modules/missions/post-mission-view-list"));
-var _setMissionVisibility = _interopRequireDefault(require("../modules/missions/set-mission-visibility"));
 var _getGroupSubMissions = _interopRequireDefault(require("../modules/missions/get-group-sub-missions"));
 var _createMission = _interopRequireDefault(require("../modules/missions/create-mission"));
 var _deleteRegistry = _interopRequireDefault(require("../modules/registries/delete-registry"));
-var _setRegistryVisibility = _interopRequireDefault(require("../modules/registries/set-registry-visibility"));
 var _listPackages = _interopRequireDefault(require("../modules/registries/list-packages"));
 var _getPackage = _interopRequireDefault(require("../modules/registries/get-package"));
 var _deletePackage = _interopRequireDefault(require("../modules/registries/delete-package"));
@@ -207,6 +208,8 @@ var _postPullLabels = _interopRequireDefault(require("../modules/pulls/post-pull
 var _deletePullLabels = _interopRequireDefault(require("../modules/pulls/delete-pull-labels"));
 var _deletePullLabel = _interopRequireDefault(require("../modules/pulls/delete-pull-label"));
 var _mergePull = _interopRequireDefault(require("../modules/pulls/merge-pull"));
+var _postPullReviewers = _interopRequireDefault(require("../modules/pulls/post-pull-reviewers"));
+var _deletePullReviewers = _interopRequireDefault(require("../modules/pulls/delete-pull-reviewers"));
 var _listPullReviews = _interopRequireDefault(require("../modules/pulls/list-pull-reviews"));
 var _postPullReview = _interopRequireDefault(require("../modules/pulls/post-pull-review"));
 var _listPullReviewComments = _interopRequireDefault(require("../modules/pulls/list-pull-review-comments"));
@@ -275,6 +278,7 @@ const loaderMap = {
     "search-npc": _searchNpc.default,
     "get-knowledge-base-info": _getKnowledgeBaseInfo.default,
     "delete-knowledge-base": _deleteKnowledgeBase.default,
+    "query-knowledge-base-get": _queryKnowledgeBaseGet.default,
     "query-knowledge-base": _queryKnowledgeBase.default,
     "get-models": _getModels.default
   },
@@ -295,6 +299,9 @@ const loaderMap = {
     "get-issue-imgs": _getIssueImgs.default,
     "list-issues": _listIssues.default,
     "create-issue": _createIssue.default,
+    "post-asset-group": _postAssetGroup.default,
+    "post-issue-file-asset-upload-url": _postIssueFileAssetUploadUrl.default,
+    "post-issue-image-asset-upload-url": _postIssueImageAssetUploadUrl.default,
     "get-issue": _getIssue.default,
     "update-issue": _updateIssue.default,
     "list-issue-activities": _listIssueActivities.default,
@@ -328,7 +335,6 @@ const loaderMap = {
     "delete-repo": _deleteRepo.default,
     "update-repo": _updateRepo.default,
     "list-forks-repos": _listForksRepos.default,
-    "set-repo-visibility": _setRepoVisibility.default,
     "transfer-repo": _transferRepo.default,
     "get-pinned-repo-by-group": _getPinnedRepoByGroup.default,
     "set-pinned-repo-by-group": _setPinnedRepoByGroup.default,
@@ -387,13 +393,11 @@ const loaderMap = {
     "get-mission-view-list": _getMissionViewList.default,
     "put-mission-view-list": _putMissionViewList.default,
     "post-mission-view-list": _postMissionViewList.default,
-    "set-mission-visibility": _setMissionVisibility.default,
     "get-group-sub-missions": _getGroupSubMissions.default,
     "create-mission": _createMission.default
   },
   "registries": {
     "delete-registry": _deleteRegistry.default,
-    "set-registry-visibility": _setRegistryVisibility.default,
     "list-packages": _listPackages.default,
     "get-package": _getPackage.default,
     "delete-package": _deletePackage.default,
@@ -491,6 +495,8 @@ const loaderMap = {
     "delete-pull-labels": _deletePullLabels.default,
     "delete-pull-label": _deletePullLabel.default,
     "merge-pull": _mergePull.default,
+    "post-pull-reviewers": _postPullReviewers.default,
+    "delete-pull-reviewers": _deletePullReviewers.default,
     "list-pull-reviews": _listPullReviews.default,
     "post-pull-review": _postPullReview.default,
     "list-pull-review-comments": _listPullReviewComments.default,
