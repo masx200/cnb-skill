@@ -711,6 +711,48 @@
         "source": "path"
       }
     },
+    "query-knowledge-base-get": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] repo",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "query": {
+        "optKey": "query",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 查询语句",
+        "required": true,
+        "isArray": false,
+        "source": "query"
+      },
+      "top-k": {
+        "optKey": "top-k",
+        "valuePlaceholder": "<number>",
+        "description": "返回结果数量，默认 5",
+        "required": false,
+        "isArray": false,
+        "source": "query"
+      },
+      "score-threshold": {
+        "optKey": "score-threshold",
+        "valuePlaceholder": "<number>",
+        "description": "分数阈值，默认 0",
+        "required": false,
+        "isArray": false,
+        "source": "query"
+      },
+      "metadata-filtering-conditions": {
+        "optKey": "metadata-filtering-conditions",
+        "valuePlaceholder": "<string>",
+        "description": "元数据过滤条件，JSON 字符串",
+        "required": false,
+        "isArray": false,
+        "source": "query"
+      }
+    },
     "query-knowledge-base": {
       "repo": {
         "optKey": "repo",
@@ -1430,6 +1472,172 @@
         "optKey": "work-mode",
         "valuePlaceholder": "",
         "description": "是否开启工作模式。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
+      "data": {
+        "optKey": "data",
+        "valuePlaceholder": "<json>",
+        "description": "Request body (JSON 字符串或 @file 引用，可替代逐个 body 字段)",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      }
+    },
+    "post-asset-group": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "file-assets-content-type": {
+        "optKey": "file-assets-content-type",
+        "valuePlaceholder": "<string>",
+        "description": "文件类型。 (，可多次传入，按顺序与 --file-assets-name, --file-assets-size 对齐)",
+        "isArray": true,
+        "source": "body",
+        "isArrayObject": true
+      },
+      "file-assets-name": {
+        "optKey": "file-assets-name",
+        "valuePlaceholder": "<string>",
+        "description": "文件名。必填。 (，可多次传入，按顺序与 --file-assets-content-type, --file-assets-size 对齐)",
+        "isArray": true,
+        "source": "body",
+        "isArrayObject": true
+      },
+      "file-assets-size": {
+        "optKey": "file-assets-size",
+        "valuePlaceholder": "<number>",
+        "description": "文件大小，单位：字节。必须大于 0。 (，可多次传入，按顺序与 --file-assets-content-type, --file-assets-name 对齐)",
+        "isArray": true,
+        "source": "body",
+        "isArrayObject": true
+      },
+      "image-assets-content-type": {
+        "optKey": "image-assets-content-type",
+        "valuePlaceholder": "<string>",
+        "description": "文件类型。 (，可多次传入，按顺序与 --image-assets-name, --image-assets-size 对齐)",
+        "isArray": true,
+        "source": "body",
+        "isArrayObject": true
+      },
+      "image-assets-name": {
+        "optKey": "image-assets-name",
+        "valuePlaceholder": "<string>",
+        "description": "文件名。必填。 (，可多次传入，按顺序与 --image-assets-content-type, --image-assets-size 对齐)",
+        "isArray": true,
+        "source": "body",
+        "isArrayObject": true
+      },
+      "image-assets-size": {
+        "optKey": "image-assets-size",
+        "valuePlaceholder": "<number>",
+        "description": "文件大小，单位：字节。必须大于 0。 (，可多次传入，按顺序与 --image-assets-content-type, --image-assets-name 对齐)",
+        "isArray": true,
+        "source": "body",
+        "isArrayObject": true
+      },
+      "data": {
+        "optKey": "data",
+        "valuePlaceholder": "<json>",
+        "description": "Request body (JSON 字符串或 @file 引用，可替代逐个 body 字段)",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      }
+    },
+    "post-issue-file-asset-upload-url": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "asset-group-id": {
+        "optKey": "asset-group-id",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] asset group id",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "content-type": {
+        "optKey": "content-type",
+        "valuePlaceholder": "<string>",
+        "description": "文件类型。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
+      "name": {
+        "optKey": "name",
+        "valuePlaceholder": "<string>",
+        "description": "文件名。必填。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
+      "size": {
+        "optKey": "size",
+        "valuePlaceholder": "<number>",
+        "description": "文件大小，单位：字节。必须大于 0。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
+      "data": {
+        "optKey": "data",
+        "valuePlaceholder": "<json>",
+        "description": "Request body (JSON 字符串或 @file 引用，可替代逐个 body 字段)",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      }
+    },
+    "post-issue-image-asset-upload-url": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "asset-group-id": {
+        "optKey": "asset-group-id",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] asset group id",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "content-type": {
+        "optKey": "content-type",
+        "valuePlaceholder": "<string>",
+        "description": "文件类型。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
+      "name": {
+        "optKey": "name",
+        "valuePlaceholder": "<string>",
+        "description": "文件名。必填。",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      },
+      "size": {
+        "optKey": "size",
+        "valuePlaceholder": "<number>",
+        "description": "文件大小，单位：字节。必须大于 0。",
         "required": false,
         "isArray": false,
         "source": "body"
@@ -2627,29 +2835,6 @@
         "defaultValue": 10
       }
     },
-    "set-repo-visibility": {
-      "repo": {
-        "optKey": "repo",
-        "valuePlaceholder": "<string>",
-        "description": "[必填] repo path",
-        "required": true,
-        "isArray": false,
-        "source": "path"
-      },
-      "visibility": {
-        "optKey": "visibility",
-        "valuePlaceholder": "<string>",
-        "description": "[必填] 仓库可见性",
-        "required": true,
-        "isArray": false,
-        "source": "query",
-        "choices": [
-          "Private",
-          "Public",
-          "Secret"
-        ]
-      }
-    },
     "transfer-repo": {
       "repo": {
         "optKey": "repo",
@@ -2848,14 +3033,6 @@
       },
       "description": {
         "optKey": "description",
-        "valuePlaceholder": "<string>",
-        "description": "",
-        "required": false,
-        "isArray": false,
-        "source": "body"
-      },
-      "license": {
-        "optKey": "license",
         "valuePlaceholder": "<string>",
         "description": "",
         "required": false,
@@ -4447,28 +4624,6 @@
         "source": "body"
       }
     },
-    "set-mission-visibility": {
-      "mission": {
-        "optKey": "mission",
-        "valuePlaceholder": "<string>",
-        "description": "[必填] mission path",
-        "required": true,
-        "isArray": false,
-        "source": "path"
-      },
-      "visibility": {
-        "optKey": "visibility",
-        "valuePlaceholder": "<string>",
-        "description": "[必填] 任务集可见性",
-        "required": true,
-        "isArray": false,
-        "source": "query",
-        "choices": [
-          "Private",
-          "Public"
-        ]
-      }
-    },
     "get-group-sub-missions": {
       "slug": {
         "optKey": "slug",
@@ -4611,28 +4766,6 @@
         "required": true,
         "isArray": false,
         "source": "path"
-      }
-    },
-    "set-registry-visibility": {
-      "registry": {
-        "optKey": "registry",
-        "valuePlaceholder": "<string>",
-        "description": "[必填] 制品库路径",
-        "required": true,
-        "isArray": false,
-        "source": "path"
-      },
-      "visibility": {
-        "optKey": "visibility",
-        "valuePlaceholder": "<string>",
-        "description": "[必填] 可见性",
-        "required": true,
-        "isArray": false,
-        "source": "query",
-        "choices": [
-          "Private",
-          "Public"
-        ]
       }
     },
     "list-packages": {
@@ -6536,8 +6669,8 @@
       "name": {
         "optKey": "name",
         "valuePlaceholder": "<string>",
-        "description": "[必填] LFS文件名称。",
-        "required": true,
+        "description": "LFS文件名称。未提供时默认使用oid作为文件名。",
+        "required": false,
         "isArray": false,
         "source": "query"
       }
@@ -6927,7 +7060,7 @@
       "assignees": {
         "optKey": "assignees",
         "valuePlaceholder": "<string>",
-        "description": "合并请求的处理人用户列表。 (可多次传入)",
+        "description": "合并请求的处理人用户列表，最多支持8个。 (可多次传入)",
         "required": false,
         "isArray": true,
         "source": "body"
@@ -7398,6 +7531,74 @@
         "description": "合并提交方式。可选值：`merge`,`squash`,`rebase`",
         "required": false,
         "isArray": false,
+        "source": "body"
+      },
+      "data": {
+        "optKey": "data",
+        "valuePlaceholder": "<json>",
+        "description": "Request body (JSON 字符串或 @file 引用，可替代逐个 body 字段)",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      }
+    },
+    "post-pull-reviewers": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "number": {
+        "optKey": "number",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] Pull唯一标识编号。",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "reviewers": {
+        "optKey": "reviewers",
+        "valuePlaceholder": "<string>",
+        "description": "合并请求的评审人用户列表，最多支持8个。 (可多次传入)",
+        "required": false,
+        "isArray": true,
+        "source": "body"
+      },
+      "data": {
+        "optKey": "data",
+        "valuePlaceholder": "<json>",
+        "description": "Request body (JSON 字符串或 @file 引用，可替代逐个 body 字段)",
+        "required": false,
+        "isArray": false,
+        "source": "body"
+      }
+    },
+    "delete-pull-reviewers": {
+      "repo": {
+        "optKey": "repo",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] 不带.git后缀的仓库名称。格式：`组织名称/仓库名称`",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "number": {
+        "optKey": "number",
+        "valuePlaceholder": "<string>",
+        "description": "[必填] Pull唯一标识编号。",
+        "required": true,
+        "isArray": false,
+        "source": "path"
+      },
+      "reviewers": {
+        "optKey": "reviewers",
+        "valuePlaceholder": "<string>",
+        "description": "合并请求的评审人用户列表，最多支持8个。 (可多次传入)",
+        "required": false,
+        "isArray": true,
         "source": "body"
       },
       "data": {
