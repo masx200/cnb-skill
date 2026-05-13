@@ -5,7 +5,7 @@
     "": {
       "name": "@cnbcool/cnb-cli",
       "devDependencies": {
-        "@cnbcool/cnb-api-generate": "^2.4.1",
+        "@cnbcool/cnb-api-generate": "^2.4.6",
         "bun": "^1.3.9",
         "skills": "^1.4.4",
       },
@@ -198,7 +198,7 @@
 
     "@babel/types": ["@babel/types@7.29.0", "https://mirrors.tencent.com/npm/@babel/types/-/types-7.29.0.tgz", { "dependencies": { "@babel/helper-string-parser": "^7.27.1", "@babel/helper-validator-identifier": "^7.28.5" } }, "sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A=="],
 
-    "@cnbcool/cnb-api-generate": ["@cnbcool/cnb-api-generate@2.4.1", "", { "dependencies": { "@babel/core": "^7.29.0", "@babel/generator": "^7.29.1", "@babel/parser": "^7.29.0", "@babel/preset-env": "^7.29.0", "@babel/preset-typescript": "^7.28.5", "@babel/traverse": "^7.29.0", "@toon-format/toon": "^2.1.0", "@types/cli-progress": "^3.11.6", "@types/lodash": "4.17.20", "babel-plugin-transform-define": "^2.1.4", "cli-progress": "^3.12.0", "commander": "^14.0.3", "debug": "4.4.1", "glob": "^13.0.1", "lodash": "^4.17.23", "ora": "5.4.1", "prettier": "3.4.2", "rimraf": "6.0.1", "typescript": "5.9.3" }, "bin": { "cag": "bin/cag.js", "csg": "bin/csg.js" } }, "sha512-FWBEgmA3ThQ6WWXak5w4HVpUozg2m98zIj+9v4qHuKPK9ezLkp7lfkzcedPMoQ1x/pKc06yLoLuXqXNVITzcdA=="],
+    "@cnbcool/cnb-api-generate": ["@cnbcool/cnb-api-generate@2.4.6", "", { "dependencies": { "@babel/core": "^7.29.0", "@babel/generator": "^7.29.1", "@babel/parser": "^7.29.0", "@babel/preset-env": "^7.29.0", "@babel/preset-typescript": "^7.28.5", "@babel/traverse": "^7.29.0", "@toon-format/toon": "^2.1.0", "@types/cli-progress": "^3.11.6", "@types/lodash": "4.17.20", "babel-plugin-transform-define": "^2.1.4", "cli-progress": "^3.12.0", "commander": "^14.0.3", "debug": "4.4.1", "glob": "^13.0.1", "lodash": "^4.17.23", "ora": "5.4.1", "prettier": "3.4.2", "rimraf": "6.0.1", "typescript": "5.9.3" }, "bin": { "cag": "bin/cag.js", "csg": "bin/csg.js" } }, "sha512-3pDPw6RuWre8rLgtvLg0o9ZEJQkqcb1Aa/y5+rEFoOZ4LSF+HWkiyqjzPMPqd1Iyzu18dBb/4L7LPzqj3p54KA=="],
 
     "@isaacs/cliui": ["@isaacs/cliui@9.0.0", "https://mirrors.tencent.com/npm/@isaacs/cliui/-/cliui-9.0.0.tgz", {}, "sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg=="],
 
